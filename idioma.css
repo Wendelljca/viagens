@@ -1,0 +1,264 @@
+/* =========================================================================
+   Travel — seletor de idioma
+   -------------------------------------------------------------------------
+   Componente compartilhado por index.html e catalogo/index.html.
+
+   O painel abre para cima a partir do rodapé e usa a mesma linguagem visual do
+   menu mobile: papel translúcido, cantos de 20px, linhas de 52px e sombra
+   difusa. O blur funciona como borda; nenhuma linha de 1px é usada no painel.
+
+   Três preferências independentes:
+     prefers-reduced-motion      → sem deslocamento
+     prefers-reduced-transparency→ papel opaco, sem backdrop-filter
+     prefers-contrast: more      → contorno sólido e texto de apoio mais escuro
+   ========================================================================= */
+
+.lang-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Botão: herda a tipografia do rodapé, sem cromo de botão nativo. */
+.lang-switcher__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang-switcher__button .footer-idioma,
+.lang-switcher__button .footer-lang__label {
+    transition: color 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lang-switcher__button:hover .footer-idioma,
+    .lang-switcher__button:hover .footer-lang__label {
+        color: #1A1E18;
+    }
+}
+
+/* A seta vira para cima enquanto o painel está aberto. */
+.lang-switcher__button .footer-arrow,
+.lang-switcher__button .footer-lang__arrow {
+    transition: transform 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.lang-switcher__button[aria-expanded="true"] .footer-arrow,
+.lang-switcher__button[aria-expanded="true"] .footer-lang__arrow {
+    transform: rotate(180deg);
+}
+
+/* -------------------------------------------------------------------------
+   Painel
+   ------------------------------------------------------------------------- */
+.idioma-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    z-index: 80;
+    width: min(264px, calc(100vw - 32px));
+    padding: 8px;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+        0 26px 52px -26px rgba(16, 18, 16, 0.38),
+        0 2px 8px rgba(16, 18, 16, 0.06);
+    transform-origin: 0 100%;
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    transition:
+        opacity 160ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+        transform 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.idioma-panel[hidden] {
+    display: none !important;
+}
+
+.idioma-panel.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.idioma-panel__title {
+    margin: 0;
+    padding: 8px 12px 6px;
+    color: #7B7E77;
+    font-family: 'Cina GEO', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.idioma-panel__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.idioma-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: #1A1E18;
+    font-family: 'Cina GEO', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .idioma-option:hover {
+        background-color: rgba(26, 30, 24, 0.06);
+    }
+}
+
+.idioma-option:focus-visible {
+    outline: 2px solid #1A1E18;
+    outline-offset: -2px;
+    background-color: rgba(26, 30, 24, 0.06);
+}
+
+.idioma-option__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.idioma-option__name {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.idioma-option.is-active .idioma-option__name {
+    font-weight: 500;
+}
+
+.idioma-option__region {
+    color: #7B7E77;
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+.idioma-option__check {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #1A1E18;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+        opacity 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+        transform 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.idioma-option.is-active .idioma-option__check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* -------------------------------------------------------------------------
+   Preferências independentes
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .idioma-panel,
+    .idioma-option,
+    .idioma-option__check,
+    .lang-switcher__button .footer-idioma,
+    .lang-switcher__button .footer-lang__label,
+    .lang-switcher__button .footer-arrow,
+    .lang-switcher__button .footer-lang__arrow {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .idioma-panel {
+        background-color: #FFFFFF;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    .idioma-panel {
+        background-color: #FFFFFF;
+        box-shadow:
+            0 0 0 2px #1A1E18,
+            0 26px 52px -26px rgba(0, 0, 0, 0.4);
+    }
+
+    .idioma-option__region,
+    .idioma-panel__title {
+        color: #1A1E18;
+    }
+
+    .idioma-option:focus-visible {
+        outline-width: 3px;
+    }
+}
+
+/* No catálogo o seletor vive no rodapé, alinhado à esquerda. */
+.footer-lang__button {
+    gap: 0;
+    color: #5C5C5C;
+    font-size: 13px;
+}
+
+.footer .footer-lang__globe {
+    width: 16px;
+    height: 16px;
+    display: block;
+    opacity: 1;
+}
+
+.footer-lang__label {
+    margin-left: 6px;
+    color: #1A1E18;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.footer .footer-lang__arrow {
+    width: 10px;
+    height: 8px;
+    margin-left: 7px;
+    display: block;
+    opacity: 0.72;
+}

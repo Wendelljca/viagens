@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-i18n="catalog.meta.title">Catálogo de tours — Travel</title>
+    <meta name="description" content="Busque, filtre e monte o seu roteiro entre as experiências da Travel. Guias locais, natureza, praia, ilha e montanha." data-i18n-meta="catalog.meta.description">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="../idioma.css">
+    <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo" data-skip data-i18n="catalog.skip">Pular para o catálogo</a>
+
+    <header class="app-nav" data-topbar>
+        <div class="nav-top">
+            <a class="nav-logo" href="../index.html" aria-label="Travel — página inicial" data-i18n-attr="aria-label:nav.home">
+                <img src="../Assets/logo.svg" alt="Travel" width="224" height="45">
+            </a>
+
+            <div class="nav-actions">
+                <div class="lang-switcher profile-switcher">
+                    <button class="lang-switcher__button profile-button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-top" aria-haspopup="menu" aria-label="Perfil e idioma" data-i18n-attr="aria-label:catalog.profile.label">
+                        <img class="profile-button__img" src="../Assets/Profilepic.jpg" alt="" width="43" height="42">
+                        <span class="sr-only" data-lang-label>Brasil | Português</span>
+                    </button>
+                    <div class="idioma-panel profile-panel" id="idioma-panel-top" data-lang-panel hidden>
+                        <p class="idioma-panel__title" id="idioma-panel-top-title" data-i18n="footer.lang">Idioma</p>
+                        <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-top-title" data-lang-options></ul>
+                    </div>
+                </div>
+
+                <button class="notify-button" type="button" aria-label="Notificações" data-i18n-attr="aria-label:catalog.notify">
+                    <img src="../Assets/Icons-Travel/icones-outline-preto/bell.svg" alt="" width="17" height="18">
+                    <span class="notify-dot" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-search">
+            <form class="search" role="search" data-search-form>
+                <label class="sr-only" for="busca" data-i18n="catalog.search.label">Buscar local</label>
+                <div class="search__field">
+                    <img class="search__icon" src="../Assets/Icons-Travel/icones-outline-preto/search.svg" alt="" width="24" height="24">
+                    <input id="busca" type="search" name="busca" placeholder="Buscar local..." autocomplete="off" spellcheck="false" enterkeyhint="search" data-search data-i18n-placeholder="catalog.search.placeholder">
+                    <button class="search__clear" type="button" aria-label="Limpar busca" data-search-clear hidden data-i18n-attr="aria-label:catalog.search.clear">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="filter-button" type="button" aria-label="Abrir filtros" aria-haspopup="dialog" aria-expanded="false" data-filter-open data-i18n-attr="aria-label:catalog.filter.open">
+                    <img src="../Assets/Icons-Travel/icones-outline-preto/settings.svg" alt="" width="21" height="21">
+                </button>
+            </form>
+        </div>
+
+        <div class="nav-tabs" role="tablist" aria-label="Ver catálogo por" data-i18n-attr="aria-label:catalog.tabs.label">
+            <button class="tab is-active" type="button" role="tab" id="tab-foryou" aria-selected="true" aria-controls="catalogo-panel" tabindex="0" data-tab="foryou"><span data-i18n="catalog.tabs.foryou">Para você</span></button>
+            <button class="tab" type="button" role="tab" id="tab-popular" aria-selected="false" aria-controls="catalogo-panel" tabindex="-1" data-tab="popular"><span data-i18n="catalog.tabs.popular">Populares</span></button>
+            <button class="tab" type="button" role="tab" id="tab-featured" aria-selected="false" aria-controls="catalogo-panel" tabindex="-1" data-tab="featured"><span data-i18n="catalog.tabs.featured">Destaques</span></button>
+        </div>
+    </header>
+
+    <main class="page" id="conteudo" data-page>
+        <section class="middle-content" id="catalogo-panel" role="tabpanel" aria-labelledby="tab-foryou" data-tab-panel>
+            <h2 class="sr-only" id="catalogo-titulo">Tours disponíveis</h2>
+
+            <div class="catalog-meta">
+                <p class="results" data-results><strong>10</strong> experiências</p>
+            </div>
+
+            <ul class="grid" data-grid></ul>
+
+            <noscript>
+                <p class="noscript" data-i18n="catalog.noscript">Este catálogo precisa de JavaScript para buscar, filtrar e montar o roteiro.</p>
+            </noscript>
+
+            <div class="empty" data-empty hidden>
+                <span class="empty__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z"></path>
+                    </svg>
+                </span>
+                <h3 data-i18n="catalog.empty.title">Nada por aqui ainda</h3>
+                <p data-i18n="catalog.empty.text">Nenhum tour combina com essa busca e esses filtros. Tente outra palavra ou volte para o catálogo completo.</p>
+                <button class="empty__btn" type="button" data-clear-filters data-i18n="catalog.empty.action">Limpar busca e filtros</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <nav class="app-footer__inner" aria-label="Navegação do catálogo" data-i18n-attr="aria-label:catalog.footer.label">
+            <a class="footer-item is-active" href="index.html" aria-current="page">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/home.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/home-fill.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.explore">Explorar</span>
+            </a>
+
+            <a class="footer-item" href="../index.html#passeios">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/map.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.map">Mapa</span>
+            </a>
+
+            <a class="footer-item" href="../index.html#diferenciais">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user-pen.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user-pen.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.guide">Guia</span>
+            </a>
+
+            <div class="lang-switcher footer-item footer-item--profile">
+                <button class="lang-switcher__button footer-item__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-footer" aria-haspopup="menu" aria-label="Perfil" data-i18n-attr="aria-label:catalog.footer.profile">
+                    <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user.svg" alt="" width="19" height="18">
+                    <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user.svg" alt="" width="19" height="18">
+                    <span data-i18n="catalog.footer.profile">Perfil</span>
+                </button>
+                <div class="idioma-panel footer-lang-panel" id="idioma-panel-footer" data-lang-panel hidden>
+                    <p class="idioma-panel__title" id="idioma-panel-footer-title" data-i18n="footer.lang">Idioma</p>
+                    <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-footer-title" data-lang-options></ul>
+                </div>
+            </div>
+        </nav>
+    </footer>
+
+    <div class="dock" data-dock hidden aria-hidden="true">
+        <div class="itinerary-bar" data-bar>
+            <div class="itinerary-bar__summary">
+                <span class="itinerary-bar__badge" data-bar-count aria-hidden="true">0</span>
+                <span class="itinerary-bar__text">
+                    <strong data-bar-label data-i18n="catalog.dock.empty">Roteiro vazio</strong>
+                    <span data-bar-total data-i18n="catalog.dock.none">Nenhuma selecionada</span>
+                </span>
+            </div>
+            <button class="itinerary-bar__action" type="button" aria-label="Ver roteiro" aria-haspopup="dialog" aria-expanded="false" data-open-sheet data-i18n-attr="aria-label:catalog.dock.view">
+                <span class="itinerary-bar__action-long" data-i18n="catalog.dock.view">Ver roteiro</span>
+                <span class="itinerary-bar__action-short" aria-hidden="true" data-i18n="catalog.dock.viewShort">Ver</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="sheet-layer" data-sheet-layer hidden>
+        <div class="sheet-backdrop" data-sheet-backdrop></div>
+
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-sheet>
+            <div class="sheet__grab" data-sheet-grab>
+                <span class="sheet__handle" aria-hidden="true"></span>
+                <header class="sheet__header">
+                    <div>
+                        <h2 id="sheet-title" data-i18n="catalog.sheet.title">Seu roteiro</h2>
+                        <p data-sheet-subtitle data-i18n="catalog.sheet.none">Nenhuma experiência selecionada</p>
+                    </div>
+                    <button class="icon-button" type="button" aria-label="Fechar roteiro" data-close-sheet data-i18n-attr="aria-label:catalog.sheet.close">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </header>
+            </div>
+
+            <div class="sheet__body">
+                <ul class="itinerary" data-itinerary></ul>
+
+                <div class="sheet__empty" data-sheet-empty hidden>
+                    <span class="sheet__empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z"></path>
+                        </svg>
+                    </span>
+                    <h3 data-i18n="catalog.sheet.empty.title">Seu roteiro está vazio</h3>
+                    <p data-i18n="catalog.sheet.empty.text">Toque em um tour no catálogo para começar a montar a sua viagem.</p>
+                    <button class="sheet__empty-btn" type="button" data-close-sheet data-i18n="catalog.sheet.empty.action">Explorar tours</button>
+                </div>
+            </div>
+
+            <footer class="sheet__footer" data-sheet-footer>
+                <div class="sheet__total">
+                    <span data-i18n="catalog.sheet.total">Total por pessoa</span>
+                    <strong data-sheet-total>R$ 0</strong>
+                </div>
+                <a class="sheet__cta" href="../index.html#reserva" data-i18n="catalog.sheet.cta">Continuar para reserva</a>
+                <button class="sheet__clear" type="button" data-clear-all data-i18n="catalog.sheet.clear">Limpar roteiro</button>
+            </footer>
+        </section>
+    </div>
+
+    <div class="filter-layer" data-filter-layer hidden>
+        <div class="filter-backdrop" data-filter-backdrop></div>
+
+        <section class="filter-panel" role="dialog" aria-modal="true" aria-labelledby="filter-title" data-filter-panel>
+            <header class="filter-panel__head">
+                <h2 id="filter-title" data-i18n="catalog.filter.title">Filtros</h2>
+                <button class="icon-button" type="button" aria-label="Fechar filtros" data-filter-close data-i18n-attr="aria-label:catalog.filter.close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="filter-panel__body">
+                <p class="filter-label" data-i18n="catalog.filter.category">Filtrar por categoria</p>
+                <div class="chips" role="group" aria-label="Filtrar por categoria" data-chips data-i18n-attr="aria-label:catalog.filter.category">
+                    <button class="chip" type="button" data-filter="Todos" aria-pressed="true" data-i18n="catalog.filter.all">Todos</button>
+                    <button class="chip" type="button" data-filter="Natureza" aria-pressed="false" data-i18n="catalog.category.nature">Natureza</button>
+                    <button class="chip" type="button" data-filter="Aventura" aria-pressed="false" data-i18n="catalog.category.adventure">Aventura</button>
+                    <button class="chip" type="button" data-filter="Praia" aria-pressed="false" data-i18n="catalog.category.beach">Praia</button>
+                    <button class="chip" type="button" data-filter="Ilha" aria-pressed="false" data-i18n="catalog.category.island">Ilha</button>
+                    <button class="chip" type="button" data-filter="Montanha" aria-pressed="false" data-i18n="catalog.category.mountain">Montanha</button>
+                </div>
+
+                <div class="filter-group">
+                    <p class="filter-label" data-i18n="catalog.filter.duration">Filtrar por duração</p>
+                    <div class="duration" role="group" aria-label="Filtrar por duração" data-duration data-i18n-attr="aria-label:catalog.filter.duration">
+                        <button class="duration__btn" type="button" data-duration-value="all" aria-pressed="true" data-i18n="catalog.duration.all">Qualquer</button>
+                        <button class="duration__btn" type="button" data-duration-value="short" aria-pressed="false" data-i18n="catalog.duration.short">Até 4h</button>
+                        <button class="duration__btn" type="button" data-duration-value="half" aria-pressed="false" data-i18n="catalog.duration.half">5–7h</button>
+                        <button class="duration__btn" type="button" data-duration-value="full" aria-pressed="false" data-i18n="catalog.duration.full">8h+</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="sort">
+                        <span class="filter-label" data-i18n="catalog.sort.label">Ordenar por</span>
+                        <select data-sort>
+                            <option value="featured" data-i18n="catalog.sort.featured">Recomendados</option>
+                            <option value="price-asc" data-i18n="catalog.sort.price">Menor preço</option>
+                            <option value="rating-desc" data-i18n="catalog.sort.rating">Melhor avaliados</option>
+                            <option value="duration-asc" data-i18n="catalog.sort.duration">Mais curtos</option>
+                        </select>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </label>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="filter-clear" type="button" data-clear-filters data-i18n="catalog.filter.clear">Limpar filtros</button>
+                    <button class="filter-done" type="button" data-filter-close data-i18n="catalog.filter.done">Ver resultados</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <p class="sr-only" role="status" aria-live="polite" data-live></p>
+    <p class="sr-only" role="status" aria-live="polite" data-results-live></p>
+
+    <template id="tour-template">
+        <li class="tour-card" data-card>
+            <div class="tour-card__inner" data-inner>
+                <div class="tour-card__media">
+                    <img class="tour-card__img" data-img alt="" width="560" height="640" loading="lazy" decoding="async">
+                    <span class="tour-card__shade" aria-hidden="true"></span>
+
+                    <span class="pill pill--rating">
+                        <img src="../Assets/Icons-Travel/Icones-preenchido/star-fill.svg" alt="" width="12" height="11">
+                        <span data-rating></span>
+                        <span class="sr-only" data-rating-suffix data-i18n="catalog.card.ratingSuffix"> de 5 estrelas</span>
+                    </span>
+
+                    <span class="pill pill--duration">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="8.5"></circle>
+                            <path d="M12 7.5V12l3 2"></path>
+                        </svg>
+                        <span class="sr-only" data-duration-prefix data-i18n="catalog.card.durationPrefix">Duração </span>
+                        <span data-duration></span>
+                    </span>
+
+                    <span class="tour-card__selected" data-selected-badge hidden aria-hidden="true" data-i18n="catalog.card.selected">No roteiro</span>
+                </div>
+
+                <div class="tour-card__body">
+                    <p class="tour-card__category" data-category></p>
+                    <h3 class="tour-card__title" data-title></h3>
+                    <p class="tour-card__place">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path>
+                            <circle cx="12" cy="10.5" r="2.2"></circle>
+                        </svg>
+                        <span data-place></span>
+                    </p>
+                    <div class="tour-card__foot">
+                        <p class="tour-card__price"><strong data-price></strong><span data-per-person data-i18n="catalog.card.perPerson">/pessoa</span></p>
+                        <span class="tour-card__add" data-add aria-hidden="true">
+                            <svg class="icon-arrow" viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <a class="tour-card__hit" href="#" data-open-tour></a>
+            </div>
+        </li>
+    </template>
+
+    <script src="../idiomas/pt.js"></script>
+    <script src="../idiomas/en.js"></script>
+    <script src="../idiomas/es.js"></script>
+    <script src="../idiomas/fr.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="tours.js"></script>
+    <script src="catalogo.js"></script>
+</body>
+</html>

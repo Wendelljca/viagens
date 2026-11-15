@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-i18n="meta.title">Viagens</title>
+    <meta name="description" content="Um lugar onde a natureza e a aventura se unem. Passeios, guias e reservas com a Travel." data-i18n-meta="meta.description">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="idioma.css">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo" data-i18n="main.skip">Pular para o conteúdo</a>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="Assets/logo.svg" alt="Travel" width="224" height="45">
+            </div>
+            <div class="navbar-links">
+                <a href="#passeios" class="nav-link" data-i18n="nav.tours">Nossos Passeios</a>
+                <a href="#diferenciais" class="nav-link" data-i18n="nav.about">Sobre Nos</a>
+                <a href="catalogo/index.html" class="nav-link" data-i18n="nav.booking">Reserva</a>
+                <a href="#faq" class="nav-link" data-i18n="nav.faq">Perguntas frequentes</a>
+            </div>
+            <button class="navbar-button" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menu" data-i18n-attr="aria-label:nav.open">
+                <img src="Assets/ver mais.svg" alt="" width="50" height="45">
+                <span class="navbar-button__close" aria-hidden="true"></span>
+            </button>
+        </div>
+        <nav class="menu-panel" id="menu-panel" aria-label="Menu principal" data-i18n-attr="aria-label:nav.menu">
+            <ul>
+                <li><a href="#passeios" data-i18n="nav.tours">Nossos Passeios</a></li>
+                <li><a href="#diferenciais" data-i18n="nav.about">Sobre Nos</a></li>
+                <li><a href="catalogo/index.html" data-i18n="nav.booking">Reserva</a></li>
+                <li><a href="#faq" data-i18n="nav.faq">Perguntas frequentes</a></li>
+            </ul>
+        </nav>
+    </nav>
+
+    <main class="main-section" id="conteudo">
+        <div class="main-background">
+            <img src="Assets/fundo-01.png" alt="Fundo" data-i18n-attr="alt:common.background">
+        </div>
+        <div class="main-content">
+            <h1 class="main-title" data-i18n="hero.title">Explore Lugares Que Ninguém te Conta</h1>
+            <p class="main-subtitle" data-i18n="hero.subtitle">Um lugar onde a natureza e a aventura se unem</p>
+            <a class="main-cta" href="catalogo/index.html">
+                <span class="main-cta-text" data-i18n="hero.cta">Reserve Agora</span>
+            </a>
+            <div class="carousel-nav">
+                <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Anterior" data-i18n-attr="aria-label:hero.prev">
+                    <img class="carousel-btn__icon carousel-btn__icon--rest" src="Assets/arrow-left.svg" alt="" width="70" height="70">
+                    <img class="carousel-btn__icon carousel-btn__icon--hover" src="Assets/arrow-right.svg" alt="" width="70" height="70">
+                </button>
+                <button class="carousel-btn carousel-btn--next" type="button" aria-label="Próximo" data-i18n-attr="aria-label:hero.next">
+                    <img class="carousel-btn__icon carousel-btn__icon--rest" src="Assets/arrow-left.svg" alt="" width="70" height="70">
+                    <img class="carousel-btn__icon carousel-btn__icon--hover" src="Assets/arrow-right.svg" alt="" width="70" height="70">
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <section class="diferenciais" id="diferenciais">
+        <div class="diferenciais-texto">
+            <h2 class="diferenciais-titulo" data-i18n="diff.title">Diferenciais</h2>
+            <p class="diferenciais-paragrafo" data-i18n="diff.lede">Experimente uma variedade de benefícios ao usar nossos serviços</p>
+        </div>
+        <div class="diferenciais-itens">
+            <div class="diferencial diferencial1">
+                <img src="Assets/share.svg" alt="Chegada assistida" class="diferencial-icone" width="76.06" height="76.08" data-i18n-attr="alt:diff.arrival.title">
+                <div class="diferencial-texto">
+                    <h3 class="diferencial-titulo" data-i18n="diff.arrival.title">Chegada assistida</h3>
+                    <p class="diferencial-paragrafo" data-i18n="diff.arrival.text">Carona do aeroporto ate o hotel com classe</p>
+                </div>
+            </div>
+            <div class="diferencial diferencial2">
+                <img src="Assets/carteira.svg" alt="Reserva fácil" class="diferencial-icone" data-i18n-attr="alt:diff.booking.title">
+                <div class="diferencial-texto">
+                    <h3 class="diferencial-titulo" data-i18n="diff.booking.title">Reserva fácil</h3>
+                    <p class="diferencial-paragrafo" data-i18n="diff.booking.text">Agendamento rápido e fácil para seus passeios</p>
+                </div>
+            </div>
+            <div class="diferencial diferencial3">
+                <img src="Assets/pessoas.svg" alt="Seu melhor guia" class="diferencial-icone" data-i18n-attr="alt:diff.guide.title">
+                <div class="diferencial-texto">
+                    <h3 class="diferencial-titulo" data-i18n="diff.guide.title">Seu melhor guia</h3>
+                    <p class="diferencial-paragrafo" data-i18n="diff.guide.text">Seu guia completo para viajar com segurança</p>
+                </div>
+            </div>
+            <div class="diferencial diferencial4">
+                <img src="Assets/promos.svg" alt="Muitas promoções" class="diferencial-icone" data-i18n-attr="alt:diff.promos.title">
+                <div class="diferencial-texto">
+                    <h3 class="diferencial-titulo" data-i18n="diff.promos.title">Muitas promoções</h3>
+                    <p class="diferencial-paragrafo" data-i18n="diff.promos.text">Diversas promoções e sorteios de passeios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tour" id="passeios">
+        <h2 class="tour-titulo" data-i18n="tours.title">Escolha seu tour</h2>
+        <div class="cards">
+            <a href="catalogo/index.html" class="card card1">
+                <div class="parte-de-cima">
+                    <img src="Assets/tour-02.png" alt="Tour" class="tour-img" data-i18n-attr="alt:common.tour">
+                    <div class="avaliacao">
+                        <span class="avaliacao-texto">5.0</span>
+                        <img src="Assets/estrela.svg" alt="Estrela" class="avaliacao-estrela" data-i18n-attr="alt:common.star">
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="textos">
+                        <p class="mini-titulo" data-i18n="tours.card1">Você e a Natureza</p>
+                        <div class="precos">
+                            <span class="preco-valor">R$500</span>
+                            <span class="preco-barra">/</span>
+                            <span class="preco-pessoa" data-i18n="tours.person">pessoa</span>
+                        </div>
+                    </div>
+                    <div class="botao">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+            <a href="catalogo/index.html" class="card card2">
+                <div class="parte-de-cima">
+                    <img src="Assets/tour-01.png" alt="Tour" class="tour-img" data-i18n-attr="alt:common.tour">
+                    <div class="avaliacao">
+                        <span class="avaliacao-texto">4.9</span>
+                        <img src="Assets/estrela.svg" alt="Estrela" class="avaliacao-estrela" data-i18n-attr="alt:common.star">
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="textos">
+                        <p class="mini-titulo" data-i18n="tours.card2">Passeio de Jipe</p>
+                        <div class="precos">
+                            <span class="preco-valor">R$1000</span>
+                            <span class="preco-barra">/</span>
+                            <span class="preco-pessoa" data-i18n="tours.person">pessoa</span>
+                        </div>
+                    </div>
+                    <div class="botao">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+            <a href="catalogo/index.html" class="card card3">
+                <div class="parte-de-cima">
+                    <img src="Assets/tour-03.png" alt="Tour" class="tour-img" data-i18n-attr="alt:common.tour">
+                    <div class="avaliacao">
+                        <span class="avaliacao-texto">5.0</span>
+                        <img src="Assets/estrela.svg" alt="Estrela" class="avaliacao-estrela" data-i18n-attr="alt:common.star">
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="textos">
+                        <p class="mini-titulo" data-i18n="tours.card3">Passeio de Trilha</p>
+                        <div class="precos">
+                            <span class="preco-valor">R$780</span>
+                            <span class="preco-barra">/</span>
+                            <span class="preco-pessoa" data-i18n="tours.person">pessoa</span>
+                        </div>
+                    </div>
+                    <div class="botao">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+            <a href="catalogo/index.html" class="card card4">
+                <div class="parte-de-cima">
+                    <img src="Assets/tour-04.jpg" alt="Tour" class="tour-img" data-i18n-attr="alt:common.tour">
+                    <div class="avaliacao">
+                        <span class="avaliacao-texto">5.0</span>
+                        <img src="Assets/estrela.svg" alt="Estrela" class="avaliacao-estrela" data-i18n-attr="alt:common.star">
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="textos">
+                        <p class="mini-titulo" data-i18n="tours.card4">Passeios de Praia</p>
+                        <div class="precos">
+                            <span class="preco-valor">R$1150</span>
+                            <span class="preco-barra">/</span>
+                            <span class="preco-pessoa" data-i18n="tours.person">pessoa</span>
+                        </div>
+                    </div>
+                    <div class="botao">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="rail-meter" aria-hidden="true">
+            <span class="rail-meter__fill" data-rail-fill></span>
+        </div>
+        <div class="tour-butao">
+            <a href="catalogo/index.html" class="see-all-btn" data-i18n="tours.seeAll">See all</a>
+        </div>
+    </section>
+
+    <section class="aproveite">
+        <div class="aproveite-container">
+            <img src="Assets/background-farol.png" alt="Farol" class="aproveite-img" data-i18n-attr="alt:aproveite.alt">
+            <div class="aproveite-texto">
+                <h2 class="aproveite-titulo" data-i18n="aproveite.title">Aproveite sua viagem</h2>
+                <p class="aproveite-paragrafo" data-i18n="aproveite.text">Um lugar onde a natureza e a aventura se unem.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog">
+        <div class="blog-esquerda">
+            <h2 class="blog-titulo" data-i18n="blog.title">Blog sobre viagens</h2>
+        </div>
+        <div class="blog-direita">
+            <p class="blog-paragrafo" data-i18n="blog.text">A ilha mais exótica da Europa no oceano azul, com clima ameno e natureza paradisíaca.</p>
+            <a href="#" class="blog-btn" data-i18n="blog.cta">Leia todos os artigos</a>
+        </div>
+    </section>
+
+    <section class="feed">
+        <a href="#" class="feed-principal">
+            <div class="feed-imagem">
+                <img src="Assets/Viagens-01.png" alt="Viagem" data-i18n-attr="alt:common.trip">
+                <div class="tempoDeLeitura">
+                    <div class="tempoDeLeitura-texto">
+                        <img src="Assets/Relogio.svg" alt="Relógio" class="feed-relogio" data-i18n-attr="alt:common.clock">
+                        <span class="feed-leitura" data-i18n="feed.min4">4 min de leitura</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feed-bottom">
+                <div class="feed-esquerda">
+                    <p class="feed-titulo" data-i18n="feed.one.title">Ilha Com Natureza Bonita</p>
+                    <div class="feed-assuntos">
+                        <span class="feed-assunto" data-i18n="feed.tag.travel">Viagens</span>
+                        <span class="feed-assunto" data-i18n="feed.tag.nature">Natureza</span>
+                        <span class="feed-assunto" data-i18n="feed.tag.rocks">Rochas.</span>
+                    </div>
+                </div>
+                <div class="feed-direita">
+                    <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                </div>
+            </div>
+        </a>
+        <div class="feed-normal">
+            <a href="#" class="feed-card">
+                <div class="feed-imagem">
+                    <img src="Assets/Viagens-02.png" alt="Viagem" data-i18n-attr="alt:common.trip">
+                    <div class="tempoDeLeitura">
+                        <div class="tempoDeLeitura-texto">
+                            <img src="Assets/Relogio.svg" alt="Relógio" class="feed-relogio" data-i18n-attr="alt:common.clock">
+                            <span class="feed-leitura" data-i18n="feed.min7">7 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feed-bottom">
+                    <div class="feed-esquerda">
+                        <p class="feed-titulo" data-i18n="feed.two.title">Clima No Travel</p>
+                        <div class="feed-assuntos">
+                            <span class="feed-assunto" data-i18n="feed.tag.climate">Clima</span>
+                            <span class="feed-assunto" data-i18n="feed.tag.nature">Natureza</span>
+                            <span class="feed-assunto" data-i18n="feed.tag.brand">Travel.</span>
+                        </div>
+                    </div>
+                    <div class="feed-direita">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+            <a href="#" class="feed-card">
+                <div class="feed-imagem">
+                    <img src="Assets/Viagens-03.png" alt="Viagem" data-i18n-attr="alt:common.trip">
+                    <div class="tempoDeLeitura">
+                        <div class="tempoDeLeitura-texto">
+                            <img src="Assets/Relogio.svg" alt="Relógio" class="feed-relogio" data-i18n-attr="alt:common.clock">
+                            <span class="feed-leitura" data-i18n="feed.min9">9 min de leitura</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="feed-bottom">
+                    <div class="feed-esquerda">
+                        <p class="feed-titulo" data-i18n="feed.three.title">Caminhadas Nas Montanhas</p>
+                        <div class="feed-assuntos">
+                            <span class="feed-assunto" data-i18n="feed.tag.travel">Viagens</span>
+                            <span class="feed-assunto" data-i18n="feed.tag.nature">Natureza</span>
+                            <span class="feed-assunto" data-i18n="feed.tag.rocks">Rochas.</span>
+                        </div>
+                    </div>
+                    <div class="feed-direita">
+                        <img src="Assets/butao.svg" alt="Ir" data-i18n-attr="alt:common.go">
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="viagem-incrivel" id="reserva">
+        <div class="viagem-incrivel-conteudo">
+            <h2 class="viagem-incrivel-titulo" data-i18n="final.title">Torne sua viagem incrível com Travel</h2>
+            <button class="main-cta">
+                <span class="main-cta-text" data-i18n="final.cta">Reserve Agora</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="footer" id="faq">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <img src="Assets/logo.svg" alt="Travel">
+            </div>
+            <div class="footer-links">
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.about">Sobre Nós</h3>
+                    <div class="footer-grupo-links">
+                        <a href="#" class="footer-link" data-i18n="footer.guides">Nossos Guias</a>
+                        <a href="#" class="footer-link" data-i18n="footer.blogs">Blogs</a>
+                        <a href="#" class="footer-link" data-i18n="footer.contact">Contate-Nos</a>
+                    </div>
+                </div>
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.faq">FAQ</h3>
+                    <div class="footer-grupo-links">
+                        <a href="#" class="footer-link" data-i18n="footer.personal">Viagem Pessoal</a>
+                        <a href="#" class="footer-link" data-i18n="footer.group">Viagem Em Grupo</a>
+                        <a href="#" class="footer-link" data-i18n="footer.payment">Pagamento De Excursão</a>
+                    </div>
+                </div>
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.more">Mais Informações</h3>
+                    <div class="footer-grupo-links">
+                        <a href="#" class="footer-link" data-i18n="footer.terms">Termos De Uso</a>
+                        <a href="#" class="footer-link" data-i18n="footer.health">Saúde E Segurança</a>
+                        <a href="#" class="footer-link" data-i18n="footer.privacy">Política De Privacidade</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-divisor"></div>
+            <div class="footer-copyright">
+                <div class="footer-copyright-esquerda-wrap lang-switcher">
+                    <button class="footer-copyright-esquerda lang-switcher__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel" aria-haspopup="menu" aria-label="Idioma" data-i18n-attr="aria-label:footer.lang">
+                        <img src="Assets/globo.svg" alt="Globo" class="footer-globo" data-i18n-attr="alt:common.globe">
+                        <span class="footer-idioma" data-lang-label>Brasil | Português</span>
+                        <img src="Assets/arrow-bottom.svg" alt="Expandir" class="footer-arrow" data-i18n-attr="alt:common.expand">
+                    </button>
+                    <div class="idioma-panel" id="idioma-panel" data-lang-panel hidden>
+                        <p class="idioma-panel__title" id="idioma-panel-title" data-i18n="footer.lang">Idioma</p>
+                        <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-title" data-lang-options></ul>
+                    </div>
+                </div>
+                <span class="footer-direitos" data-i18n="footer.rights">©Wendell, todos os direitos reservados, Brasília/DF, Brasil</span>
+                <div class="footer-icones">
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Youtube.svg" alt="Youtube">
+                    </a>
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Instagram.svg" alt="Instagram">
+                    </a>
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Facebook.svg" alt="Facebook">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="idiomas/pt.js"></script>
+    <script src="idiomas/en.js"></script>
+    <script src="idiomas/es.js"></script>
+    <script src="idiomas/fr.js"></script>
+    <script src="i18n.js"></script>
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

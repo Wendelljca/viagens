@@ -1,0 +1,10 @@
+Add to the head section of web page.<link href="https://db.onlinewebfonts.com/c/3aa5dadbad07e8d9cbb082836afd505a?family=Cina+GEO+Test+Medium" rel="stylesheet">orUsing @import CSS directive, put the following line in add to your css file.(http | https)@import url(https://db.onlinewebfonts.com/c/3aa5dadbad07e8d9cbb082836afd505a?family=Cina+GEO+Test+Medium);orUse font-face declaration Fonts.(http | https)
+@font-face {
+    font-family: "Cina GEO Test Medium";
+    src: url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.eot");
+    src: url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/3aa5dadbad07e8d9cbb082836afd505a.svg#Cina GEO Test Medium")format("svg");
+}

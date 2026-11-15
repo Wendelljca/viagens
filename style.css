@@ -1,0 +1,1037 @@
+@font-face {
+    font-family: 'Cina GEO';
+    src: url('Assets/Fonte/cina-geo-font-family/CinaGEOTest-Thin-BF6401589a20010.otf') format('opentype');
+    font-weight: 100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cina GEO';
+    src: url('Assets/Fonte/cina-geo-font-family/CinaGEOTest-Light-BF64015899c5366.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cina GEO';
+    src: url('Assets/Fonte/cina-geo-font-family/CinaGEOTest-Regular-BF640158993b49e.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cina GEO';
+    src: url('Assets/Fonte/cina-geo-font-family/CinaGEOTest-Medium-BF64015899849c0.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Cina GEO';
+    src: url('Assets/Fonte/cina-geo-font-family/CinaGEOTest-SemiBold-BF64015899cbc35.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    background-color: #FFFFFF;
+    font-family: 'Cina GEO', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background-color: transparent;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+
+
+.navbar-container {
+    width: 1369px;
+    height: 100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.navbar-logo {
+    width: 224px;
+    height: 45px;
+    cursor: pointer;
+}
+
+.navbar-logo img {
+    width: 224px;
+    height: 45px;
+    display: block;
+}
+
+.navbar-links {
+    width: 550px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-link {
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1E18;
+    text-decoration: none;
+    text-align: center;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.nav-separator {
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1E18;
+    line-height: 20px;
+}
+
+.navbar-button {
+    width: 50px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-button img {
+    width: 50px;
+    height: 45px;
+    display: block;
+}
+
+/* Main Section */
+.main-section {
+    width: 1369px;
+    height: 868px;
+    margin: 0 auto;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.main-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.main-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+}
+
+.main-title {
+    font-family: 'Cina GEO';
+    font-size: 96px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-align: left;
+    margin: 93px 0 0 65px;
+    line-height: 1.1;
+}
+
+.main-subtitle {
+    font-family: 'Cina GEO';
+    font-size: 36px;
+    font-weight: 400;
+    color: #F4F4F4;
+    text-align: left;
+    margin: 36px 0 0 65px;
+    line-height: 1.2;
+}
+
+.main-cta {
+    width: 301px;
+    min-width: 301px;
+    height: 87px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 32px;
+    margin: 100px 0 0 65px;
+    padding: 0 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-cta-text {
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 600;
+    color: transparent;
+    background-image: url('Assets/fundo-01.png');
+    background-size: cover;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.carousel-nav {
+    display: flex;
+    gap: 30px;
+    margin: 159px 0 0 65px;
+    align-items: center;
+}
+
+.carousel-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn img {
+    width: 70px;
+    height: 70px;
+    display: block;
+}
+
+/* Two icons per button: outline at rest, solid on hover. Both are in the
+   DOM so the swap never waits on a network request. */
+.carousel-btn__icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 180ms ease;
+}
+
+.carousel-btn__icon--hover {
+    opacity: 0;
+}
+
+/* Both buttons start from arrow-left. The next arrow is the same asset
+   mirrored, so the pair reads as one family:  ←  →  */
+.carousel-btn--next .carousel-btn__icon--rest {
+    transform: scaleX(-1);
+}
+
+/* On hover the solid arrow-right takes over. Mirroring is re-applied per
+   side so each arrow keeps pointing where it always pointed:  ←  →  */
+.carousel-btn--prev .carousel-btn__icon--hover {
+    transform: scaleX(-1);
+}
+
+.carousel-btn:focus-visible .carousel-btn__icon--rest {
+    opacity: 0;
+}
+
+.carousel-btn:focus-visible .carousel-btn__icon--hover {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .carousel-btn:hover .carousel-btn__icon--rest {
+        opacity: 0;
+    }
+
+    .carousel-btn:hover .carousel-btn__icon--hover {
+        opacity: 1;
+    }
+}
+
+/* Diferenciais */
+.diferenciais {
+    width: 1369px;
+    height: 448px;
+    margin: 100px auto 0;
+}
+
+.diferenciais-texto {
+    width: 769px;
+    height: 147px;
+    margin: 0 auto;
+}
+
+.diferenciais-titulo {
+    font-family: 'Cina GEO';
+    font-size: 78px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: center;
+    line-height: 1;
+}
+
+.diferenciais-paragrafo {
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 300;
+    color: #606060;
+    text-align: center;
+    margin-top: 24px;
+    line-height: 1.2;
+}
+
+.diferenciais-itens {
+    width: 1240px;
+    height: 171.59px;
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 105px auto 0;
+}
+
+.diferencial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.diferencial-icone {
+    width: 76.06px;
+    height: 76.08px;
+    display: block;
+}
+
+.diferencial-texto {
+    margin-top: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.diferencial-titulo {
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.diferencial-paragrafo {
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 400;
+    color: #606060;
+    text-align: center;
+    margin-top: 11px;
+    line-height: 1.2;
+}
+
+/* Tour */
+.tour {
+    width: 1369px;
+    height: 862px;
+    margin: 100px auto 0;
+}
+
+.tour-titulo {
+    font-family: 'Cina GEO';
+    font-size: 78px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1;
+    margin: 60px;
+}
+
+.cards {
+    width: 1240px;
+    height: auto;
+    margin: 100px auto 0;
+    display: flex;
+    gap: 41px;
+    align-items: stretch;
+}
+
+.card {
+    width: 279.39px;
+    height: auto;
+    min-height: 451px;
+    border-radius: 32px;
+    position: relative;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+
+.parte-de-cima {
+    position: relative;
+    flex: 0 0 auto;
+    width: 279.39px;
+    overflow: hidden;
+    border-radius: 32px;
+}
+
+.tour-img {
+    width: 279.38px;
+    height: 342.23px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 32px;
+    display: block;
+}
+
+.avaliacao {
+    position: absolute;
+    top: 15px;
+    right: 19px;
+    width: 99.95px;
+    height: 44px;
+    border-radius: 53px;
+    background-color: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.avaliacao-texto {
+    width: 29.99px;
+    height: 24px;
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 24px;
+    text-align: center;
+}
+
+.avaliacao-estrela {
+    width: 24.17px;
+    height: 22.83px;
+    display: block;
+}
+
+.bottom {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 18px;
+    box-sizing: border-box;
+}
+
+.textos {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.mini-titulo {
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.precos {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin-top: 4px;
+}
+
+.preco-valor {
+    font-family: 'Cina GEO';
+    font-size: 22px;
+    font-weight: 600;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1;
+}
+
+.preco-barra {
+    font-family: 'Cina GEO';
+    font-size: 28px;
+    font-weight: 100;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1;
+}
+
+.preco-pessoa {
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 300;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1;
+}
+
+.botao {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botao img {
+    display: block;
+}
+
+.tour-butao {
+    margin-top: 65px;
+    display: flex;
+    justify-content: center;
+}
+
+.see-all-btn {
+    width: 301px;
+    height: 87px;
+    border-radius: 36px;
+    border: 2px solid #1A1E18;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1E18;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+/* Aproveite sua viagem */
+.aproveite {
+    width: 1352px;
+    height: 698px;
+    margin: 100px auto 0;
+}
+
+.aproveite-container {
+    position: relative;
+    width: 1352px;
+    height: 698px;
+    overflow: hidden;
+    border-radius: 32px;
+}
+
+.aproveite-img {
+    width: 1352px;
+    height: 698px;
+    border-radius: 32px;
+    object-fit: cover;
+    display: block;
+}
+
+.aproveite-texto {
+    position: absolute;
+    top: 75px;
+    left: 62px;
+    right: 762px;
+    bottom: 313px;
+}
+
+.aproveite-titulo {
+    font-family: 'Cina GEO';
+    font-size: 76px;
+    font-weight: 500;
+    color: #FFFFFF;
+    text-align: left;
+    line-height: 1.1;
+}
+
+.aproveite-paragrafo {
+    font-family: 'Cina GEO';
+    font-size: 36px;
+    font-weight: 400;
+    color: #F4F4F4;
+    text-align: left;
+    margin-top: 36px;
+    line-height: 1.2;
+}
+
+/* Blog */
+.blog {
+    width: 1238px;
+    height: 326px;
+    margin: 100px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.blog-esquerda {
+    width: 440.44px;
+    height: 188px;
+}
+
+.blog-titulo {
+    font-family: 'Cina GEO';
+    font-size: 78px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1.1;
+}
+
+.blog-direita {
+    width: 650.13px;
+    height: 266px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+}
+
+.blog-paragrafo {
+    font-family: 'Cina GEO';
+    font-size: 36px;
+    font-weight: 400;
+    color: #606060;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.blog-btn {
+    width: 357.12px;
+    height: 87px;
+    border-radius: 36px;
+    border: 2px solid #1A1E18;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 32px;
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 600;
+    color: #1A1E18;
+    text-align: left;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+/* Feed */
+.feed {
+    width: 1240px;
+    height: 768.44px;
+    margin: 100px auto 0;
+    display: flex;
+    gap: 33px;
+}
+
+.feed-principal {
+    width: 594.75px;
+    height: 758px;
+    position: relative;
+    border-radius: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+
+.feed-normal {
+    width: 613.07px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    flex-shrink: 0;
+}
+
+.feed-card {
+    width: 613.07px;
+    height: 360.44px;
+    position: relative;
+    border-radius: 32px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+
+.feed-imagem {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+}
+
+.feed-imagem > img {
+    width: 100%;
+    height: 100%;
+    object-position: center 100%;
+    border-radius: 32px 32px 0 0;
+    display: block;
+}
+
+.tempoDeLeitura {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 234.93px;
+    height: 44px;
+    border-radius: 53px;
+    background-color: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tempoDeLeitura-texto {
+    width: 190.03px;
+    height: 24.52px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.feed-relogio {
+    width: 24.52px;
+    height: 24.52px;
+    display: block;
+}
+
+.feed-leitura {
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 400;
+    color: #FFFFFF;
+    text-align: left;
+    line-height: 1;
+}
+
+.feed-bottom {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 171px;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.feed-esquerda {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.feed-titulo {
+    font-family: 'Cina GEO';
+    font-size: 24px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.feed-assuntos {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.feed-assunto {
+    height: 30px;
+    padding: 0 20px;
+    border-radius: 78px;
+    background-color: #F4F4F4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 400;
+    color: #8B8B8B;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.feed-direita {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feed-direita img {
+    width: 42.81px;
+    height: 42.81px;
+    display: block;
+}
+
+/* Viagem incrível */
+.viagem-incrivel {
+    width: 1240px;
+    height: 600px;
+    margin: 100px auto 0;
+    background-image: url('Assets/Background-final.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viagem-incrivel-conteudo {
+    width: 1184px;
+    height: 405.44px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.viagem-incrivel-titulo {
+    font-family: 'Cina GEO';
+    font-size: 86px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.viagem-incrivel .main-cta {
+    margin: 112px 0 0;
+}
+
+/* Footer */
+.footer {
+    width: 1355px;
+    height: 343px;
+    margin: 100px auto 0;
+    padding: 58px 58px 0;
+    background-color: #EEEEEE;
+    border-radius: 32px;
+    overflow: visible;
+}
+
+.footer-top {
+    height: 100px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    width: 222px;
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    width: 161px;
+    height: 39px;
+    margin-top: 8px;
+    display: block;
+}
+
+.footer-links {
+    width: 767px;
+    height: 100px;
+    margin-left: 250px;
+    display: flex;
+    gap: 150px;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.footer-grupo {
+    flex-shrink: 0;
+}
+
+.footer-grupo-titulo {
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 400;
+    color: #1A1E18;
+    line-height: 1.2;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.footer-grupo-links {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-link {
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 400;
+    color: #8A8A8A;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-bottom {
+    margin-top: 57px;
+}
+
+.footer-divisor {
+    width: 1239px;
+    height: 4px;
+    background-color: #D9D9D9;
+    border-radius: 105px;
+}
+
+.footer-copyright {
+    margin-top: 29px;
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.footer-copyright-esquerda {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.footer-globo {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.footer-idioma {
+    margin-left: 6px;
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 500;
+    color: #606060;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-kerning: none;
+    letter-spacing: 0.15px;
+}
+
+.footer-arrow {
+    width: 10px;
+    height: 8px;
+    margin-left: 7px;
+    display: block;
+}
+
+.footer-direitos {
+    margin-left: 29px;
+    font-family: 'Cina GEO';
+    font-size: 16px;
+    font-weight: 500;
+    color: #606060;
+    line-height: 1.2;
+    text-align: left;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-kerning: none;
+    letter-spacing: 0.15px;
+}
+
+.footer-icones {
+    width: 192px;
+    height: 40px;
+    margin-left: auto;
+    display: flex;
+    gap: 36px;
+    flex-shrink: 0;
+}
+
+.footer-icone {
+    width: 40px;
+    height: 40px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.footer-icone img {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #1A1E18;
+    outline-offset: 4px;
+}
+
+.main-section .main-cta:focus-visible,
+.viagem-incrivel .main-cta:focus-visible {
+    outline-color: #FFFFFF;
+}
