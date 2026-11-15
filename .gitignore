@@ -6,6 +6,7 @@ desktop.ini
 # Editores
 .vscode/*
 !.vscode/settings.json
+!.vscode/tasks.json
 *.swp
 *~
 
