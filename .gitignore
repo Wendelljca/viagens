@@ -6,9 +6,11 @@ desktop.ini
 # Editores
 .vscode/*
 !.vscode/settings.json
-!.vscode/tasks.json
 *.swp
 *~
+
+# Ferramentas locais de desenvolvimento
+tools/
 
 # Logs e arquivos temporários
 *.log
