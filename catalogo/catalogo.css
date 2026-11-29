@@ -1632,7 +1632,7 @@ a {
     }
 
     .nav-search {
-        max-width: 560px;
+        max-width: 506px;
         height: 59px;
         margin: 18px auto 0;
     }
@@ -1653,7 +1653,7 @@ a {
     }
 
     .nav-tabs {
-        max-width: 560px;
+        max-width: 506px;
         height: 96px;
         margin: 22px auto 0;
     }
@@ -1745,7 +1745,7 @@ a {
 
     .nav-search,
     .nav-tabs {
-        max-width: 620px;
+        max-width: 566px;
     }
 
     .search__field {
