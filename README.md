@@ -53,6 +53,7 @@ Arquivo: `catalogo/index.html`
 O catálogo foi construído como um aplicativo mobile-first, com barra superior, busca, filtros, abas e navegação inferior.
 
 - Top bar com logo, avatar de perfil, botão de notificações e indicador visual.
+- Barra superior em vidro translúcido com blur, no mesmo material da navbar da página inicial.
 - Busca instantânea por título, destino, categoria e tags.
 - Busca normalizada, sem diferenciar maiúsculas, minúsculas ou acentos.
 - Filtros por categoria: natureza, aventura, praia, ilha e montanha.

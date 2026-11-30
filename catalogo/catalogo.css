@@ -194,12 +194,20 @@ a {
     flex-direction: column;
     width: 100%;
     padding-top: env(safe-area-inset-top, 0px);
-    background-color: var(--paper);
+    background-color: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
     transition: box-shadow 220ms var(--ease-out);
 }
 
 .app-nav.is-scrolled {
     box-shadow: 0 14px 30px -28px rgba(26, 30, 24, 0.55);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .app-nav {
+        background-color: var(--paper);
+    }
 }
 
 /* ---------- Top row ---------- */
@@ -416,8 +424,8 @@ a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: var(--nav-shell);
-    height: 121px;
-    margin: 20px auto 0;
+    height: 76px;
+    margin: 20px auto 45px;
 }
 
 .tab {
@@ -1669,8 +1677,8 @@ a {
 
     .nav-tabs {
         max-width: 506px;
-        height: 96px;
-        margin: 22px auto 0;
+        height: 66px;
+        margin: 22px auto 30px;
     }
 
     .tab {
@@ -1795,6 +1803,7 @@ a {
 }
 
 @media (prefers-reduced-transparency: reduce) {
+    .app-nav,
     .app-footer,
     .itinerary-bar {
         background-color: var(--paper);
@@ -1827,6 +1836,7 @@ a {
         border-color: var(--ink);
     }
 
+    .app-nav,
     .app-footer,
     .itinerary-bar {
         background-color: var(--paper);
@@ -1864,8 +1874,11 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) and (prefers-reduced-transparency: reduce) {
+    .app-nav,
     .app-footer,
     .itinerary-bar {
         background-color: var(--paper);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
     }
 }
