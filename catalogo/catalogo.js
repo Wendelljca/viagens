@@ -52,7 +52,9 @@
     const searchInput = $('[data-search]');
     const searchForm = $('[data-search-form]');
     const searchClear = $('[data-search-clear]');
-    const sortSelect = $('[data-sort]');
+    const sortSelects = $$('[data-sort]');
+    const deskRail = $('[data-desk-rail]');
+    const desktopQuery = window.matchMedia('(min-width: 1100px)');
     const chips = $$('[data-filter]');
     const durationButtons = $$('[data-duration-value]');
     const clearFiltersButtons = $$('[data-clear-filters]');
@@ -924,7 +926,7 @@
        Sheet open / close / focus
        ===================================================================== */
     const setPageInert = (inert) => {
-        [topbar, page, skipLink, footer].forEach((element) => {
+        [topbar, page, skipLink, footer, deskRail].forEach((element) => {
             if (!element) return;
             if (inert) {
                 element.setAttribute('aria-hidden', 'true');
@@ -1034,6 +1036,7 @@
        ===================================================================== */
     sheetGrab.addEventListener('pointerdown', (event) => {
         if (!sheetOpen) return;
+        if (desktopQuery.matches) return;
         if (event.pointerType === 'mouse' && event.button !== 0) return;
         if (event.target.closest('button, a, select, input')) return;
 
@@ -1258,9 +1261,18 @@
         });
     });
 
-    sortSelect.addEventListener('change', () => {
-        state.sort = sortSelect.value;
-        updateCatalog();
+    const syncSortSelects = () => {
+        sortSelects.forEach((select) => {
+            select.value = state.sort;
+        });
+    };
+
+    sortSelects.forEach((select) => {
+        select.addEventListener('change', () => {
+            state.sort = select.value;
+            syncSortSelects();
+            updateCatalog();
+        });
     });
 
     /* ---------- Tabs ---------- */
@@ -1281,7 +1293,7 @@
 
         state.tab = name;
         state.sort = 'featured';
-        if (sortSelect) sortSelect.value = 'featured';
+        syncSortSelects();
 
         syncTabs();
         updateCatalog();
@@ -1321,7 +1333,7 @@
         state.sort = 'featured';
         searchInput.value = '';
         searchClear.hidden = true;
-        sortSelect.value = 'featured';
+        syncSortSelects();
         syncFilterButtons();
         updateCatalog();
     };

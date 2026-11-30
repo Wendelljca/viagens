@@ -61,13 +61,14 @@ O catálogo foi construído como um aplicativo mobile-first, com barra superior,
 - Ordenação por recomendados, menor preço, melhor avaliação e tours mais curtos.
 - Abas “Para você”, “Populares” e “Destaques”, cada uma com uma ordenação própria.
 - Contagem de resultados e estado vazio com ação para limpar busca e filtros.
-- Grid responsivo com duas colunas no celular, três no tablet e quatro no desktop.
+- Grid responsivo com duas colunas no celular, três no tablet e três no desktop, ao lado de uma barra lateral persistente.
+- A partir de 1100px, o catálogo ganha uma área de trabalho própria: barra lateral com navegação, filtros e nota de roteiro, introdução editorial e abas segmentadas alinhadas à grade.
 - Cards com avaliação, duração, categoria, destino, preço por pessoa e seta indicativa de navegação.
-- Dock de roteiro com quantidade de tours e valor total.
-- Folha de roteiro arrastável, com remoção individual, limpeza completa e CTA de reserva.
+- Dock de roteiro com quantidade de tours e valor total, flutuando no canto inferior direito no desktop.
+- Folha de roteiro arrastável no celular e modal centralizado no desktop, com remoção individual, limpeza completa e CTA de reserva.
 - Atalho de teclado `/` ou `Ctrl/Cmd + K` para focar a busca.
-- Painel de filtros em bottom sheet, com foco preso, Escape e retorno de foco.
-- Navegação inferior fixa com Explorar, Mapa, Guia e Perfil.
+- Painel de filtros em bottom sheet no celular, com foco preso, Escape e retorno de foco.
+- Navegação inferior fixa no celular com Explorar, Mapa, Guia e Perfil; no desktop, a navegação fica na barra lateral.
 - Seletor de idioma disponível no topo e no rodapé.
 
 ### Página de detalhe do tour
