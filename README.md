@@ -249,7 +249,7 @@ Cada tour também carrega coordenadas reais aproximadas, galeria, tags, nível d
 | Bar | `#EDEDED` | Barra de busca do catálogo |
 | Field | `#FEFEFE` | Campo de busca |
 | Tab | `#E9F3FB` | Aba selecionada |
-| Footer | `#D9DBCB` | Item selecionado da navegação inferior |
+| Accent | `#D9DBCB` | Destaque de seleção: borda do card selecionado, selo e botão de ação |
 | Red | `#FF0000` | Indicador de notificação |
 | Muted | `#AAAAAA` / `#7B7E77` / `#5C5C5C` | Texto secundário |
 

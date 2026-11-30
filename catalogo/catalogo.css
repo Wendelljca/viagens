@@ -70,6 +70,7 @@
     --field: #FEFEFE;
     --tab-on: #E9F3FB;
     --footer-on: #D9DBCB;
+    --accent: #D9DBCB;
     --red: #FF0000;
 
     --radius-nav: 30px;
@@ -543,6 +544,13 @@ a {
     transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
+.tour-card.is-selected .tour-card__inner {
+    border-color: var(--accent);
+    box-shadow:
+        0 18px 32px -26px rgba(26, 30, 24, 0.55),
+        0 0 0 1px var(--accent);
+}
+
 .tour-card__media {
     position: relative;
     aspect-ratio: 4 / 5;
@@ -573,6 +581,10 @@ a {
 
     .tour-card__inner:hover .tour-card__img {
         transform: scale(1.03);
+    }
+
+    .tour-card__inner:hover .tour-card__add {
+        background-color: #CFD2BE;
     }
 }
 
@@ -629,10 +641,11 @@ a {
     display: inline-flex;
     align-items: center;
     height: 20px;
-    padding: 0 7px;
+    padding: 0 8px;
     border-radius: var(--pill);
-    background-color: var(--ink);
-    color: var(--paper);
+    background-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 3px 8px -4px rgba(26, 30, 24, 0.35);
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -734,12 +747,14 @@ a {
     display: grid;
     place-items: center;
     flex: none;
-    width: 28px;
-    height: 28px;
-    border: 1px solid #E4E4E0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(26, 30, 24, 0.08);
     border-radius: 50%;
     color: var(--ink);
-    background-color: var(--paper);
+    background-color: var(--accent);
+    box-shadow: 0 4px 10px -7px rgba(26, 30, 24, 0.45);
+    transition: background-color 200ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
 .tour-card__add svg {
@@ -1767,6 +1782,7 @@ a {
     .tab::before,
     .tour-card__inner,
     .tour-card__img,
+    .tour-card__add,
     .chip,
     .duration__btn,
     .footer-item {
@@ -1829,6 +1845,16 @@ a {
     .footer-item.is-active {
         outline: 2px solid var(--ink);
         outline-offset: -2px;
+    }
+
+    .tour-card__selected,
+    .tour-card__add {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+    }
+
+    .tour-card.is-selected .tour-card__inner {
+        box-shadow: 0 0 0 2px var(--ink);
     }
 
     .tour-card__hit:focus-visible,
