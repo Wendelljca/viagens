@@ -53,7 +53,6 @@
     const searchForm = $('[data-search-form]');
     const searchClear = $('[data-search-clear]');
     const sortSelects = $$('[data-sort]');
-    const deskRail = $('[data-desk-rail]');
     const desktopQuery = window.matchMedia('(min-width: 1100px)');
     const chips = $$('[data-filter]');
     const durationButtons = $$('[data-duration-value]');
@@ -926,7 +925,7 @@
        Sheet open / close / focus
        ===================================================================== */
     const setPageInert = (inert) => {
-        [topbar, page, skipLink, footer, deskRail].forEach((element) => {
+        [topbar, page, skipLink, footer].forEach((element) => {
             if (!element) return;
             if (inert) {
                 element.setAttribute('aria-hidden', 'true');

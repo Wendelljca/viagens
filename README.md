@@ -53,7 +53,6 @@ Arquivo: `catalogo/index.html`
 O catálogo foi construído como um aplicativo mobile-first, com barra superior, busca, filtros, abas e navegação inferior.
 
 - Top bar com logo, avatar de perfil, botão de notificações e indicador visual.
-- Barra superior em vidro translúcido com blur, no mesmo material da navbar da página inicial.
 - Busca instantânea por título, destino, categoria e tags.
 - Busca normalizada, sem diferenciar maiúsculas, minúsculas ou acentos.
 - Filtros por categoria: natureza, aventura, praia, ilha e montanha.
@@ -61,14 +60,14 @@ O catálogo foi construído como um aplicativo mobile-first, com barra superior,
 - Ordenação por recomendados, menor preço, melhor avaliação e tours mais curtos.
 - Abas “Para você”, “Populares” e “Destaques”, cada uma com uma ordenação própria.
 - Contagem de resultados e estado vazio com ação para limpar busca e filtros.
-- Grid responsivo com duas colunas no celular, três no tablet e três no desktop, ao lado de uma barra lateral persistente.
-- A partir de 1100px, o catálogo ganha uma área de trabalho própria: barra lateral com navegação, filtros e nota de roteiro, introdução editorial e abas segmentadas alinhadas à grade.
+- Grid responsivo com duas colunas no celular, três no tablet e quatro no desktop.
+- A partir de 1100px, o catálogo ganha uma área de trabalho própria: navegação no cabeçalho, busca e abas na mesma faixa, barra horizontal de filtros e introdução editorial.
 - Cards com avaliação, duração, categoria, destino, preço por pessoa e seta indicativa de navegação.
 - Dock de roteiro com quantidade de tours e valor total, flutuando no canto inferior direito no desktop.
 - Folha de roteiro arrastável no celular e modal centralizado no desktop, com remoção individual, limpeza completa e CTA de reserva.
 - Atalho de teclado `/` ou `Ctrl/Cmd + K` para focar a busca.
 - Painel de filtros em bottom sheet no celular, com foco preso, Escape e retorno de foco.
-- Navegação inferior fixa no celular com Explorar, Mapa, Guia e Perfil; no desktop, a navegação fica na barra lateral.
+- Navegação inferior fixa no celular com Explorar, Mapa, Guia e Perfil; no desktop, a navegação fica no cabeçalho.
 - Seletor de idioma disponível no topo e no rodapé.
 
 ### Página de detalhe do tour
