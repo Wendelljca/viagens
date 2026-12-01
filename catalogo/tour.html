@@ -15,29 +15,55 @@
 <body class="tour-body">
     <a class="skip-link" href="#conteudo" data-skip data-i18n="tourPage.skip">Pular para os detalhes do tour</a>
 
-    <header class="topbar" data-topbar>
-        <div class="topbar__inner">
-            <a class="brand" href="./index.html" aria-label="Travel — página inicial" data-i18n-attr="aria-label:nav.home">
-                <img src="../Assets/logo.svg" alt="Travel" width="161" height="39">
+    <header class="app-nav" data-topbar>
+        <div class="nav-top">
+            <a class="nav-logo" href="../index.html" aria-label="Travel — página inicial" data-i18n-attr="aria-label:nav.home">
+                <img src="../Assets/logo.svg" alt="Travel" width="224" height="45">
             </a>
 
-            <a class="tour-back" href="./index.html">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M19 12H5M11 6l-6 6 6 6"></path>
-                </svg>
-                <span data-i18n="tourPage.back">Catálogo</span>
-            </a>
+            <div class="nav-actions">
+                <div class="lang-switcher profile-switcher">
+                    <button class="lang-switcher__button profile-button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-top" aria-haspopup="menu" aria-label="Perfil e idioma" data-i18n-attr="aria-label:catalog.profile.label">
+                        <img class="profile-button__img" src="../Assets/Profilepic.jpg" alt="" width="43" height="42">
+                        <span class="sr-only" data-lang-label>Brasil | Português</span>
+                    </button>
+                    <div class="idioma-panel profile-panel" id="idioma-panel-top" data-lang-panel hidden>
+                        <p class="idioma-panel__title" id="idioma-panel-top-title" data-i18n="footer.lang">Idioma</p>
+                        <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-top-title" data-lang-options></ul>
+                    </div>
+                </div>
 
-            <div class="topbar__actions">
-                <button class="itinerary-button tour-share" type="button" data-share aria-label="Compartilhar tour" data-i18n-attr="aria-label:tourPage.share">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M12 15V3M8 7l4-4 4 4"></path>
-                        <path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"></path>
-                    </svg>
+                <button class="notify-button" type="button" aria-label="Notificações" data-i18n-attr="aria-label:catalog.notify">
+                    <img src="../Assets/Icons-Travel/icones-outline-preto/bell.svg" alt="" width="17" height="18">
+                    <span class="notify-dot" aria-hidden="true"></span>
                 </button>
             </div>
         </div>
-        <div class="topbar__edge" aria-hidden="true"></div>
+
+        <div class="nav-search">
+            <form class="search" role="search" action="./index.html" method="get">
+                <label class="sr-only" for="busca" data-i18n="catalog.search.label">Buscar local</label>
+                <div class="search__field">
+                    <img class="search__icon" src="../Assets/Icons-Travel/icones-outline-preto/search.svg" alt="" width="24" height="24">
+                    <input id="busca" type="search" name="busca" placeholder="Buscar local..." autocomplete="off" spellcheck="false" enterkeyhint="search" data-search data-i18n-placeholder="catalog.search.placeholder">
+                    <button class="search__clear" type="button" aria-label="Limpar busca" data-search-clear hidden data-i18n-attr="aria-label:catalog.search.clear">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <a class="filter-button" href="./index.html?filtros=1" aria-label="Abrir filtros" data-i18n-attr="aria-label:catalog.filter.open">
+                    <img src="../Assets/Icons-Travel/icones-outline-preto/settings.svg" alt="" width="21" height="21">
+                </a>
+            </form>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Ver catálogo por" data-i18n-attr="aria-label:catalog.tabs.label">
+            <a class="tab is-active" href="./index.html?aba=foryou"><span data-i18n="catalog.tabs.foryou">Para você</span></a>
+            <a class="tab" href="./index.html?aba=popular"><span data-i18n="catalog.tabs.popular">Populares</span></a>
+            <a class="tab" href="./index.html?aba=featured"><span data-i18n="catalog.tabs.featured">Destaques</span></a>
+        </nav>
     </header>
 
     <main class="tour-page" id="conteudo" data-page>
@@ -272,30 +298,42 @@
             </a>
         </section>
 
-        <footer class="footer">
-            <img src="../Assets/logo.svg" alt="Travel" width="161" height="39">
-            <p data-i18n="tourPage.footer.note">Roteiros salvos neste navegador. Sem conta, sem pressa.</p>
+        </section>
+    </main>
 
-            <div class="lang-switcher footer-lang">
-                <button class="lang-switcher__button footer-lang__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-tour" aria-haspopup="menu" aria-label="Idioma" data-i18n-attr="aria-label:footer.lang">
-                    <img src="../Assets/globo.svg" alt="" width="16" height="16" class="footer-lang__globe">
-                    <span class="footer-lang__label" data-lang-label>Brasil | Português</span>
-                    <img src="../Assets/arrow-bottom.svg" alt="" width="10" height="8" class="footer-lang__arrow">
+    <footer class="app-footer">
+        <nav class="app-footer__inner" aria-label="Navegação do catálogo" data-i18n-attr="aria-label:catalog.footer.label">
+            <a class="footer-item is-active" href="./index.html" aria-current="page">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/home.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/home-fill.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.explore">Explorar</span>
+            </a>
+
+            <a class="footer-item" href="../index.html#passeios">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/map.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.map">Mapa</span>
+            </a>
+
+            <a class="footer-item" href="../index.html#diferenciais">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user-pen.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user-pen.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.guide">Guia</span>
+            </a>
+
+            <div class="lang-switcher footer-item footer-item--profile">
+                <button class="lang-switcher__button footer-item__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-footer" aria-haspopup="menu" aria-label="Perfil" data-i18n-attr="aria-label:catalog.footer.profile">
+                    <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user.svg" alt="" width="19" height="18">
+                    <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user.svg" alt="" width="19" height="18">
+                    <span data-i18n="catalog.footer.profile">Perfil</span>
                 </button>
-                <div class="idioma-panel" id="idioma-panel-tour" data-lang-panel hidden>
-                    <p class="idioma-panel__title" id="idioma-panel-tour-title" data-i18n="footer.lang">Idioma</p>
-                    <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-tour-title" data-lang-options></ul>
+                <div class="idioma-panel footer-lang-panel" id="idioma-panel-footer" data-lang-panel hidden>
+                    <p class="idioma-panel__title" id="idioma-panel-footer-title" data-i18n="footer.lang">Idioma</p>
+                    <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-footer-title" data-lang-options></ul>
                 </div>
             </div>
-
-            <a href="./index.html">
-                <span data-i18n="tourPage.footer.back">Voltar ao catálogo</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                </svg>
-            </a>
-        </footer>
-    </main>
+        </nav>
+    </footer>
 
     <div class="tour-bar" data-bar hidden>
         <div class="tour-bar__price">

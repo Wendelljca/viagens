@@ -12,55 +12,33 @@
    ========================================================================= */
 
 /* =========================================================================
-   Top bar — voltar ao catálogo
+   Tokens herdados do catálogo
    ========================================================================= */
-.tour-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 44px;
-    margin-left: 4px;
-    padding: 0 16px 0 12px;
-    border-radius: var(--pill);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    white-space: nowrap;
-    transition: background-color 180ms var(--ease-out);
+:root {
+    --gutter: 20px;
+    --shell: 1152px;
+    --topbar-h: 259px;
+    --ocean: #0E3854;
+    --line-strong: rgba(26, 30, 24, 0.24);
+    --wash-deep: #ECECE8;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-card: 0 22px 48px -30px rgba(26, 30, 24, 0.45);
+    --shadow-float: 0 14px 30px -18px rgba(26, 30, 24, 0.28);
 }
 
-.tour-back svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tour-back:hover {
-        background-color: var(--wash);
+@media (min-width: 720px) {
+    :root {
+        --gutter: 24px;
+        --shell: 952px;
+        --topbar-h: 211px;
     }
 }
 
-.topbar__actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-}
-
-.tour-share {
-    background-color: rgba(255, 255, 255, 0.62);
-    transition: background-color 180ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tour-share:hover {
-        background-color: var(--wash);
+@media (min-width: 1100px) {
+    :root {
+        --shell: 1152px;
     }
 }
 
@@ -1310,13 +1288,13 @@
 .tour-bar {
     position: fixed;
     right: 0;
-    bottom: 0;
+    bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
     left: 0;
     z-index: 150;
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 10px var(--gutter);
     background-color: rgba(255, 255, 255, 0.82);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     backdrop-filter: blur(24px) saturate(180%);
@@ -1525,13 +1503,6 @@
 }
 
 /* =========================================================================
-   Footer
-   ========================================================================= */
-.tour-body .footer {
-    margin-top: 40px;
-}
-
-/* =========================================================================
    Scroll reveal
    ========================================================================= */
 .will-reveal {
@@ -1697,22 +1668,6 @@
 }
 
 @media (max-width: 379px) {
-    .tour-back {
-        width: 44px;
-        padding: 0;
-        justify-content: center;
-    }
-
-    .tour-back span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
-
     .tour-guide__kicker {
         display: none;
     }

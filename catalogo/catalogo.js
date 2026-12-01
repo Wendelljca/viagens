@@ -1435,11 +1435,32 @@
     /* =====================================================================
        Initial render
        ===================================================================== */
+    /* Links do cabeçalho compartilhado (página de detalhe) podem chegar como
+       ?busca=, ?aba= e ?filtros=1. Aplicamos antes da primeira pintura. */
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialQuery = (initialParams.get('busca') || '').trim();
+    const initialTab = initialParams.get('aba');
+    const wantsFilters = initialParams.get('filtros') === '1';
+
+    if (initialQuery) {
+        searchInput.value = initialQuery;
+        state.query = initialQuery;
+        searchClear.hidden = false;
+    }
+
+    if (initialTab && tabs.some((button) => button.dataset.tab === initialTab)) {
+        state.tab = initialTab;
+    }
+
     buildCards();
     syncFilterButtons();
     syncTabs();
     updateCatalog({ animate: false, announce: false });
     updateDock();
+
+    if (wantsFilters && filterOpenButton) {
+        openFilter(filterOpenButton);
+    }
 
     /* Re-paint the dynamic surfaces when the language changes. Static copy is
        handled by TravelI18n.apply(); cards, counts, prices and the sheet are

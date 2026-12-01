@@ -103,6 +103,35 @@
     const isReduced = () => reduceQuery.matches;
 
     /* =====================================================================
+       Shared catalogue header — scroll shadow and search field helpers
+       ===================================================================== */
+    const navTopbar = $('[data-topbar]');
+    const navSearchInput = $('.app-nav [data-search]');
+    const navSearchClear = $('.app-nav [data-search-clear]');
+
+    const syncNavTopbar = () => {
+        if (!navTopbar) return;
+        navTopbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+
+    window.addEventListener('scroll', syncNavTopbar, { passive: true });
+    syncNavTopbar();
+
+    if (navSearchInput && navSearchClear) {
+        const syncNavClear = () => {
+            navSearchClear.hidden = navSearchInput.value.length === 0;
+        };
+
+        navSearchInput.addEventListener('input', syncNavClear);
+        navSearchInput.addEventListener('search', syncNavClear);
+        navSearchClear.addEventListener('click', () => {
+            navSearchInput.value = '';
+            syncNavClear();
+            navSearchInput.focus();
+        });
+    }
+
+    /* =====================================================================
        Itinerary (same storage key as the catalogue)
        ===================================================================== */
     const loadSelection = () => {
