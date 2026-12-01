@@ -52,8 +52,7 @@
     const searchInput = $('[data-search]');
     const searchForm = $('[data-search-form]');
     const searchClear = $('[data-search-clear]');
-    const sortSelects = $$('[data-sort]');
-    const desktopQuery = window.matchMedia('(min-width: 1100px)');
+    const sortSelect = $('[data-sort]');
     const chips = $$('[data-filter]');
     const durationButtons = $$('[data-duration-value]');
     const clearFiltersButtons = $$('[data-clear-filters]');
@@ -1035,7 +1034,6 @@
        ===================================================================== */
     sheetGrab.addEventListener('pointerdown', (event) => {
         if (!sheetOpen) return;
-        if (desktopQuery.matches) return;
         if (event.pointerType === 'mouse' && event.button !== 0) return;
         if (event.target.closest('button, a, select, input')) return;
 
@@ -1260,18 +1258,9 @@
         });
     });
 
-    const syncSortSelects = () => {
-        sortSelects.forEach((select) => {
-            select.value = state.sort;
-        });
-    };
-
-    sortSelects.forEach((select) => {
-        select.addEventListener('change', () => {
-            state.sort = select.value;
-            syncSortSelects();
-            updateCatalog();
-        });
+    sortSelect.addEventListener('change', () => {
+        state.sort = sortSelect.value;
+        updateCatalog();
     });
 
     /* ---------- Tabs ---------- */
@@ -1292,7 +1281,7 @@
 
         state.tab = name;
         state.sort = 'featured';
-        syncSortSelects();
+        if (sortSelect) sortSelect.value = 'featured';
 
         syncTabs();
         updateCatalog();
@@ -1332,7 +1321,7 @@
         state.sort = 'featured';
         searchInput.value = '';
         searchClear.hidden = true;
-        syncSortSelects();
+        sortSelect.value = 'featured';
         syncFilterButtons();
         updateCatalog();
     };

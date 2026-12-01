@@ -416,8 +416,8 @@ a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: var(--nav-shell);
-    height: 76px;
-    margin: 20px auto 45px;
+    height: 121px;
+    margin: 20px auto 0;
 }
 
 .tab {
@@ -483,18 +483,6 @@ a {
    ========================================================================= */
 .page {
     padding-top: 15px;
-}
-
-/* Desktop-only workspace; hidden until there is room for a rail + canvas. */
-.desk-layout {
-    display: block;
-}
-
-.desk-nav,
-.desk-intro,
-.desk-toolbar,
-.search__kbd {
-    display: none;
 }
 
 .middle-content {
@@ -1681,8 +1669,8 @@ a {
 
     .nav-tabs {
         max-width: 506px;
-        height: 66px;
-        margin: 22px auto 30px;
+        height: 96px;
+        margin: 22px auto 0;
     }
 
     .tab {
@@ -1756,432 +1744,27 @@ a {
     }
 }
 
-/* =========================================================================
-   Desktop — horizontal catalogue
-   ========================================================================= */
 @media (min-width: 1100px) {
     :root {
-        --desk-max: 1280px;
-        --desk-pad: 32px;
-        --nav-shell: min(var(--desk-max), calc(100% - 2 * var(--desk-pad)));
-        --footer-h: 0px;
-    }
-
-    html {
-        scrollbar-gutter: stable;
-    }
-
-    body {
-        padding-bottom: 48px;
-    }
-
-    /* ---------- Header ---------- */
-    .app-nav {
-        display: grid;
-        grid-template-columns:
-            minmax(var(--desk-pad), 1fr)
-            min(var(--desk-max), calc(100% - 2 * var(--desk-pad)))
-            minmax(var(--desk-pad), 1fr);
-        align-items: center;
-        gap: 14px 0;
-        padding-top: 16px;
-        padding-bottom: 20px;
-    }
-
-    .nav-top {
-        display: contents;
-    }
-
-    .nav-logo {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: start;
-    }
-
-    .nav-logo img {
-        width: 212px;
-        height: 44px;
-    }
-
-    .desk-nav {
-        grid-column: 2;
-        grid-row: 1;
-        display: flex;
-        align-items: center;
-        justify-self: center;
-        gap: 4px;
-    }
-
-    .desk-nav__link {
-        display: inline-flex;
-        align-items: center;
-        height: 36px;
-        padding: 0 14px;
-        border-radius: 10px;
-        color: var(--ink-soft);
-        font-size: 14px;
-        line-height: 1.2;
-        text-decoration: none;
-        transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
-    }
-
-    .desk-nav__link:hover {
-        background-color: var(--wash);
-        color: var(--ink);
-    }
-
-    .desk-nav__link.is-active {
-        background-color: var(--wash);
-        color: var(--ink);
-        font-weight: 500;
-    }
-
-    .nav-actions {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-    }
-
-    .nav-search {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: start;
-        width: min(430px, 100%);
-        max-width: none;
-        height: 52px;
-        margin: 0;
-        padding: 0;
-        border-radius: 0;
-        background: none;
-    }
-
-    .search {
-        position: relative;
-        justify-content: flex-start;
-        gap: 0;
-    }
-
-    .search__field {
-        width: min(430px, 100%);
-        height: 48px;
-        padding: 0 44px 0 20px;
-        border-radius: 14px;
-        background-color: var(--bar);
-    }
-
-    .search__field:focus-within {
-        background-color: var(--field);
-        box-shadow: 0 0 0 2px rgba(26, 30, 24, 0.16);
-    }
-
-    .search input {
-        font-size: 13px;
-    }
-
-    .search__kbd {
-        position: absolute;
-        top: 50%;
-        right: 12px;
-        display: grid;
-        place-items: center;
-        width: 22px;
-        height: 22px;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        background-color: var(--paper);
-        color: var(--ink-mute);
-        font-family: inherit;
-        font-size: 11px;
-        line-height: 1;
-        transform: translateY(-50%);
-        pointer-events: none;
-    }
-
-    .search__field:focus-within .search__kbd,
-    .search__clear:not([hidden]) ~ .search__kbd {
-        display: none;
-    }
-
-    .search__clear {
-        right: 11px;
-    }
-
-    .filter-button {
-        display: none;
-    }
-
-    .nav-tabs {
-        grid-column: 2;
-        grid-row: 2;
-        justify-self: end;
-        width: min(420px, 100%);
-        max-width: none;
-        height: 52px;
-        margin: 0;
-        padding: 4px;
-        border: 1px solid var(--line-soft);
-        border-radius: 14px;
-        background-color: var(--wash);
-    }
-
-    .tab {
-        height: 42px;
-        padding: 0 18px;
-        align-items: center;
-        border-radius: 10px;
-        font-size: 13px;
-        color: var(--ink-mute);
-        transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-    }
-
-    .tab::before {
-        display: none;
-    }
-
-    .tab.is-active {
-        background-color: var(--paper);
-        color: var(--ink);
-        box-shadow: 0 1px 2px rgba(26, 30, 24, 0.1), 0 8px 18px -14px rgba(26, 30, 24, 0.55);
-    }
-
-    .tab:not(.is-active):hover {
-        color: var(--ink);
-        background-color: rgba(255, 255, 255, 0.5);
-    }
-
-    /* ---------- Canvas ---------- */
-    .desk-layout {
-        display: block;
-        width: min(var(--desk-max), calc(100% - 2 * var(--desk-pad)));
-        margin-inline: auto;
-        padding-block: 34px 104px;
-    }
-
-    .page {
-        padding-top: 0;
+        --nav-shell: min(1120px, calc(100% - 64px));
     }
 
     .middle-content {
-        max-width: none;
-        padding: 0;
+        max-width: 1200px;
     }
 
-    .desk-intro {
-        display: block;
-    }
-
-    .desk-intro__eyebrow {
-        margin: 0 0 8px;
-        color: var(--ink-mute);
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-    }
-
-    .desk-intro__title {
-        margin: 0;
-        max-width: 760px;
-        font-size: clamp(32px, 2.9vw, 44px);
-        font-weight: 300;
-        line-height: 1.04;
-        letter-spacing: -0.03em;
-    }
-
-    .desk-intro__text {
-        margin: 10px 0 0;
-        max-width: 640px;
-        color: var(--ink-soft);
-        font-size: 14px;
-        line-height: 1.55;
-    }
-
-    .catalog-meta {
-        align-items: flex-end;
-        gap: 28px;
-        margin-bottom: 22px;
-    }
-
-    .results {
-        flex: none;
-        font-size: 12px;
-    }
-
-    /* ---------- Horizontal filter toolbar ---------- */
-    .desk-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        gap: 16px 24px;
-        margin-bottom: 26px;
-        padding: 16px 0 18px;
-        border-top: 1px solid var(--line-soft);
-        border-bottom: 1px solid var(--line-soft);
-    }
-
-    .desk-toolbar__group {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .desk-toolbar__group--chips {
-        flex: 1 1 480px;
-    }
-
-    .desk-toolbar__group--sort {
-        width: 180px;
-    }
-
-    .desk-toolbar .filter-label {
-        margin: 0;
-    }
-
-    .desk-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .desk-chips .chip {
-        height: 34px;
-        padding: 0 13px;
-        font-size: 12px;
-    }
-
-    .desk-durations {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        width: 288px;
-    }
-
-    .desk-durations .duration__btn {
-        height: 34px;
-        font-size: 12px;
-    }
-
-    .desk-sort {
-        width: 100%;
-    }
-
-    .desk-sort .filter-label {
-        display: block;
-        margin-bottom: 8px;
-    }
-
-    .desk-sort select {
-        height: 40px;
-        font-size: 12px;
-    }
-
-    .desk-sort svg {
-        bottom: 12px;
-    }
-
-    .desk-clear {
-        margin-bottom: 6px;
-        padding: 2px 0;
-        border: 0;
-        background: none;
-        color: var(--ink-mute);
-        font-family: inherit;
-        font-size: 12px;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-        cursor: pointer;
-        transition: color 150ms var(--ease-out);
-    }
-
-    .desk-clear:hover {
-        color: var(--ink);
-    }
-
-    /* ---------- Four-column catalogue ---------- */
     .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 26px 20px;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 22px 22px;
     }
 
-    .tour-card {
-        grid-column: auto;
+    .nav-search,
+    .nav-tabs {
+        max-width: 566px;
     }
 
-    .tour-card__media {
-        aspect-ratio: 1 / 1;
-    }
-
-    .tour-card__body {
-        padding: 14px 14px 16px;
-    }
-
-    .tour-card__title {
-        font-size: 15px;
-    }
-
-    .tour-card__price strong {
-        font-size: 16px;
-    }
-
-    /* ---------- Mobile chrome retires ---------- */
-    .app-footer {
-        display: none;
-    }
-
-    .dock {
-        right: max(32px, calc((100% - var(--desk-max)) / 2));
-        bottom: 28px;
-        left: auto;
-        justify-content: flex-end;
-        padding: 0;
-    }
-
-    .itinerary-bar {
-        width: 360px;
-    }
-
-    /* ---------- Dialogs become centred modals ---------- */
-    .sheet-layer,
-    .filter-layer {
-        align-items: center;
-    }
-
-    .sheet,
-    .filter-panel {
-        max-width: 460px;
-        max-height: min(760px, 84svh);
-        margin-bottom: 0;
-        border-radius: var(--radius-sheet);
-    }
-
-    .sheet__grab {
-        padding: 22px 24px 0;
-        cursor: default;
-    }
-
-    .sheet__handle {
-        display: none;
-    }
-
-    .sheet__header {
-        padding-bottom: 14px;
-    }
-
-    .sheet__body {
-        padding-inline: 24px;
-    }
-
-    .sheet__footer {
-        padding: 14px 24px 22px;
-    }
-
-    .filter-panel__head {
-        padding-inline: 24px;
-    }
-
-    .filter-panel__body {
-        padding: 18px 24px 24px;
+    .search__field {
+        width: min(500px, calc(100% - 56px));
     }
 }
 
@@ -2284,7 +1867,5 @@ a {
     .app-footer,
     .itinerary-bar {
         background-color: var(--paper);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
     }
 }
