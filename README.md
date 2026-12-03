@@ -77,18 +77,18 @@ O catálogo foi construído como um aplicativo mobile-first, com barra superior,
 
 Arquivo: `catalogo/tour.html`
 
-- Hero com foto principal, título, destino, nota, duração e guia local.
+- Capa fotográfica com raio de 32px, botão de vidro para abrir as fotos, categoria, título, nota e destino.
+- Três abas com estado selecionado preenchido: visão geral, imagens e comentários.
 - Card de reserva com preço, horários de saída, guia, ponto de encontro e CTA.
-- Botão para adicionar ou remover o tour do roteiro.
-- Descrição da experiência e lista de destaques.
-- Linha do tempo do dia, com horários e etapas.
-- Lista do que está incluído.
-- Galeria de fotos com lightbox, navegação por teclado e contador.
+- Botão para adicionar ou remover o tour do roteiro e lista de desejos local.
+- Visão geral com descrição, fatos, mapa, melhores horários e meses, atividades, transporte e dicas.
+- Cards de guia local e de tours próximos, calculados pelas coordenadas reais.
+- Galeria em masonry com filtros de guias e viajantes, legendas de vidro, vídeos com duração, upload local de fotos e lightbox com teclado.
 - Mapa real com tiles do Esri World Street Map.
 - Arraste do mapa com inércia, zoom por pinça, roda do mouse, botões e teclado.
 - Fallback visual e link externo quando os tiles não carregam.
-- Comentários com nota média, estrelas e avaliações.
-- Barra fixa de ação no mobile, exibida quando o card de reserva sai da tela.
+- Comentários com nota média, distribuição de 5 a 1 estrelas, palavras-chave, ordenação e CTA de avaliação.
+- Barra fixa de ação no mobile, exibida quando a capa sai da tela.
 - Compartilhamento por Web Share API, com fallback para cópia do link.
 - Estado de “tour não encontrado” com retorno ao catálogo.
 
@@ -259,7 +259,7 @@ Depois acesse `http://localhost:8000`.
 | Litoral Selvagem | Praia do Espelho | Praia | Dia inteiro | R$ 1.260 | 4.9 |
 | Clima No Travel | Pico da Bandeira | Montanha | 4h | R$ 450 | 4.6 |
 
-Cada tour também carrega coordenadas reais aproximadas, galeria, tags, nível de dificuldade, tamanho máximo do grupo, horários de saída, dados do guia e comentários.
+Cada tour também carrega imagem de capa, coordenadas reais aproximadas, galeria, tags, nível de dificuldade, tamanho máximo do grupo, horários de saída, melhores horários e meses, transporte, dicas, dados do guia e comentários.
 
 ---
 
@@ -393,8 +393,9 @@ O idioma é salvo em `localStorage` na chave `travel.idioma.v1` e também viaja 
 | --- | --- |
 | `travel.idioma.v1` | Código do idioma escolhido (`pt`, `en`, `es` ou `fr`) |
 | `travel.catalogo.roteiro.v1` | Lista JSON com os IDs dos tours no roteiro |
+| `travel.catalogo.wishlist.v1` | Lista JSON com os IDs dos tours na lista de desejos |
 
-O roteiro é validado ao carregar. IDs desconhecidos são descartados e falhas de armazenamento não quebram a interface.
+O roteiro e a lista de desejos são validados ao carregar. IDs desconhecidos são descartados e falhas de armazenamento não quebram a interface.
 
 ---
 

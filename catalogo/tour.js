@@ -47,34 +47,49 @@
     const els = {
         content: $('[data-tour-content]'),
         notFound: $('[data-not-found]'),
+        cover: $('[data-cover]'),
         heroEyebrow: $('[data-hero-eyebrow]'),
         heroTitle: $('[data-hero-title]'),
-        heroTagline: $('[data-hero-tagline]'),
         heroRating: $('[data-hero-rating]'),
         heroReviews: $('[data-hero-reviews]'),
-        heroDuration: $('[data-hero-duration]'),
         heroPlace: $('[data-hero-place]'),
         heroImg: $('[data-hero-img]'),
-        guideInitials: $('[data-guide-initials]'),
-        guideName: $('[data-guide-name]'),
-        photoCount: $('[data-photo-count-text]'),
         description: $('[data-description]'),
         factDuration: $('[data-fact-duration]'),
         factGroup: $('[data-fact-group]'),
         factDifficulty: $('[data-fact-difficulty]'),
         factRegion: $('[data-fact-region]'),
-        highlights: $('[data-highlights]'),
-        timeline: $('[data-timeline]'),
-        includes: $('[data-includes]'),
-        gallery: $('[data-gallery]'),
+        bestHours: $('[data-best-hours]'),
+        bestMonths: $('[data-best-months]'),
+        activities: $('[data-activities]'),
+        transport: $('[data-transport]'),
+        tips: $('[data-tips]'),
+        guideName: $('[data-guide-name]'),
+        guideSpecialty: $('[data-guide-specialty]'),
+        guideYears: $('[data-guide-years]'),
+        guideRating: $('[data-guide-rating]'),
+        guideReviews: $('[data-guide-reviews]'),
+        nearby: $('[data-nearby]'),
+        wishlist: $('[data-wishlist]'),
+        wishlistLabel: $('[data-wishlist-label]'),
+        tabs: $$('[data-tab]'),
+        panels: $$('[data-panel]'),
+        photoFilters: $$('[data-photo-filter]'),
+        photos: $('[data-photos]'),
+        addPhotos: $('[data-add-photos]'),
+        photoInput: $('[data-photo-input]'),
         galleryOpen: $('[data-gallery-open]'),
         map: $('[data-map]'),
         mapPinLabel: $('[data-map-pin-label]'),
         mapCoords: $('[data-map-coords]'),
         mapLinks: $$('[data-map-link], [data-map-link-fallback]'),
         reviewsAverage: $('[data-reviews-average]'),
-        reviewsStars: $('[data-reviews-stars]'),
         reviewsCount: $('[data-reviews-count]'),
+        reviewMetrics: $('[data-review-metrics]'),
+        reviewKeywords: $('[data-review-keywords]'),
+        reviewSort: $('[data-review-sort]'),
+        reviewSortLabel: $('[data-review-sort-label]'),
+        rate: $('[data-rate]'),
         reviews: $('[data-reviews]'),
         price: $('[data-price]'),
         barPrice: $('[data-bar-price]'),
@@ -152,6 +167,34 @@
     const saveSelection = () => {
         try {
             window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(selected)));
+        } catch (error) {
+            /* Private mode / file:// restrictions: the page still works. */
+        }
+    };
+
+    /* =====================================================================
+       Wishlist (local, same spirit as the itinerary)
+       ===================================================================== */
+    const WISHLIST_KEY = 'travel.catalogo.wishlist.v1';
+
+    const loadWishlist = () => {
+        try {
+            const raw = window.localStorage.getItem(WISHLIST_KEY);
+            if (!raw) return new Set();
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return new Set();
+            const valid = new Set(TOURS.map((item) => item.id));
+            return new Set(parsed.filter((id) => valid.has(id)));
+        } catch (error) {
+            return new Set();
+        }
+    };
+
+    const wishlist = loadWishlist();
+
+    const saveWishlist = () => {
+        try {
+            window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(Array.from(wishlist)));
         } catch (error) {
             /* Private mode / file:// restrictions: the page still works. */
         }
@@ -246,6 +289,83 @@
     let selectedTime = tour.departureTimes[0];
     let mapApi = null;
 
+    const PHOTO_POOL = [
+        '../Assets/Recap-01.jpg',
+        '../Assets/Recap-02.jpg',
+        '../Assets/Recap-03.jpg',
+        '../Assets/Recap-04.jpg',
+        '../Assets/gallery.jpg',
+        '../Assets/Viagens-01.png',
+        '../Assets/Viagens-02.png',
+        '../Assets/Viagens-03.png'
+    ];
+
+    const gallery = Array.from(new Set([tour.cover || tour.image, tour.image, ...(tour.gallery || []), ...PHOTO_POOL]));
+    const photos = gallery.map((src, index) => ({
+        src,
+        index,
+        owner: index % 3 === 0 ? 'guide' : 'traveler',
+        video: index === 2 || index === 7,
+        duration: index === 2 ? '0:38' : '1:04'
+    }));
+
+    let photoFilter = 'all';
+    let reviewSort = 'newest';
+
+    const GUIDE_SPECIALTY = {
+        Natureza: 'nature',
+        Aventura: 'adventure',
+        Praia: 'coast',
+        Ilha: 'island',
+        Montanha: 'mountain'
+    };
+
+    const TRANSPORT_ICONS = {
+        transfer: '../Assets/Icons-Travel/icones-outline-preto/bus-front-fill.svg',
+        drive: '../Assets/Icons-Travel/icones-outline-preto/car-front-fill.svg',
+        meet: '../Assets/Icons-Travel/icones-outline-preto/map-pin.svg',
+        fourByFour: '../Assets/Icons-Travel/icones-outline-preto/car-front-fill.svg',
+        hotel: '../Assets/Icons-Travel/icones-outline-preto/home.svg',
+        boat: '../Assets/Icons-Travel/icones-outline-preto/navigation.svg',
+        pier: '../Assets/Icons-Travel/icones-outline-preto/map-pinned.svg',
+        early: '../Assets/Icons-Travel/icones-outline-preto/clock.svg'
+    };
+
+    const itemText = (item, field) => t(`tour.${item.id}.${field}`, null, item[field]);
+
+    const tourHref = (id) => {
+        const query = new URLSearchParams({ tour: id });
+        if (i18n && i18n.lang !== 'pt') query.set('lang', i18n.lang);
+        return `./tour.html?${query.toString()}`;
+    };
+
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    const monthsLabel = (months) => {
+        if (!Array.isArray(months) || !months.length) return '';
+        if (months.length === 12) return t('tourPage.bestTime.allYear');
+
+        try {
+            const formatter = new Intl.DateTimeFormat(locale(), { month: 'short' });
+            const first = formatter.format(new Date(2026, months[0] - 1, 1));
+            const last = formatter.format(new Date(2026, months[months.length - 1] - 1, 1));
+            return first === last ? first : `${first} – ${last}`;
+        } catch (error) {
+            return `${months[0]} – ${months[months.length - 1]}`;
+        }
+    };
+
+    const distanceKm = (from, to) => {
+        const rad = Math.PI / 180;
+        const dLat = (to.lat - from.lat) * rad;
+        const dLng = (to.lng - from.lng) * rad;
+        const a = Math.sin(dLat / 2) ** 2
+            + Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(dLng / 2) ** 2;
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+
+    const distanceLabel = (value) => (value < 10 ? value.toFixed(1) : String(Math.round(value)));
+
     const renderDescription = () => {
         if (!els.description) return;
         els.description.textContent = '';
@@ -261,136 +381,338 @@
         });
     };
 
-    const renderHighlights = () => {
-        if (!els.highlights) return;
-        els.highlights.textContent = '';
+    const renderBestTime = () => {
+        if (els.bestHours) {
+            const hours = Array.isArray(tour.bestHours)
+                ? tour.bestHours.join(' – ')
+                : String(tour.bestHours || tour.departureTimes[0] || '');
+            els.bestHours.textContent = hours;
+        }
 
-        tourList('highlights').forEach((text) => {
-            const item = document.createElement('li');
-            item.className = 'tour-highlights__item';
+        if (els.bestMonths) {
+            els.bestMonths.textContent = monthsLabel(tour.bestMonths);
+        }
+    };
 
-            const icon = document.createElement('span');
-            icon.className = 'tour-check';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>';
+    const renderActivities = () => {
+        if (!els.activities) return;
+        els.activities.textContent = '';
 
-            const copy = document.createElement('span');
-            copy.textContent = text;
-
-            item.append(icon, copy);
-            els.highlights.appendChild(item);
+        tourList('tags').forEach((tag) => {
+            const chip = document.createElement('span');
+            chip.className = 'tour-chip';
+            chip.textContent = tag;
+            els.activities.appendChild(chip);
         });
     };
 
-    const renderTimeline = () => {
-        if (!els.timeline) return;
-        els.timeline.textContent = '';
+    const renderTransport = () => {
+        if (!els.transport) return;
+        els.transport.textContent = '';
+        const keys = Array.isArray(tour.transport) ? tour.transport : ['transfer', 'drive', 'meet'];
+        const mapUrl = `https://maps.apple.com/?q=${encodeURIComponent(tourText('place'))}`;
 
-        tourList('itinerary').forEach((entry) => {
-            const parts = String(entry).split(' · ');
-            let day = '';
-            let time = '';
-            let text = String(entry);
+        keys.forEach((key) => {
+            const link = document.createElement('a');
+            link.className = 'tour-transport__btn';
+            link.href = mapUrl;
+            link.target = '_blank';
+            link.rel = 'noopener';
 
-            if (parts.length >= 3) {
-                day = parts[0];
-                time = parts[1];
-                text = parts.slice(2).join(' · ');
-            } else if (parts.length === 2) {
-                time = parts[0];
-                text = parts[1];
-            }
+            const icon = document.createElement('img');
+            icon.src = TRANSPORT_ICONS[key] || TRANSPORT_ICONS.meet;
+            icon.alt = '';
+            icon.width = 18;
+            icon.height = 18;
 
-            const item = document.createElement('li');
-            item.className = 'tour-timeline__item';
+            const label = document.createElement('span');
+            label.className = 'tour-transport__label';
+            label.textContent = t(`tourPage.transport.${key}`);
 
-            const stamp = document.createElement('div');
-            stamp.className = 'tour-timeline__stamp';
+            const arrow = document.createElement('span');
+            arrow.className = 'tour-transport__arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M9 7h8v8"></path></svg>';
 
-            if (day) {
-                const dayEl = document.createElement('span');
-                dayEl.className = 'tour-timeline__day';
-                dayEl.textContent = day;
-                stamp.appendChild(dayEl);
-            }
-
-            if (time) {
-                const timeEl = document.createElement('span');
-                timeEl.className = 'tour-timeline__time';
-                timeEl.textContent = time;
-                stamp.appendChild(timeEl);
-            }
-
-            const copy = document.createElement('p');
-            copy.className = 'tour-timeline__text';
-            copy.textContent = text;
-
-            item.append(stamp, copy);
-            els.timeline.appendChild(item);
+            link.append(icon, label, arrow);
+            els.transport.appendChild(link);
         });
     };
 
-    const renderIncludes = () => {
-        if (!els.includes) return;
-        els.includes.textContent = '';
+    const renderTips = () => {
+        if (!els.tips) return;
+        els.tips.textContent = '';
+        const keys = Array.isArray(tour.tips) ? tour.tips : ['morningClouds', 'goldenHour'];
 
-        tourList('includes').forEach((text) => {
+        keys.slice(0, 2).forEach((key, index) => {
             const item = document.createElement('li');
-            item.className = 'tour-includes__item';
+            item.className = 'tour-tip';
 
-            const icon = document.createElement('span');
-            icon.className = 'tour-check';
-            icon.setAttribute('aria-hidden', 'true');
-            icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>';
+            const number = document.createElement('span');
+            number.className = 'tour-tip__num';
+            number.textContent = String(index + 1).padStart(2, '0');
 
-            const copy = document.createElement('span');
-            copy.textContent = text;
+            const text = document.createElement('p');
+            text.className = 'tour-tip__text';
+            text.textContent = t(`tourPage.tips.${key}`);
 
-            item.append(icon, copy);
-            els.includes.appendChild(item);
+            item.append(number, text);
+            els.tips.appendChild(item);
         });
     };
 
-    const gallery = tour.gallery.slice();
+    const renderGuide = () => {
+        if (els.guideName) els.guideName.textContent = tour.guide.name;
 
-    const renderGallery = () => {
-        if (!els.gallery) return;
-        els.gallery.textContent = '';
+        if (els.guideSpecialty) {
+            const kind = GUIDE_SPECIALTY[tour.category] || 'nature';
+            els.guideSpecialty.textContent = t(`tourPage.guide.specialty.${kind}`);
+        }
 
-        gallery.forEach((src, index) => {
+        if (els.guideYears) {
+            els.guideYears.textContent = tp('tourPage.guide.yearsBadge', tour.guide.years, { count: tour.guide.years });
+        }
+
+        if (els.guideRating) els.guideRating.textContent = tour.rating.toFixed(1);
+        if (els.guideReviews) {
+            els.guideReviews.textContent = tp('tourPage.reviews.count', tour.reviewCount, { count: tour.reviewCount });
+        }
+    };
+
+    const renderNearby = () => {
+        if (!els.nearby) return;
+        els.nearby.textContent = '';
+
+        const nearby = TOURS
+            .filter((item) => item.id !== tour.id)
+            .map((item) => ({ item, distance: distanceKm(tour.coords, item.coords) }))
+            .sort((a, b) => a.distance - b.distance)
+            .slice(0, 4);
+
+        nearby.forEach(({ item, distance }) => {
+            const link = document.createElement('a');
+            link.className = 'nearby-card';
+            link.href = tourHref(item.id);
+
+            const media = document.createElement('span');
+            media.className = 'nearby-card__media';
+
+            const img = document.createElement('img');
+            img.src = item.cover || item.image;
+            img.alt = `${itemText(item, 'title')}, ${itemText(item, 'place')}`;
+            img.width = 320;
+            img.height = 220;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.style.objectPosition = item.position;
+
+            const badge = document.createElement('span');
+            badge.className = 'nearby-card__distance';
+            badge.textContent = t('tourPage.nearby.distance', { distance: distanceLabel(distance) });
+
+            media.append(img, badge);
+
+            const body = document.createElement('span');
+            body.className = 'nearby-card__body';
+
+            const title = document.createElement('strong');
+            title.className = 'nearby-card__title';
+            title.textContent = itemText(item, 'title');
+
+            const place = document.createElement('span');
+            place.className = 'nearby-card__place';
+            place.textContent = itemText(item, 'place');
+
+            const price = document.createElement('span');
+            price.className = 'nearby-card__price';
+            price.textContent = money(item.price);
+
+            body.append(title, place, price);
+            link.append(media, body);
+            els.nearby.appendChild(link);
+        });
+    };
+
+    const renderWishlist = () => {
+        if (!els.wishlist) return;
+        const inWishlist = wishlist.has(tour.id);
+        els.wishlist.classList.toggle('is-added', inWishlist);
+        els.wishlist.setAttribute('aria-pressed', String(inWishlist));
+        if (els.wishlistLabel) {
+            els.wishlistLabel.textContent = t(inWishlist ? 'tourPage.wishlist.added' : 'tourPage.wishlist.add');
+        }
+    };
+
+    const renderPhotos = () => {
+        if (!els.photos) return;
+        els.photos.textContent = '';
+
+        const list = photos.filter((photo) => photoFilter === 'all' || photo.owner === photoFilter);
+
+        if (!list.length) {
+            const empty = document.createElement('p');
+            empty.className = 'tour-photos__empty';
+            empty.textContent = t('tourPage.photos.empty');
+            els.photos.appendChild(empty);
+            return;
+        }
+
+        const ratios = ['3 / 4', '2 / 3', '4 / 5'];
+
+        list.forEach((photo, index) => {
             const button = document.createElement('button');
             button.type = 'button';
-            button.className = 'tour-gallery__item';
-            button.dataset.galleryIndex = String(index);
+            button.className = photo.video ? 'tour-photo is-video' : 'tour-photo';
+            button.style.aspectRatio = ratios[index % ratios.length];
+
+            const img = document.createElement('img');
+            img.src = photo.src;
+            img.alt = `${tourText('title')} — ${index + 1}`;
+            img.width = 480;
+            img.height = 640;
+            img.loading = index < 2 ? 'eager' : 'lazy';
+            img.decoding = 'async';
+
+            const label = document.createElement('span');
+            label.className = 'tour-photo__badge';
+            label.textContent = photo.owner === 'guide'
+                ? t('tourPage.photos.guides')
+                : t('tourPage.photos.travelers');
+
+            button.append(img, label);
+
+            if (photo.video) {
+                const duration = document.createElement('span');
+                duration.className = 'tour-photo__duration';
+                duration.textContent = photo.duration;
+
+                const play = document.createElement('span');
+                play.className = 'tour-photo__play';
+                play.setAttribute('aria-hidden', 'true');
+                play.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="m9 6 9 6-9 6V6Z"></path></svg>';
+
+                button.append(duration, play);
+            }
+
             button.setAttribute('aria-label', t('tourPage.gallery.open', {
-                index: index + 1,
+                index: photo.index + 1,
                 title: tourText('title')
             }));
 
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = `${tourText('title')} — ${index + 1}`;
-            img.width = 640;
-            img.height = 480;
-            img.loading = index === 0 ? 'eager' : 'lazy';
-            img.decoding = 'async';
-            img.style.objectPosition = tour.position;
-
-            button.appendChild(img);
-            button.addEventListener('click', () => openLightbox(index));
-            els.gallery.appendChild(button);
+            button.addEventListener('click', () => openLightbox(photo.index));
+            els.photos.appendChild(button);
         });
+    };
 
-        if (els.photoCount) {
-            els.photoCount.textContent = tp('tourPage.gallery.count', gallery.length, { count: gallery.length });
+    const reviewDistribution = (rating, total) => {
+        let weights;
+
+        if (rating >= 4.95) weights = [0.82, 0.12, 0.04, 0.015, 0.005];
+        else if (rating >= 4.85) weights = [0.76, 0.17, 0.045, 0.02, 0.005];
+        else if (rating >= 4.75) weights = [0.70, 0.21, 0.06, 0.02, 0.01];
+        else weights = [0.64, 0.24, 0.08, 0.025, 0.015];
+
+        const counts = weights.map((weight) => Math.round(total * weight));
+        const sum = counts.reduce((acc, value) => acc + value, 0);
+
+        if (sum !== total) counts[0] += total - sum;
+
+        return {
+            5: Math.max(0, counts[0]),
+            4: Math.max(0, counts[1]),
+            3: Math.max(0, counts[2]),
+            2: Math.max(0, counts[3]),
+            1: Math.max(0, counts[4])
+        };
+    };
+
+    const renderReviewMetrics = () => {
+        if (!els.reviewMetrics) return;
+        els.reviewMetrics.textContent = '';
+        els.reviewMetrics.setAttribute('aria-label', t('tourPage.reviews.metrics.label'));
+
+        const distribution = reviewDistribution(tour.rating, tour.reviewCount);
+        const max = Math.max(1, tour.reviewCount);
+
+        for (let star = 5; star >= 1; star -= 1) {
+            const count = distribution[star];
+            const row = document.createElement('div');
+            row.className = 'tour-metric';
+
+            const label = document.createElement('span');
+            label.className = 'tour-metric__star';
+            label.textContent = String(star);
+
+            const track = document.createElement('span');
+            track.className = 'tour-metric__track';
+
+            const fill = document.createElement('span');
+            fill.className = 'tour-metric__fill';
+            fill.style.width = `${clamp((count / max) * 100, 0, 100)}%`;
+
+            const number = document.createElement('span');
+            number.className = 'tour-metric__count';
+            number.textContent = String(count);
+
+            track.appendChild(fill);
+            row.append(label, track, number);
+            els.reviewMetrics.appendChild(row);
         }
+    };
+
+    const renderReviewKeywords = () => {
+        if (!els.reviewKeywords) return;
+        els.reviewKeywords.textContent = '';
+
+        const keywords = [
+            ['scenery', clamp(tour.rating + 0.05, 0, 5)],
+            ['accessibility', clamp(tour.rating - 0.2, 0, 5)],
+            ['crowd', clamp(tour.rating - 0.35, 0, 5)],
+            ['safety', clamp(tour.rating + 0.02, 0, 5)]
+        ];
+
+        keywords.forEach(([key, score]) => {
+            const chip = document.createElement('span');
+            chip.className = 'tour-keyword';
+
+            const label = document.createElement('span');
+            label.className = 'tour-keyword__label';
+            label.textContent = t(`tourPage.reviews.keyword.${key}`);
+
+            const value = document.createElement('span');
+            value.className = 'tour-keyword__score';
+            value.innerHTML = STAR;
+            value.appendChild(document.createTextNode(score.toFixed(1)));
+
+            chip.append(label, value);
+            els.reviewKeywords.appendChild(chip);
+        });
+    };
+
+    const renderReviewSummary = () => {
+        if (els.reviewsAverage) els.reviewsAverage.textContent = tour.rating.toFixed(1);
+        if (els.reviewsCount) {
+            els.reviewsCount.textContent = tp('tourPage.reviews.summary', tour.reviewCount, { count: tour.reviewCount });
+        }
+
+        renderReviewMetrics();
+        renderReviewKeywords();
     };
 
     const renderReviews = () => {
         if (!els.reviews) return;
         els.reviews.textContent = '';
+        if (els.reviewSortLabel) {
+            els.reviewSortLabel.textContent = t(`tourPage.reviews.sort.${reviewSort}`);
+        }
 
-        (tour.reviews || []).forEach((review) => {
+        const list = (tour.reviews || []).slice();
+
+        if (reviewSort === 'oldest') list.sort((a, b) => a.date.localeCompare(b.date));
+        else if (reviewSort === 'highest') list.sort((a, b) => b.rating - a.rating || b.date.localeCompare(a.date));
+        else list.sort((a, b) => b.date.localeCompare(a.date));
+
+        list.forEach((review) => {
             const item = document.createElement('li');
             item.className = 'tour-review';
 
@@ -505,30 +827,30 @@
             }));
         }
 
-        if (els.heroEyebrow) els.heroEyebrow.textContent = `${tourText('category')} · ${region()}`;
+        if (els.heroEyebrow) els.heroEyebrow.textContent = tourText('category');
         if (els.heroTitle) els.heroTitle.textContent = title;
-        if (els.heroTagline) els.heroTagline.textContent = tourText('tagline');
         if (els.heroRating) els.heroRating.textContent = tour.rating.toFixed(1);
         if (els.heroReviews) {
             els.heroReviews.textContent = tp('tourPage.reviews.count', count, { count });
         }
-        if (els.heroDuration) els.heroDuration.textContent = tourText('duration');
         if (els.heroPlace) els.heroPlace.textContent = place;
 
         if (els.heroImg) {
-            els.heroImg.src = tour.image;
+            els.heroImg.src = tour.cover || tour.image;
             els.heroImg.alt = `${title}, ${place}`;
             els.heroImg.style.objectPosition = tour.position;
         }
 
-        if (els.guideInitials) els.guideInitials.textContent = initials(tour.guide.name);
-        if (els.guideName) els.guideName.textContent = tour.guide.name;
-
         renderDescription();
-        renderHighlights();
-        renderTimeline();
-        renderIncludes();
-        renderGallery();
+        renderBestTime();
+        renderActivities();
+        renderTransport();
+        renderTips();
+        renderGuide();
+        renderNearby();
+        renderWishlist();
+        renderPhotos();
+        renderReviewSummary();
         renderReviews();
         renderTimes();
         renderBookingState();
@@ -537,12 +859,6 @@
         if (els.factGroup) els.factGroup.textContent = t('tourPage.facts.groupValue', { count: tour.groupMax });
         if (els.factDifficulty) els.factDifficulty.textContent = difficulty();
         if (els.factRegion) els.factRegion.textContent = region();
-
-        if (els.reviewsAverage) els.reviewsAverage.textContent = tour.rating.toFixed(1);
-        if (els.reviewsStars) els.reviewsStars.innerHTML = stars(tour.rating);
-        if (els.reviewsCount) {
-            els.reviewsCount.textContent = tp('tourPage.reviews.summary', count, { count });
-        }
 
         if (els.price) els.price.textContent = money(tour.price);
         if (els.barPrice) els.barPrice.textContent = money(tour.price);
@@ -747,7 +1063,160 @@
     });
 
     /* =====================================================================
-       Mobile action bar — appears after the booking card leaves the viewport
+       Tabs — Overview / Images / Reviews
+       ===================================================================== */
+    const setTab = (name, options = {}) => {
+        const tab = els.tabs.find((button) => button.dataset.tab === name);
+        if (!tab) return;
+
+        els.tabs.forEach((button) => {
+            const active = button === tab;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-selected', String(active));
+            button.tabIndex = active ? 0 : -1;
+        });
+
+        els.panels.forEach((panel) => {
+            const active = panel.dataset.panel === name;
+            panel.hidden = !active;
+            panel.classList.toggle('is-active', active);
+        });
+
+        if (name === 'images') renderPhotos();
+        if (name === 'reviews') {
+            renderReviewSummary();
+            renderReviews();
+        }
+
+        if (options.focus) tab.focus({ preventScroll: true });
+
+        if (options.updateHash) {
+            try {
+                const url = new URL(window.location.href);
+                url.hash = name === 'overview' ? '' : name;
+                window.history.replaceState(null, '', url.href);
+            } catch (error) {
+                /* file:// restrictions: the tab still works. */
+            }
+        }
+
+        syncBar();
+    };
+
+    const initialTab = (() => {
+        const hash = window.location.hash.replace('#', '');
+        return ['overview', 'images', 'reviews'].includes(hash) ? hash : 'overview';
+    })();
+
+    els.tabs.forEach((button, index) => {
+        button.addEventListener('click', () => setTab(button.dataset.tab, { updateHash: true }));
+
+        button.addEventListener('keydown', (event) => {
+            const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+
+            let next = index;
+            if (event.key === 'ArrowRight') next = (index + 1) % els.tabs.length;
+            else if (event.key === 'ArrowLeft') next = (index - 1 + els.tabs.length) % els.tabs.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = els.tabs.length - 1;
+
+            setTab(els.tabs[next].dataset.tab, { focus: true, updateHash: true });
+        });
+    });
+
+    /* =====================================================================
+       Photos — filter and local uploads
+       ===================================================================== */
+    els.photoFilters.forEach((button) => {
+        button.addEventListener('click', () => {
+            photoFilter = button.dataset.photoFilter || 'all';
+
+            els.photoFilters.forEach((element) => {
+                const active = element === button;
+                element.classList.toggle('is-active', active);
+                element.setAttribute('aria-pressed', String(active));
+            });
+
+            renderPhotos();
+        });
+    });
+
+    if (els.addPhotos && els.photoInput) {
+        els.addPhotos.addEventListener('click', () => els.photoInput.click());
+
+        els.photoInput.addEventListener('change', () => {
+            const files = Array.from(els.photoInput.files || [])
+                .filter((file) => file.type.startsWith('image/'));
+
+            if (!files.length) return;
+
+            files.forEach((file) => {
+                const src = URL.createObjectURL(file);
+                gallery.push(src);
+                photos.push({
+                    src,
+                    index: gallery.length - 1,
+                    owner: 'traveler',
+                    video: false,
+                    duration: ''
+                });
+            });
+
+            photoFilter = 'traveler';
+            els.photoFilters.forEach((element) => {
+                const active = element.dataset.photoFilter === 'traveler';
+                element.classList.toggle('is-active', active);
+                element.setAttribute('aria-pressed', String(active));
+            });
+
+            renderPhotos();
+            showToast(tp('tourPage.photos.added', files.length, { count: files.length }));
+            els.photoInput.value = '';
+        });
+    }
+
+    /* =====================================================================
+       Reviews — sort cycle and rate action
+       ===================================================================== */
+    const SORT_ORDER = ['newest', 'highest', 'oldest'];
+
+    if (els.reviewSort) {
+        els.reviewSort.addEventListener('click', () => {
+            const current = SORT_ORDER.indexOf(reviewSort);
+            reviewSort = SORT_ORDER[(current + 1) % SORT_ORDER.length];
+            renderReviews();
+        });
+    }
+
+    if (els.rate) {
+        els.rate.addEventListener('click', () => showToast(t('tourPage.reviews.rateToast')));
+    }
+
+    /* =====================================================================
+       Wishlist
+       ===================================================================== */
+    if (els.wishlist) {
+        els.wishlist.addEventListener('click', () => {
+            const wasAdded = wishlist.has(tour.id);
+
+            if (wasAdded) wishlist.delete(tour.id);
+            else wishlist.add(tour.id);
+
+            saveWishlist();
+            renderWishlist();
+
+            announce(t(
+                wasAdded ? 'tourPage.wishlist.removedAnnounce' : 'tourPage.wishlist.addedAnnounce',
+                { title: tourText('title') }
+            ));
+            showToast(t(wasAdded ? 'tourPage.wishlist.removedToast' : 'tourPage.wishlist.addedToast'));
+        });
+    }
+
+    /* =====================================================================
+       Mobile action bar — appears after the cover leaves the viewport
        ===================================================================== */
     let barVisible = false;
     let barTimer = 0;
@@ -771,15 +1240,14 @@
     let barFrame = 0;
 
     const syncBar = () => {
-        if (!els.booking) return;
+        if (!els.cover) return;
         if (window.innerWidth >= 1024) {
             setBar(false);
             return;
         }
 
-        const rect = els.booking.getBoundingClientRect();
-        const passed = rect.bottom < 0;
-        setBar(passed);
+        const rect = els.cover.getBoundingClientRect();
+        setBar(rect.bottom < 0);
     };
 
     const requestBarSync = () => {
@@ -799,7 +1267,7 @@
     const setupReveal = () => {
         if (isReduced() || !('IntersectionObserver' in window)) return;
 
-        const targets = $$('.tour-section, .tour-hero__text, .tour-hero__media');
+        const targets = $$('.tour-block, .tour-photo-toolbar, .tour-review-summary');
         targets.forEach((element) => element.classList.add('will-reveal'));
 
         const observer = new IntersectionObserver((entries) => {
@@ -1382,6 +1850,7 @@
        Boot
        ===================================================================== */
     render();
+    setTab(initialTab);
     mapApi = createMap(els.map);
     setupReveal();
     syncBar();
