@@ -18,6 +18,8 @@ O Travel é uma vitrine completa de uma operadora de turismo. O visitante começ
 
 Na página de detalhe é possível ver fotos, descrição, roteiro do dia, horários de saída, guia, ponto de encontro, mapa e comentários. O tour pode ser adicionado a um roteiro, que fica salvo no navegador e aparece no catálogo como uma barra flutuante. O fluxo termina em um CTA de reserva.
 
+Duas páginas fecham a jornada: perguntas frequentes, com as dúvidas em um acordeão, e contato, com um formulário direto para a equipe. As duas reaproveitam a navbar e o rodapé da página inicial.
+
 ### Fluxo principal
 
 1. A página inicial apresenta a marca, os diferenciais e os tours em destaque.
@@ -26,6 +28,8 @@ Na página de detalhe é possível ver fotos, descrição, roteiro do dia, horá
 4. O detalhe permite adicionar ou remover a experiência do roteiro.
 5. O catálogo mostra o roteiro salvo no dock e em uma folha arrastável.
 6. O botão de reserva leva de volta ao bloco de reserva da página inicial.
+7. A página de perguntas frequentes abre cada dúvida em um acordeão.
+8. A página de contato envia uma mensagem para a equipe pelo formulário.
 
 ---
 
@@ -87,6 +91,26 @@ Arquivo: `catalogo/tour.html`
 - Barra fixa de ação no mobile, exibida quando o card de reserva sai da tela.
 - Compartilhamento por Web Share API, com fallback para cópia do link.
 - Estado de “tour não encontrado” com retorno ao catálogo.
+
+### Perguntas frequentes
+
+Arquivo: `faq.html`
+
+- Navbar e rodapé idênticos aos da página inicial.
+- Oito perguntas frequentes em acordeão nativo (`<details>`/`<summary>`).
+- Apenas uma pergunta aberta por vez e ícone de mais que vira menos.
+- Links do rodapé abrem a pergunta correspondente pelo hash.
+- Conteúdo traduzido nos quatro idiomas.
+
+### Contato
+
+Arquivo: `contato.html`
+
+- Mesma navbar e rodapé da página inicial, com o link “Contate-nos” ativo.
+- Formulário com nome, e-mail e mensagem.
+- Validação nativa dos campos obrigatórios.
+- Confirmação local após o envio, já que a página não tem backend.
+- Sem outras seções além do formulário.
 
 ### Idioma
 
@@ -168,11 +192,15 @@ A página inicial funciona sem JavaScript para leitura e navegação básica. O 
 ```text
 .
 ├── index.html                  # Página inicial
+├── faq.html                    # Perguntas frequentes
+├── contato.html                # Contato com formulário
 ├── style.css                   # Estilos base da página inicial
 ├── responsive.css              # Layout responsivo e preferências do usuário
 ├── idioma.css                  # Painel de idioma compartilhado
+├── paginas.css                 # Estilos das páginas de FAQ e contato
 ├── i18n.js                     # Camada de tradução, moeda, plural e persistência
 ├── index.js                    # Menu, carrossel, progresso e animações da home
+├── paginas.js                  # Menu, acordeão e formulário das páginas internas
 ├── idiomas/
 │   ├── pt.js                   # Dicionário português
 │   ├── en.js                   # Dicionário inglês

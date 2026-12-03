@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-i18n="contactPage.meta.title">Contate-nos · Travel</title>
+    <meta name="description" content="Fale com a equipe da Travel sobre passeios, reservas e roteiros personalizados." data-i18n-meta="contactPage.meta.description">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="idioma.css">
+    <link rel="stylesheet" href="paginas.css">
+</head>
+<body class="page-contact">
+    <a class="skip-link" href="#conteudo" data-i18n="main.skip">Pular para o conteúdo</a>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <img src="Assets/logo.svg" alt="Travel" width="224" height="45">
+            </div>
+            <div class="navbar-links">
+                <a href="index.html#passeios" class="nav-link" data-i18n="nav.tours">Nossos Passeios</a>
+                <a href="index.html#diferenciais" class="nav-link" data-i18n="nav.about">Sobre Nos</a>
+                <a href="catalogo/index.html" class="nav-link" data-i18n="nav.booking">Reserva</a>
+                <a href="faq.html" class="nav-link" data-i18n="nav.faq">Perguntas frequentes</a>
+                <a href="contato.html" class="nav-link" aria-current="page" data-i18n="nav.contact">Contate-nos</a>
+            </div>
+            <button class="navbar-button" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menu" data-i18n-attr="aria-label:nav.open">
+                <img src="Assets/ver mais.svg" alt="" width="50" height="45">
+                <span class="navbar-button__close" aria-hidden="true"></span>
+            </button>
+        </div>
+        <nav class="menu-panel" id="menu-panel" aria-label="Menu principal" data-i18n-attr="aria-label:nav.menu">
+            <ul>
+                <li><a href="index.html#passeios" data-i18n="nav.tours">Nossos Passeios</a></li>
+                <li><a href="index.html#diferenciais" data-i18n="nav.about">Sobre Nos</a></li>
+                <li><a href="catalogo/index.html" data-i18n="nav.booking">Reserva</a></li>
+                <li><a href="faq.html" data-i18n="nav.faq">Perguntas frequentes</a></li>
+                <li><a href="contato.html" aria-current="page" data-i18n="nav.contact">Contate-nos</a></li>
+            </ul>
+        </nav>
+    </nav>
+
+    <main class="page-main page-main--contact" id="conteudo">
+        <section class="contact-panel">
+            <form class="contact-form" action="#" method="post" aria-labelledby="contact-title" data-contact-form>
+                <header class="contact-head">
+                    <p class="page-eyebrow" data-i18n="contactPage.eyebrow">Contate-nos</p>
+                    <h1 class="page-title" id="contact-title" data-i18n="contactPage.title">Vamos planejar sua próxima viagem.</h1>
+                    <p class="page-lede" data-i18n="contactPage.lede">Conte o que você procura e nossa equipe responde com sugestões de passeios, datas e valores.</p>
+                </header>
+
+                <div class="contact-grid">
+                    <div class="field">
+                        <label for="contact-name" data-i18n="contactPage.name">Nome</label>
+                        <input id="contact-name" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" data-i18n-placeholder="contactPage.namePlaceholder">
+                    </div>
+
+                    <div class="field">
+                        <label for="contact-email" data-i18n="contactPage.email">E-mail</label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required placeholder="voce@email.com" data-i18n-placeholder="contactPage.emailPlaceholder">
+                    </div>
+
+                    <div class="field field--full">
+                        <label for="contact-message" data-i18n="contactPage.message">Mensagem</label>
+                        <textarea id="contact-message" name="mensagem" rows="5" required placeholder="Conte um pouco sobre a viagem que você imagina..." data-i18n-placeholder="contactPage.messagePlaceholder"></textarea>
+                    </div>
+                </div>
+
+                <button class="contact-submit" type="submit">
+                    <span data-i18n="contactPage.submit">Enviar mensagem</span>
+                </button>
+
+                <p class="contact-status" role="status" aria-live="polite" data-contact-status hidden data-i18n="contactPage.success">Mensagem enviada. Vamos responder em breve.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <img src="Assets/logo.svg" alt="Travel">
+            </div>
+            <div class="footer-links">
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.about">Sobre Nós</h3>
+                    <div class="footer-grupo-links">
+                        <a href="#" class="footer-link" data-i18n="footer.guides">Nossos Guias</a>
+                        <a href="#" class="footer-link" data-i18n="footer.blogs">Blogs</a>
+                        <a href="contato.html" class="footer-link" data-i18n="footer.contact">Contate-Nos</a>
+                    </div>
+                </div>
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.faq">FAQ</h3>
+                    <div class="footer-grupo-links">
+                        <a href="faq.html#viagem-pessoal" class="footer-link" data-i18n="footer.personal">Viagem Pessoal</a>
+                        <a href="faq.html#viagem-grupo" class="footer-link" data-i18n="footer.group">Viagem Em Grupo</a>
+                        <a href="faq.html#pagamento" class="footer-link" data-i18n="footer.payment">Pagamento De Excursão</a>
+                    </div>
+                </div>
+                <div class="footer-grupo">
+                    <h3 class="footer-grupo-titulo" data-i18n="footer.more">Mais Informações</h3>
+                    <div class="footer-grupo-links">
+                        <a href="#" class="footer-link" data-i18n="footer.terms">Termos De Uso</a>
+                        <a href="#" class="footer-link" data-i18n="footer.health">Saúde E Segurança</a>
+                        <a href="#" class="footer-link" data-i18n="footer.privacy">Política De Privacidade</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-divisor"></div>
+            <div class="footer-copyright">
+                <div class="footer-copyright-esquerda-wrap lang-switcher">
+                    <button class="footer-copyright-esquerda lang-switcher__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel" aria-haspopup="menu" aria-label="Idioma" data-i18n-attr="aria-label:footer.lang">
+                        <img src="Assets/globo.svg" alt="Globo" class="footer-globo" data-i18n-attr="alt:common.globe">
+                        <span class="footer-idioma" data-lang-label>Brasil | Português</span>
+                        <img src="Assets/arrow-bottom.svg" alt="Expandir" class="footer-arrow" data-i18n-attr="alt:common.expand">
+                    </button>
+                    <div class="idioma-panel" id="idioma-panel" data-lang-panel hidden>
+                        <p class="idioma-panel__title" id="idioma-panel-title" data-i18n="footer.lang">Idioma</p>
+                        <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-title" data-lang-options></ul>
+                    </div>
+                </div>
+                <span class="footer-direitos" data-i18n="footer.rights">©Wendell, todos os direitos reservados, Brasília/DF, Brasil</span>
+                <div class="footer-icones">
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Youtube.svg" alt="Youtube">
+                    </a>
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Instagram.svg" alt="Instagram">
+                    </a>
+                    <a href="#" class="footer-icone">
+                        <img src="Assets/Facebook.svg" alt="Facebook">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="idiomas/pt.js"></script>
+    <script src="idiomas/en.js"></script>
+    <script src="idiomas/es.js"></script>
+    <script src="idiomas/fr.js"></script>
+    <script src="i18n.js"></script>
+    <script src="paginas.js"></script>
+</body>
+</html>

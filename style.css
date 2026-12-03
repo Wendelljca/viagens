@@ -91,12 +91,12 @@ body {
 }
 
 .navbar-links {
-    width: 550px;
+    width: auto;
     height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 40px;
+    gap: clamp(12px, 2.2vw, 40px);
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -104,13 +104,22 @@ body {
 
 .nav-link {
     font-family: 'Cina GEO';
-    font-size: 16px;
+    font-size: clamp(13px, 1.17vw, 16px);
     font-weight: 400;
     color: #1A1E18;
     text-decoration: none;
     text-align: center;
     line-height: 20px;
     white-space: nowrap;
+}
+
+/* Just above the mobile breakpoint the five labels get close to the logo in
+   the longer languages (Spanish "Preguntas frecuentes"). Tighten the rhythm
+   in that narrow band so the centered nav never touches the mark. */
+@media (min-width: 1024px) and (max-width: 1099px) {
+    .navbar-links {
+        gap: 16px;
+    }
 }
 
 .nav-separator {
