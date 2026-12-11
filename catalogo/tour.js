@@ -1,26 +1,18 @@
 /*
  * Travel — página de detalhe do tour
  * -------------------------------------------------------------------------
- * A página inteira de uma experiência: fotos, descrição, roteiro do dia,
- * horários, comentários, preço e um mapa real (Esri World Street Map).
+ * A página inteira de uma experiência: fotos, descrição, melhor época,
+ * atividades, guia e comentários.
  *
  * Motion rules (apple-design / Designing Fluid Interfaces):
  *  - Springs are not needed for the page entrance; that is not touch-driven,
  *    so it uses transform/opacity transitions and respects reduced motion.
- *  - The map is touch-driven: drag is 1:1 with the finger, release hands its
- *    velocity to an exponential momentum, and pinch/zoom stay interruptible.
- *  - Transform and opacity only. Reduced motion disables momentum, zoom
- *    easing and the pulse; reduced transparency and contrast are handled in CSS.
+ *  - Transform and opacity only.
  */
 (() => {
     'use strict';
 
     const TOURS = Array.isArray(window.TRAVEL_TOURS) ? window.TRAVEL_TOURS : [];
-    const STORAGE_KEY = window.TRAVEL_ITINERARY_KEY || 'travel.catalogo.roteiro.v1';
-    const DEFAULT_ZOOM = 12;
-    const MIN_ZOOM = 3;
-    const MAX_ZOOM = 17;
-
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -35,11 +27,6 @@
     };
     const money = (value) => (i18n ? i18n.money(value) : `R$ ${value}`);
     const locale = () => (i18n ? i18n.langs[i18n.lang].locale : 'pt-BR');
-    const langParam = () => {
-        if (!i18n || i18n.lang === 'pt') return '';
-        return `?lang=${encodeURIComponent(i18n.lang)}`;
-    };
-
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get('tour');
     const tour = TOURS.find((item) => item.id === requestedId) || null;
@@ -47,7 +34,6 @@
     const els = {
         content: $('[data-tour-content]'),
         notFound: $('[data-not-found]'),
-        cover: $('[data-cover]'),
         heroEyebrow: $('[data-hero-eyebrow]'),
         heroTitle: $('[data-hero-title]'),
         heroRating: $('[data-hero-rating]'),
@@ -79,10 +65,6 @@
         addPhotos: $('[data-add-photos]'),
         photoInput: $('[data-photo-input]'),
         galleryOpen: $('[data-gallery-open]'),
-        map: $('[data-map]'),
-        mapPinLabel: $('[data-map-pin-label]'),
-        mapCoords: $('[data-map-coords]'),
-        mapLinks: $$('[data-map-link], [data-map-link-fallback]'),
         reviewsAverage: $('[data-reviews-average]'),
         reviewsCount: $('[data-reviews-count]'),
         reviewMetrics: $('[data-review-metrics]'),
@@ -91,18 +73,6 @@
         reviewSortLabel: $('[data-review-sort-label]'),
         rate: $('[data-rate]'),
         reviews: $('[data-reviews]'),
-        price: $('[data-price]'),
-        barPrice: $('[data-bar-price]'),
-        bookingRating: $('[data-booking-rating]'),
-        bookingCount: $('[data-booking-count]'),
-        times: $('[data-times]'),
-        add: $('[data-add]'),
-        addMobile: $('[data-add-mobile]'),
-        itineraryLink: $('[data-itinerary-link]'),
-        bookingGuide: $('[data-booking-guide]'),
-        bookingMeeting: $('[data-booking-meeting]'),
-        booking: $('[data-booking]'),
-        bar: $('[data-bar]'),
         live: $('[data-live]'),
         toast: $('[data-toast]'),
         share: $('[data-share]'),
@@ -145,32 +115,6 @@
             navSearchInput.focus();
         });
     }
-
-    /* =====================================================================
-       Itinerary (same storage key as the catalogue)
-       ===================================================================== */
-    const loadSelection = () => {
-        try {
-            const raw = window.localStorage.getItem(STORAGE_KEY);
-            if (!raw) return new Set();
-            const parsed = JSON.parse(raw);
-            if (!Array.isArray(parsed)) return new Set();
-            const valid = new Set(TOURS.map((item) => item.id));
-            return new Set(parsed.filter((id) => valid.has(id)));
-        } catch (error) {
-            return new Set();
-        }
-    };
-
-    const selected = loadSelection();
-
-    const saveSelection = () => {
-        try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(selected)));
-        } catch (error) {
-            /* Private mode / file:// restrictions: the page still works. */
-        }
-    };
 
     /* =====================================================================
        Wishlist (local, same spirit as the itinerary)
@@ -272,7 +216,6 @@
     const showMissing = () => {
         if (els.content) els.content.hidden = true;
         if (els.notFound) els.notFound.hidden = false;
-        if (els.bar) els.bar.hidden = true;
         if (els.share) els.share.hidden = true;
         updateMissingMeta();
     };
@@ -286,8 +229,6 @@
     /* =====================================================================
        Render — every dynamic surface is repainted when the language changes
        ===================================================================== */
-    let selectedTime = tour.departureTimes[0];
-    let mapApi = null;
 
     const PHOTO_POOL = [
         '../Assets/Recap-01.jpg',
@@ -757,62 +698,6 @@
         });
     };
 
-    const renderTimes = () => {
-        if (!els.times) return;
-        els.times.textContent = '';
-
-        tour.departureTimes.forEach((time) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'booking-card__time';
-            button.dataset.time = time;
-            button.textContent = time;
-            button.setAttribute('aria-pressed', String(time === selectedTime));
-            button.setAttribute('aria-label', t('tourPage.booking.timeAria', { time }));
-            button.addEventListener('click', () => {
-                if (selectedTime === time) return;
-                selectedTime = time;
-                renderTimes();
-                announce(t('tourPage.booking.timeSelected', { time }));
-            });
-            els.times.appendChild(button);
-        });
-    };
-
-    const renderBookingState = () => {
-        const inTrip = selected.has(tour.id);
-        const label = inTrip ? t('tourPage.booking.added') : t('tourPage.booking.add');
-        const state = inTrip ? 'true' : 'false';
-
-        [els.add, els.addMobile].forEach((button) => {
-            if (!button) return;
-            button.textContent = label;
-            button.setAttribute('aria-pressed', state);
-            button.classList.toggle('is-added', inTrip);
-        });
-
-        if (els.itineraryLink) {
-            els.itineraryLink.hidden = !inTrip;
-            els.itineraryLink.setAttribute('href', `./index.html${langParam()}`);
-        }
-    };
-
-    const updateMapLinks = () => {
-        const url = `https://maps.apple.com/?ll=${tour.coords.lat},${tour.coords.lng}&q=${encodeURIComponent(tourText('place'))}`;
-        els.mapLinks.forEach((link) => {
-            link.setAttribute('href', url);
-            link.setAttribute('target', '_blank');
-            link.setAttribute('rel', 'noopener');
-        });
-
-        if (els.mapCoords) {
-            els.mapCoords.textContent = t('tourPage.map.coords', {
-                lat: tour.coords.lat.toFixed(4),
-                lng: tour.coords.lng.toFixed(4)
-            });
-        }
-    };
-
     const render = () => {
         const title = tourText('title');
         const place = tourText('place');
@@ -852,57 +737,14 @@
         renderPhotos();
         renderReviewSummary();
         renderReviews();
-        renderTimes();
-        renderBookingState();
 
         if (els.factDuration) els.factDuration.textContent = tourText('duration');
         if (els.factGroup) els.factGroup.textContent = t('tourPage.facts.groupValue', { count: tour.groupMax });
         if (els.factDifficulty) els.factDifficulty.textContent = difficulty();
         if (els.factRegion) els.factRegion.textContent = region();
 
-        if (els.price) els.price.textContent = money(tour.price);
-        if (els.barPrice) els.barPrice.textContent = money(tour.price);
-        if (els.bookingRating) els.bookingRating.textContent = tour.rating.toFixed(1);
-        if (els.bookingCount) {
-            els.bookingCount.textContent = tp('tourPage.reviews.count', count, { count });
-        }
-
-        if (els.bookingGuide) {
-            els.bookingGuide.textContent = `${tour.guide.name} · ${tp('tourPage.booking.guideYears', tour.guide.years, { count: tour.guide.years })}`;
-        }
-        if (els.bookingMeeting) els.bookingMeeting.textContent = tourText('meeting');
-
-        updateMapLinks();
-
-        if (mapApi) mapApi.setLabel(place);
-
         if (i18n) i18n.localizeLinks(document);
     };
-
-    /* =====================================================================
-       Add / remove from itinerary
-       ===================================================================== */
-    const toggleTrip = () => {
-        const wasSelected = selected.has(tour.id);
-
-        if (wasSelected) selected.delete(tour.id);
-        else selected.add(tour.id);
-
-        saveSelection();
-        renderBookingState();
-
-        announce(t(
-            wasSelected ? 'tourPage.booking.removedAnnounce' : 'tourPage.booking.addedAnnounce',
-            { title: tourText('title') }
-        ));
-
-        if (!wasSelected) showToast(t('tourPage.booking.addedToast'));
-    };
-
-    [els.add, els.addMobile].forEach((button) => {
-        if (!button) return;
-        button.addEventListener('click', toggleTrip);
-    });
 
     /* =====================================================================
        Share
@@ -1099,8 +941,6 @@
                 /* file:// restrictions: the tab still works. */
             }
         }
-
-        syncBar();
     };
 
     const initialTab = (() => {
@@ -1216,52 +1056,6 @@
     }
 
     /* =====================================================================
-       Mobile action bar — appears after the cover leaves the viewport
-       ===================================================================== */
-    let barVisible = false;
-    let barTimer = 0;
-
-    const setBar = (show) => {
-        if (!els.bar || show === barVisible) return;
-        barVisible = show;
-        window.clearTimeout(barTimer);
-
-        if (show) {
-            els.bar.hidden = false;
-            requestAnimationFrame(() => els.bar.classList.add('is-visible'));
-        } else {
-            els.bar.classList.remove('is-visible');
-            barTimer = window.setTimeout(() => {
-                if (!barVisible) els.bar.hidden = true;
-            }, isReduced() ? 0 : 220);
-        }
-    };
-
-    let barFrame = 0;
-
-    const syncBar = () => {
-        if (!els.cover) return;
-        if (window.innerWidth >= 1024) {
-            setBar(false);
-            return;
-        }
-
-        const rect = els.cover.getBoundingClientRect();
-        setBar(rect.bottom < 0);
-    };
-
-    const requestBarSync = () => {
-        if (barFrame) return;
-        barFrame = requestAnimationFrame(() => {
-            barFrame = 0;
-            syncBar();
-        });
-    };
-
-    window.addEventListener('scroll', requestBarSync, { passive: true });
-    window.addEventListener('resize', requestBarSync);
-
-    /* =====================================================================
        Scroll reveal — editorial sections only, never touch-driven
        ===================================================================== */
     const setupReveal = () => {
@@ -1282,592 +1076,15 @@
     };
 
     /* =====================================================================
-       Map — real slippy map (Esri World Street Map tiles)
-       ---------------------------------------------------------------------
-       Web Mercator, 256px tiles, fractional zoom, pointer drag with
-       momentum, two-pointer pinch, wheel zoom anchored at the cursor and
-       keyboard controls. The pin is anchored to the tour coordinates.
-       ===================================================================== */
-    const createMap = (root) => {
-        if (!root) return null;
-
-        const TILE = 256;
-        const BASE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile';
-
-        const layer = $('[data-map-tiles]', root);
-        const pin = $('[data-map-pin]', root);
-        const pinLabel = $('[data-map-pin-label]', root);
-        const status = $('[data-map-status]', root);
-        const fallback = $('[data-map-fallback]', root);
-        const scaleLabel = $('[data-map-scale]', root);
-        const inButton = $('[data-map-in]', root);
-        const outButton = $('[data-map-out]', root);
-        const resetButton = $('[data-map-reset]', root);
-
-        const place = { lat: tour.coords.lat, lng: tour.coords.lng };
-        const center = { lat: place.lat, lng: place.lng };
-        const tiles = new Map();
-
-        let zoom = DEFAULT_ZOOM;
-        let tileZoom = Math.round(zoom);
-        let width = 0;
-        let height = 0;
-        let loaded = 0;
-        let failed = 0;
-        let statusTimer = 0;
-        let momentumFrame = 0;
-        let momentum = null;
-        let pointers = new Map();
-        let drag = null;
-        let pinch = null;
-        let currentLabel = tourText('place');
-
-        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-        const normalizeLng = (lng) => ((lng + 180) % 360 + 360) % 360 - 180;
-        const scaleFactor = () => Math.pow(2, zoom - tileZoom);
-
-        const project = (lat, lng, z) => {
-            const size = TILE * Math.pow(2, z);
-            const clamped = clamp(lat, -85.05112878, 85.05112878);
-            const sin = Math.sin(clamped * Math.PI / 180);
-            return {
-                x: (lng + 180) / 360 * size,
-                y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * size
-            };
-        };
-
-        const unproject = (x, y, z) => {
-            const size = TILE * Math.pow(2, z);
-            const lng = x / size * 360 - 180;
-            const n = Math.PI - (2 * Math.PI * y) / size;
-            const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-            return { lat, lng };
-        };
-
-        const centerWorld = () => project(center.lat, center.lng, tileZoom);
-
-        const screenToGeo = (px, py) => {
-            const scale = scaleFactor();
-            const world = centerWorld();
-            return unproject(
-                world.x + (px - width / 2) / scale,
-                world.y + (py - height / 2) / scale,
-                tileZoom
-            );
-        };
-
-        const setCenterWorld = (x, y) => {
-            const next = unproject(x, y, tileZoom);
-            center.lat = clamp(next.lat, -85.05112878, 85.05112878);
-            center.lng = normalizeLng(next.lng);
-        };
-
-        const showFallback = () => {
-            if (loaded > 0) return;
-            root.classList.add('is-failed');
-            if (fallback) fallback.hidden = false;
-            if (status) status.hidden = true;
-        };
-
-        const hideFallback = () => {
-            root.classList.remove('is-failed');
-            if (fallback) fallback.hidden = true;
-        };
-
-        const markReady = () => {
-            root.classList.add('is-ready');
-            if (status) status.hidden = true;
-        };
-
-        const onTileLoad = (image) => {
-            image.classList.add('is-loaded');
-            loaded += 1;
-            if (loaded === 1) markReady();
-        };
-
-        const onTileError = (image) => {
-            image.classList.add('is-failed');
-            failed += 1;
-            if (loaded === 0 && failed >= Math.max(4, tiles.size)) showFallback();
-        };
-
-        const rebuildTiles = () => {
-            if (!layer || !width || !height) return;
-
-            const z = tileZoom;
-            const count = Math.pow(2, z);
-            const world = centerWorld();
-            const scale = scaleFactor();
-            const halfW = width / (2 * scale) + TILE;
-            const halfH = height / (2 * scale) + TILE;
-
-            const minX = Math.floor((world.x - halfW) / TILE);
-            const maxX = Math.floor((world.x + halfW) / TILE);
-            const minY = Math.max(0, Math.floor((world.y - halfH) / TILE));
-            const maxY = Math.min(count - 1, Math.floor((world.y + halfH) / TILE));
-
-            const needed = new Set();
-
-            for (let x = minX; x <= maxX; x += 1) {
-                for (let y = minY; y <= maxY; y += 1) {
-                    const key = `${z}/${x}/${y}`;
-                    needed.add(key);
-                    if (tiles.has(key)) continue;
-
-                    const image = document.createElement('img');
-                    image.className = 'tour-map__tile';
-                    image.alt = '';
-                    image.decoding = 'async';
-                    image.draggable = false;
-                    image.style.left = `${x * TILE}px`;
-                    image.style.top = `${y * TILE}px`;
-                    image.addEventListener('load', () => onTileLoad(image), { once: true });
-                    image.addEventListener('error', () => onTileError(image), { once: true });
-
-                    const wrappedX = ((x % count) + count) % count;
-                    image.src = `${BASE_URL}/${z}/${y}/${wrappedX}`;
-
-                    layer.appendChild(image);
-                    tiles.set(key, image);
-                }
-            }
-
-            for (const [key, image] of tiles) {
-                if (needed.has(key)) continue;
-                image.remove();
-                tiles.delete(key);
-            }
-        };
-
-        const updatePin = () => {
-            if (!pin) return;
-
-            const scale = scaleFactor();
-            const world = centerWorld();
-            const point = project(place.lat, place.lng, tileZoom);
-            const x = width / 2 + (point.x - world.x) * scale;
-            const y = height / 2 + (point.y - world.y) * scale;
-
-            pin.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%)`;
-            const outside = x < -80 || x > width + 80 || y < -80 || y > height + 80;
-            pin.classList.toggle('is-offscreen', outside);
-        };
-
-        const updateScale = () => {
-            if (!scaleLabel) return;
-            const metersPerPixel = (156543.03392 * Math.cos(center.lat * Math.PI / 180)) / Math.pow(2, zoom);
-            const targets = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000];
-            let chosen = targets[0];
-
-            for (const target of targets) {
-                if (target / metersPerPixel <= 118) chosen = target;
-            }
-
-            const pixels = Math.max(34, Math.round(chosen / metersPerPixel));
-            scaleLabel.style.width = `${pixels}px`;
-            scaleLabel.textContent = chosen >= 1000 ? `${chosen / 1000} km` : `${chosen} m`;
-        };
-
-        const applyTransform = (animate) => {
-            if (!layer) return;
-            const scale = scaleFactor();
-            const world = centerWorld();
-            layer.style.transition = animate && !isReduced()
-                ? 'transform 320ms cubic-bezier(0.23, 1, 0.32, 1)'
-                : 'none';
-            layer.style.transform = `translate3d(${width / 2 - world.x * scale}px, ${height / 2 - world.y * scale}px, 0) scale(${scale})`;
-        };
-
-        const render = (animate) => {
-            const nextZoom = Math.round(zoom);
-            if (nextZoom !== tileZoom) {
-                tileZoom = nextZoom;
-                rebuildTiles();
-            }
-
-            applyTransform(animate);
-            updatePin();
-            updateScale();
-        };
-
-        const zoomAt = (nextZoom, anchorX, anchorY) => {
-            const target = clamp(nextZoom, MIN_ZOOM, MAX_ZOOM);
-            if (Math.abs(target - zoom) < 0.001) return;
-
-            const geo = screenToGeo(anchorX, anchorY);
-            zoom = target;
-
-            const nextTileZoom = Math.round(zoom);
-            if (nextTileZoom !== tileZoom) {
-                tileZoom = nextTileZoom;
-                rebuildTiles();
-            }
-
-            const scale = scaleFactor();
-            const point = project(geo.lat, geo.lng, tileZoom);
-            const worldX = point.x - (anchorX - width / 2) / scale;
-            const worldY = point.y - (anchorY - height / 2) / scale;
-
-            setCenterWorld(worldX, worldY);
-            render(true);
-        };
-
-        const panBy = (dx, dy, animate) => {
-            const scale = scaleFactor();
-            const world = centerWorld();
-            setCenterWorld(world.x - dx / scale, world.y - dy / scale);
-            render(animate);
-        };
-
-        const stopMomentum = () => {
-            if (momentumFrame) cancelAnimationFrame(momentumFrame);
-            momentumFrame = 0;
-            momentum = null;
-        };
-
-        const startMomentum = (vx, vy) => {
-            if (isReduced()) return;
-            if (Math.hypot(vx, vy) < 90) return;
-
-            stopMomentum();
-            momentum = { vx, vy, last: performance.now() };
-
-            const step = (now) => {
-                if (!momentum) return;
-                const dt = Math.min(0.05, Math.max(0.001, (now - momentum.last) / 1000));
-                momentum.last = now;
-
-                const scale = scaleFactor();
-                const world = centerWorld();
-                setCenterWorld(
-                    world.x - (momentum.vx * dt) / scale,
-                    world.y - (momentum.vy * dt) / scale
-                );
-                render(false);
-
-                const decay = Math.exp(-4.6 * dt);
-                momentum.vx *= decay;
-                momentum.vy *= decay;
-
-                if (Math.hypot(momentum.vx, momentum.vy) > 24) {
-                    momentumFrame = requestAnimationFrame(step);
-                } else {
-                    stopMomentum();
-                }
-            };
-
-            momentumFrame = requestAnimationFrame(step);
-        };
-
-        const reset = () => {
-            stopMomentum();
-            center.lat = place.lat;
-            center.lng = place.lng;
-            zoom = DEFAULT_ZOOM;
-            const nextTileZoom = Math.round(zoom);
-            if (nextTileZoom !== tileZoom) {
-                tileZoom = nextTileZoom;
-                rebuildTiles();
-            }
-            render(true);
-        };
-
-        const setLabel = (label) => {
-            currentLabel = label;
-            if (pinLabel) pinLabel.textContent = label;
-        };
-
-        const pointerList = () => Array.from(pointers.values());
-
-        const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-        const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-
-        const onPointerDown = (event) => {
-            if (event.pointerType === 'mouse' && event.button !== 0) return;
-            if (event.target.closest('button, a')) return;
-
-            stopMomentum();
-            if (root.setPointerCapture) {
-                try {
-                    root.setPointerCapture(event.pointerId);
-                } catch (error) {
-                    /* Synthetic pointers may refuse capture. */
-                }
-            }
-
-            const point = { x: event.clientX, y: event.clientY };
-            pointers.set(event.pointerId, point);
-
-            if (pointers.size === 2) {
-                const [first, second] = pointerList();
-                drag = null;
-                pinch = {
-                    startDistance: Math.max(1, distance(first, second)),
-                    startZoom: zoom,
-                    geo: screenToGeo(midpoint(first, second).x, midpoint(first, second).y)
-                };
-                root.classList.add('is-pinching');
-            } else if (pointers.size === 1) {
-                drag = {
-                    startX: point.x,
-                    startY: point.y,
-                    center: { lat: center.lat, lng: center.lng },
-                    samples: [{ t: event.timeStamp, x: point.x, y: point.y }]
-                };
-                root.classList.add('is-dragging');
-            }
-
-            event.preventDefault();
-        };
-
-        const onPointerMove = (event) => {
-            if (!pointers.has(event.pointerId)) return;
-
-            const point = { x: event.clientX, y: event.clientY };
-            pointers.set(event.pointerId, point);
-
-            if (pinch && pointers.size >= 2) {
-                const [first, second] = pointerList();
-                const nextDistance = Math.max(1, distance(first, second));
-                const mid = midpoint(first, second);
-                const nextZoom = clamp(
-                    pinch.startZoom + Math.log2(nextDistance / pinch.startDistance),
-                    MIN_ZOOM,
-                    MAX_ZOOM
-                );
-
-                zoom = nextZoom;
-                const nextTileZoom = Math.round(zoom);
-                if (nextTileZoom !== tileZoom) {
-                    tileZoom = nextTileZoom;
-                    rebuildTiles();
-                }
-
-                const scale = scaleFactor();
-                const anchor = project(pinch.geo.lat, pinch.geo.lng, tileZoom);
-                setCenterWorld(
-                    anchor.x - (mid.x - width / 2) / scale,
-                    anchor.y - (mid.y - height / 2) / scale
-                );
-
-                render(false);
-                event.preventDefault();
-                return;
-            }
-
-            if (!drag) return;
-
-            const scale = scaleFactor();
-            const world = project(drag.center.lat, drag.center.lng, tileZoom);
-            setCenterWorld(
-                world.x - (point.x - drag.startX) / scale,
-                world.y - (point.y - drag.startY) / scale
-            );
-
-            drag.samples.push({ t: event.timeStamp, x: point.x, y: point.y });
-            while (drag.samples.length > 2 && event.timeStamp - drag.samples[0].t > 110) {
-                drag.samples.shift();
-            }
-
-            render(false);
-            event.preventDefault();
-        };
-
-        const endPointer = (event) => {
-            if (!pointers.has(event.pointerId)) return;
-
-            pointers.delete(event.pointerId);
-
-            if (root.hasPointerCapture && root.hasPointerCapture(event.pointerId)) {
-                try {
-                    root.releasePointerCapture(event.pointerId);
-                } catch (error) {
-                    /* Ignore. */
-                }
-            }
-
-            if (pointers.size >= 2) return;
-
-            root.classList.remove('is-pinching');
-
-            if (pointers.size === 1) {
-                const [point] = pointerList();
-                drag = {
-                    startX: point.x,
-                    startY: point.y,
-                    center: { lat: center.lat, lng: center.lng },
-                    samples: [{ t: event.timeStamp, x: point.x, y: point.y }]
-                };
-                pinch = null;
-                return;
-            }
-
-            root.classList.remove('is-dragging');
-            pinch = null;
-
-            if (drag && drag.samples.length >= 2) {
-                const first = drag.samples[0];
-                const last = drag.samples[drag.samples.length - 1];
-                const dt = last.t - first.t;
-
-                if (dt > 0) {
-                    const vx = ((last.x - first.x) / dt) * 1000;
-                    const vy = ((last.y - first.y) / dt) * 1000;
-                    startMomentum(clamp(vx, -2600, 2600), clamp(vy, -2600, 2600));
-                }
-            }
-
-            drag = null;
-        };
-
-        root.addEventListener('pointerdown', onPointerDown);
-        root.addEventListener('pointermove', onPointerMove, { passive: false });
-        root.addEventListener('pointerup', endPointer);
-        root.addEventListener('pointercancel', endPointer);
-
-        root.addEventListener('wheel', (event) => {
-            if (event.target.closest('button, a')) return;
-            event.preventDefault();
-
-            const rect = root.getBoundingClientRect();
-            const step = event.deltaY > 0 ? -0.65 : 0.65;
-            zoomAt(zoom + step, event.clientX - rect.left, event.clientY - rect.top);
-        }, { passive: false });
-
-        root.addEventListener('dblclick', (event) => {
-            if (event.target.closest('button, a')) return;
-            event.preventDefault();
-            const rect = root.getBoundingClientRect();
-            zoomAt(
-                zoom + (event.shiftKey ? -1 : 1),
-                event.clientX - rect.left,
-                event.clientY - rect.top
-            );
-        });
-
-        root.addEventListener('keydown', (event) => {
-            if (event.target.closest('button, a')) return;
-
-            switch (event.key) {
-                case 'ArrowLeft':
-                    event.preventDefault();
-                    panBy(90, 0, true);
-                    break;
-                case 'ArrowRight':
-                    event.preventDefault();
-                    panBy(-90, 0, true);
-                    break;
-                case 'ArrowUp':
-                    event.preventDefault();
-                    panBy(0, 90, true);
-                    break;
-                case 'ArrowDown':
-                    event.preventDefault();
-                    panBy(0, -90, true);
-                    break;
-                case '+':
-                case '=':
-                    event.preventDefault();
-                    zoomAt(zoom + 1, width / 2, height / 2);
-                    break;
-                case '-':
-                case '_':
-                    event.preventDefault();
-                    zoomAt(zoom - 1, width / 2, height / 2);
-                    break;
-                case 'Home':
-                case '0':
-                    event.preventDefault();
-                    reset();
-                    break;
-                default:
-                    break;
-            }
-        });
-
-        if (inButton) inButton.addEventListener('click', () => zoomAt(zoom + 1, width / 2, height / 2));
-        if (outButton) outButton.addEventListener('click', () => zoomAt(zoom - 1, width / 2, height / 2));
-        if (resetButton) resetButton.addEventListener('click', reset);
-
-        const measure = () => {
-            const rect = root.getBoundingClientRect();
-            width = rect.width;
-            height = rect.height;
-        };
-
-        const resize = () => {
-            const previousWidth = width;
-            const previousHeight = height;
-            measure();
-            if (width === previousWidth && height === previousHeight) return;
-            rebuildTiles();
-            render(false);
-        };
-
-        if ('ResizeObserver' in window) {
-            const observer = new ResizeObserver(resize);
-            observer.observe(root);
-        } else {
-            window.addEventListener('resize', resize);
-        }
-
-        const startStatusTimer = () => {
-            window.clearTimeout(statusTimer);
-            statusTimer = window.setTimeout(() => {
-                if (loaded === 0) showFallback();
-            }, 9000);
-        };
-
-        window.addEventListener('offline', () => {
-            if (loaded === 0) showFallback();
-        });
-
-        window.addEventListener('online', () => {
-            hideFallback();
-            if (status) status.hidden = false;
-            loaded = 0;
-            failed = 0;
-            for (const image of tiles.values()) image.remove();
-            tiles.clear();
-            rebuildTiles();
-            render(false);
-            startStatusTimer();
-        });
-
-        if (pinLabel) pinLabel.textContent = currentLabel;
-        measure();
-        rebuildTiles();
-        render(false);
-        startStatusTimer();
-
-        return {
-            setLabel,
-            reset
-        };
-    };
-
-    /* =====================================================================
        Boot
        ===================================================================== */
     render();
     setTab(initialTab);
-    mapApi = createMap(els.map);
     setupReveal();
-    syncBar();
-
-    if (els.map) {
-        els.map.addEventListener('focus', () => {
-            els.map.classList.add('is-focused');
-        });
-        els.map.addEventListener('blur', () => {
-            els.map.classList.remove('is-focused');
-        });
-    }
 
     if (i18n) {
         i18n.onChange(() => {
             render();
-            syncBar();
         });
     }
 

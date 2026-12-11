@@ -17,13 +17,13 @@
 :root {
     --gutter: 20px;
     --shell: 1152px;
-    --topbar-h: 259px;
     --ocean: #0E3854;
     --line-strong: rgba(26, 30, 24, 0.24);
     --wash-deep: #ECECE8;
     --radius-md: 16px;
     --radius-lg: 20px;
     --radius-xl: 28px;
+    --article: 760px;
     --shadow-card: 0 22px 48px -30px rgba(26, 30, 24, 0.45);
     --shadow-float: 0 14px 30px -18px rgba(26, 30, 24, 0.28);
 }
@@ -32,7 +32,6 @@
     :root {
         --gutter: 24px;
         --shell: 952px;
-        --topbar-h: 211px;
     }
 }
 
@@ -227,7 +226,8 @@
 .tour-tabs {
     display: flex;
     gap: 6px;
-    margin-top: 18px;
+    max-width: var(--article);
+    margin: 18px auto 0;
     padding: 4px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -315,34 +315,14 @@
 }
 
 /* =========================================================================
-   Layout — content column + sticky booking rail
+   Panels and blocks
    ========================================================================= */
-.tour-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: clamp(32px, 4vw, 72px);
-    align-items: start;
+.tour-panel {
+    max-width: var(--article);
+    margin-inline: auto;
     padding-top: 26px;
 }
 
-.tour-main {
-    grid-column: 1;
-    grid-row: 1;
-    min-width: 0;
-}
-
-.tour-rail {
-    grid-column: 2;
-    grid-row: 1;
-    position: sticky;
-    top: calc(var(--topbar-h) + 20px);
-    align-self: start;
-    min-width: 0;
-}
-
-/* =========================================================================
-   Panels and blocks
-   ========================================================================= */
 .tour-panel[hidden] {
     display: none;
 }
@@ -456,25 +436,6 @@
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.01em;
-}
-
-/* --- Map block --- */
-.tour-map-block {
-    margin-top: 30px;
-}
-
-.tour-map-block__title {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-}
-
-.tour-section__hint {
-    margin: 0 0 14px;
-    color: var(--ink-mute);
-    font-size: 12.5px;
-    line-height: 1.5;
 }
 
 /* --- Best time --- */
@@ -1078,316 +1039,6 @@
 }
 
 /* =========================================================================
-   Map
-   ========================================================================= */
-.tour-map {
-    position: relative;
-    overflow: hidden;
-    height: clamp(300px, 42vw, 420px);
-    border-radius: var(--radius-xl);
-    background-color: #EDEDE8;
-    cursor: grab;
-    touch-action: none;
-    isolation: isolate;
-    box-shadow: inset 0 0 0 1px var(--line-soft);
-}
-
-.tour-map.is-dragging {
-    cursor: grabbing;
-}
-
-.tour-map:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-}
-
-.tour-map__tiles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 256px;
-    height: 256px;
-    transform-origin: 0 0;
-    will-change: transform;
-    pointer-events: none;
-}
-
-.tour-map__tile {
-    position: absolute;
-    width: 256px;
-    height: 256px;
-    max-width: none;
-    opacity: 0;
-    transition: opacity 220ms linear;
-    -webkit-user-drag: none;
-    user-select: none;
-}
-
-.tour-map__tile.is-loaded {
-    opacity: 1;
-}
-
-.tour-map__tile.is-failed {
-    opacity: 0;
-}
-
-.tour-map__shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-        radial-gradient(120% 90% at 50% 45%, rgba(255, 255, 255, 0) 55%, rgba(240, 238, 230, 0.5) 100%);
-    box-shadow: inset 0 0 0 1px rgba(26, 30, 24, 0.1);
-    border-radius: inherit;
-}
-
-/* --- Pin --- */
-.map-pin {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    pointer-events: none;
-    will-change: transform;
-    transition: opacity 220ms var(--ease-out);
-}
-
-.map-pin.is-offscreen {
-    opacity: 0;
-}
-
-.map-pin__label {
-    max-width: 190px;
-    padding: 6px 12px;
-    border-radius: var(--pill);
-    background-color: rgba(255, 255, 255, 0.94);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    line-height: 1.2;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    box-shadow: 0 8px 20px -12px rgba(10, 14, 12, 0.6);
-}
-
-.map-pin__dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: var(--ocean);
-    box-shadow:
-        0 0 0 4px rgba(255, 255, 255, 0.95),
-        0 6px 16px rgba(10, 14, 12, 0.35);
-}
-
-.map-pin__pulse {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: rgba(14, 56, 84, 0.34);
-    transform: translate(-50%, 0);
-    animation: pin-pulse 2600ms var(--ease-out) infinite;
-}
-
-@keyframes pin-pulse {
-    0% {
-        transform: translate(-50%, 0) scale(1);
-        opacity: 0.55;
-    }
-    70% {
-        transform: translate(-50%, 0) scale(2.9);
-        opacity: 0;
-    }
-    100% {
-        transform: translate(-50%, 0) scale(2.9);
-        opacity: 0;
-    }
-}
-
-/* --- Status / fallback --- */
-.tour-map__status {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 4;
-    margin: 0;
-    padding: 8px 16px;
-    border-radius: var(--pill);
-    background-color: rgba(255, 255, 255, 0.9);
-    color: var(--ink-soft);
-    font-size: 12.5px;
-    transform: translate(-50%, -50%);
-    box-shadow: 0 8px 22px -14px rgba(10, 14, 12, 0.5);
-}
-
-.tour-map__fallback {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 28px;
-    background-color: #F1F0EB;
-    background-image:
-        linear-gradient(rgba(26, 30, 24, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26, 30, 24, 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-    text-align: center;
-}
-
-.tour-map__fallback-pin {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background-color: var(--paper);
-    box-shadow: 0 10px 24px -14px rgba(10, 14, 12, 0.5);
-}
-
-.tour-map__fallback-pin svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: var(--ocean);
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.tour-map__fallback p {
-    max-width: 34ch;
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 13.5px;
-    line-height: 1.5;
-}
-
-.tour-map__coords {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    color: var(--ink) !important;
-    font-size: 12.5px !important;
-    font-weight: 500;
-}
-
-/* --- Controls --- */
-.tour-map__controls {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.tour-map__controls button {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.92);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
-    color: var(--ink);
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1;
-    box-shadow: 0 8px 20px -12px rgba(10, 14, 12, 0.6);
-    transition: background-color 160ms var(--ease-out);
-}
-
-.tour-map__controls button svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .tour-map__controls button:hover {
-        background-color: var(--paper);
-    }
-}
-
-.tour-map__controls button:active {
-    transform: scale(0.94);
-}
-
-/* --- Scale / attribution --- */
-.tour-map__scale {
-    position: absolute;
-    bottom: 14px;
-    left: 14px;
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 5px;
-    background-color: rgba(255, 255, 255, 0.78);
-    pointer-events: none;
-}
-
-.tour-map__scale span {
-    display: block;
-    height: 5px;
-    border-right: 1.5px solid var(--ink);
-    border-bottom: 1.5px solid var(--ink);
-    border-left: 1.5px solid var(--ink);
-    color: var(--ink);
-    font-size: 9.5px;
-    font-weight: 500;
-    line-height: 1;
-    text-align: center;
-    white-space: nowrap;
-    text-indent: 0;
-    padding-bottom: 9px;
-    box-sizing: content-box;
-}
-
-.tour-map__attribution {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 4;
-    padding: 3px 7px;
-    border-top-left-radius: 6px;
-    background-color: rgba(255, 255, 255, 0.76);
-    color: #4A4E46;
-    font-size: 9.5px;
-    letter-spacing: 0.005em;
-    line-height: 1.3;
-}
-
-.tour-map__attribution a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 1px;
-}
-
-/* =========================================================================
    Reviews — score, distribution, keywords, sortable comments
    ========================================================================= */
 .tour-review-summary {
@@ -1700,209 +1351,6 @@
 }
 
 /* =========================================================================
-   Booking card
-   ========================================================================= */
-.booking-card {
-    padding: 22px;
-    border-radius: var(--radius-lg);
-    background-color: var(--paper);
-    scroll-margin-top: calc(var(--topbar-h) + 16px);
-    box-shadow:
-        0 0 0 1px var(--line-soft),
-        0 24px 54px -34px rgba(26, 30, 24, 0.45);
-}
-
-.booking-card__kicker {
-    margin: 0;
-    color: var(--ink-mute);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.booking-card__price {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin: 6px 0 0;
-    line-height: 1;
-}
-
-.booking-card__price strong {
-    font-size: 33px;
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-}
-
-.booking-card__price span {
-    color: var(--ink-soft);
-    font-size: 13.5px;
-    font-weight: 400;
-}
-
-.booking-card__rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 10px 0 0;
-    color: var(--ink-soft);
-    font-size: 12.5px;
-}
-
-.booking-card__rating img {
-    width: 14px;
-    height: 13px;
-}
-
-.booking-card__rating strong {
-    color: var(--ink);
-    font-weight: 600;
-}
-
-.booking-card__times {
-    margin: 20px 0 0;
-    padding: 18px 0 0;
-    border: 0;
-    border-top: 1px solid var(--line-soft);
-}
-
-.booking-card__times legend {
-    padding: 0;
-    color: var(--ink-mute);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.booking-card__time-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-}
-
-.booking-card__time {
-    display: grid;
-    place-items: center;
-    height: 42px;
-    padding: 0 4px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background-color: var(--paper);
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    transition:
-        background-color 160ms var(--ease-out),
-        border-color 160ms var(--ease-out),
-        color 160ms var(--ease-out);
-}
-
-.booking-card__time[aria-pressed="true"] {
-    border-color: var(--ink);
-    background-color: var(--ink);
-    color: var(--paper);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .booking-card__time:hover {
-        border-color: var(--line-strong);
-    }
-}
-
-.booking-card__cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 52px;
-    margin-top: 18px;
-    border-radius: var(--pill);
-    background-color: var(--ink);
-    color: var(--paper);
-    font-size: 14.5px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    transition:
-        background-color 180ms var(--ease-out),
-        transform 150ms var(--ease-out);
-}
-
-.booking-card__cta:active {
-    transform: scale(0.985);
-}
-
-.booking-card__cta.is-added {
-    background-color: var(--ocean);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .booking-card__cta:hover {
-        background-color: #2A3026;
-    }
-
-    .booking-card__cta.is-added:hover {
-        background-color: #0A2A40;
-    }
-}
-
-.booking-card__secondary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    margin-top: 6px;
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--line-strong);
-}
-
-.booking-card__note {
-    margin: 10px 0 0;
-    color: var(--ink-mute);
-    font-size: 11.5px;
-    line-height: 1.45;
-    text-align: center;
-}
-
-.booking-card__facts {
-    display: grid;
-    gap: 14px;
-    margin: 20px 0 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--line-soft);
-}
-
-.booking-card__facts > div {
-    display: grid;
-    gap: 2px;
-}
-
-.booking-card__facts dt {
-    color: var(--ink-mute);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.booking-card__facts dd {
-    margin: 0;
-    color: var(--ink);
-    font-size: 13.5px;
-    line-height: 1.4;
-}
-
-/* =========================================================================
    Missing tour
    ========================================================================= */
 .tour-missing {
@@ -1916,81 +1364,6 @@
 
 .tour-missing .lede {
     margin-bottom: 26px;
-}
-
-/* =========================================================================
-   Mobile action bar
-   ========================================================================= */
-.tour-bar {
-    position: fixed;
-    right: 0;
-    bottom: calc(var(--footer-h) + env(safe-area-inset-bottom, 0px));
-    left: 0;
-    z-index: 150;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 10px var(--gutter);
-    background-color: rgba(255, 255, 255, 0.82);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
-    box-shadow: 0 -18px 40px -30px rgba(26, 30, 24, 0.55);
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-        opacity 220ms var(--ease-out),
-        transform 260ms var(--ease-out);
-}
-
-.tour-bar.is-visible {
-    opacity: 1;
-    transform: none;
-}
-
-.tour-bar__price {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-    line-height: 1.15;
-}
-
-.tour-bar__price span {
-    color: var(--ink-mute);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.tour-bar__price strong {
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-}
-
-.tour-bar__cta {
-    flex: 1;
-    height: 48px;
-    padding: 0 18px;
-    border-radius: var(--pill);
-    background-color: var(--ink);
-    color: var(--paper);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.tour-bar__cta.is-added {
-    background-color: var(--ocean);
-}
-
-.tour-bar__cta:active {
-    transform: scale(0.985);
 }
 
 /* =========================================================================
@@ -2158,29 +1531,6 @@
    Responsive
    ========================================================================= */
 @media (max-width: 1023px) {
-    .tour-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-    }
-
-    .tour-main {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .tour-rail {
-        grid-column: 1;
-        grid-row: 2;
-        position: static;
-        top: auto;
-    }
-
-    .booking-card {
-        box-shadow:
-            0 0 0 1px var(--line-soft),
-            0 18px 44px -34px rgba(26, 30, 24, 0.4);
-    }
-
     .tour-cover__media {
         aspect-ratio: 16 / 10;
         max-height: 560px;
@@ -2190,7 +1540,7 @@
 @media (max-width: 639px) {
     .tour-page {
         padding-top: 10px;
-        padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
 
     .tour-cover__media {
@@ -2240,7 +1590,7 @@
         font-size: 13.5px;
     }
 
-    .tour-layout {
+    .tour-panel {
         padding-top: 18px;
     }
 
@@ -2323,11 +1673,6 @@
         border-radius: 18px;
     }
 
-    .tour-map {
-        height: 300px;
-        border-radius: var(--radius-lg);
-    }
-
     .tour-review-summary {
         grid-template-columns: minmax(0, 1fr);
         gap: 18px;
@@ -2382,10 +1727,6 @@
 }
 
 @media (max-width: 379px) {
-    .booking-card {
-        padding: 18px;
-    }
-
     .tour-tip {
         min-height: 156px;
         padding: 15px;
@@ -2417,27 +1758,15 @@
         transition: none;
     }
 
-    .map-pin__pulse {
-        animation: none;
-        opacity: 0;
-    }
-
-    .tour-map__tiles,
-    .tour-map__tile,
     .tour-photo img,
     .nearby-card__media img,
     .tour-lightbox__backdrop,
     .tour-lightbox__stage,
-    .tour-bar,
     .tour-toast {
         transition: none;
     }
 
     .tour-lightbox__stage {
-        transform: none;
-    }
-
-    .tour-bar {
         transform: none;
     }
 
@@ -2454,12 +1783,6 @@
     .tour-photo__play,
     .nearby-card__distance,
     .tour-guidecard__badge,
-    .map-pin__label,
-    .tour-map__status,
-    .tour-map__controls button,
-    .tour-map__scale,
-    .tour-map__attribution,
-    .tour-bar,
     .tour-lightbox__backdrop,
     .tour-lightbox__close,
     .tour-lightbox__nav {
@@ -2477,15 +1800,6 @@
         background-color: rgba(26, 30, 24, 0.72);
     }
 
-    .map-pin__label,
-    .tour-map__status,
-    .tour-map__controls button,
-    .tour-map__scale,
-    .tour-map__attribution,
-    .tour-bar {
-        background-color: #FFFFFF;
-    }
-
     .tour-lightbox__backdrop {
         background-color: rgba(10, 14, 12, 0.92);
     }
@@ -2497,23 +1811,14 @@
 }
 
 @media (prefers-contrast: more) {
-    .booking-card,
-    .tour-map,
-    .tour-guidecard,
-    .tour-map__controls button,
-    .tour-map__status {
+    .tour-guidecard {
         box-shadow: 0 0 0 2px var(--ink);
-    }
-
-    .tour-map__shade {
-        box-shadow: inset 0 0 0 2px var(--ink);
     }
 
     .tour-copy p,
     .tour-chip,
     .tour-transport__btn,
     .tour-review__body,
-    .tour-section__hint,
     .nearby-card__place,
     .tour-keyword__label,
     .tour-review-score__count {
@@ -2521,15 +1826,10 @@
     }
 
     .tour-facts span,
-    .tour-review__date,
-    .booking-card__note,
-    .booking-card__kicker,
-    .booking-card__times legend,
-    .booking-card__facts dt {
+    .tour-review__date {
         color: var(--ink);
     }
 
-    .booking-card__time,
     .tour-photo-filter,
     .tour-add-photos,
     .tour-chip,
