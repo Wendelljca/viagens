@@ -518,31 +518,33 @@ a {
 /* ---------- Grid ---------- */
 .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 /* ---------- Card ----------
-   Markup e estilo copiados do card do site principal (index.html + style.css).
-   A única adaptação é a largura fluida, para o card caber na grade do catálogo. */
+   Mesmo card do site principal. No catálogo ele vive numa grade, então as
+   medidas internas usam container units (cqw): o card encolhe inteiro e
+   mantém a proporção original em qualquer largura de coluna. */
 .tour-card {
-    grid-column: 1 / -1;
+    grid-column: auto;
     min-width: 0;
     will-change: transform, opacity;
 }
 
 .tour-card .card {
+    container-type: inline-size;
     position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     height: 100%;
-    min-height: 451px;
+    min-height: 0;
     border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 32px;
+    border-radius: 20px;
     box-sizing: border-box;
     background-color: var(--paper);
     color: inherit;
@@ -561,7 +563,7 @@ a {
     flex: 0 0 auto;
     width: 100%;
     overflow: hidden;
-    border-radius: 32px;
+    border-radius: 0;
 }
 
 .tour-img {
@@ -570,17 +572,17 @@ a {
     aspect-ratio: 279.38 / 342.23;
     object-fit: cover;
     object-position: center;
-    border-radius: 32px;
+    border-radius: 0;
     display: block;
     transition: transform 260ms var(--ease-out);
 }
 
 .avaliacao {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 99.95px;
-    height: 44px;
+    top: clamp(8px, 4.3cqw, 12px);
+    right: clamp(8px, 4.3cqw, 12px);
+    width: clamp(52px, 35.77cqw, 99.95px);
+    height: clamp(24px, 15.75cqw, 44px);
     border-radius: 53px;
     background-color: rgba(0, 0, 0, 0.25);
     -webkit-backdrop-filter: blur(10px);
@@ -588,45 +590,40 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0;
+    gap: 2px;
     color: #FFFFFF;
 }
 
 .avaliacao-texto {
-    width: 29.99px;
-    height: 24px;
+    height: auto;
     font-family: 'Cina GEO';
-    font-size: 20px;
+    font-size: clamp(10.5px, 7.16cqw, 20px);
     font-weight: 400;
-    color: #FFFFFF;
-    line-height: 24px;
+    line-height: 1;
     text-align: center;
 }
 
 .avaliacao-estrela {
-    width: 24.17px;
-    height: 22.83px;
+    width: clamp(13px, 8.65cqw, 24.17px);
+    height: auto;
     display: block;
 }
 
 .bottom {
     flex: 1 1 auto;
     width: 100%;
-    height: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: clamp(8px, 4.3cqw, 16px);
     margin: 0;
-    padding: 16px 18px;
+    padding: clamp(10px, 5.73cqw, 16px) clamp(11px, 6.44cqw, 18px);
     box-sizing: border-box;
 }
 
 .textos {
     flex: 1 1 auto;
-    width: auto;
     min-width: 0;
-    height: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -634,47 +631,50 @@ a {
 }
 
 .mini-titulo {
+    display: -webkit-box;
     margin: 0;
+    overflow: hidden;
     font-family: 'Cina GEO';
-    font-size: 20px;
+    font-size: clamp(12px, 7.16cqw, 20px);
     font-weight: 500;
     color: #1A1E18;
     text-align: left;
     line-height: 1.2;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: 2.4em;
 }
 
 .precos {
     display: flex;
     align-items: baseline;
     gap: 0;
-    margin-top: 4px;
+    margin-top: clamp(2px, 1.43cqw, 4px);
 }
 
 .preco-valor {
     font-family: 'Cina GEO';
-    font-size: 22px;
+    font-size: clamp(12px, 7.87cqw, 22px);
     font-weight: 600;
     color: #1A1E18;
-    text-align: left;
     line-height: 1;
 }
 
 .preco-barra {
     font-family: 'Cina GEO';
-    font-size: 28px;
+    font-size: clamp(14px, 10.02cqw, 28px);
     font-weight: 100;
     color: #1A1E18;
-    text-align: left;
     line-height: 1;
 }
 
 .preco-pessoa {
     font-family: 'Cina GEO';
-    font-size: 16px;
+    font-size: clamp(9px, 5.73cqw, 16px);
     font-weight: 300;
     color: #1A1E18;
-    text-align: left;
     line-height: 1;
 }
 
@@ -687,8 +687,8 @@ a {
 
 .botao img {
     display: block;
-    width: 43px;
-    height: 43px;
+    width: clamp(26px, 15.39cqw, 43px);
+    height: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -705,151 +705,37 @@ a {
 /* Selo do roteiro — recurso do catálogo, no mesmo material do site. */
 .tour-card__selected {
     position: absolute;
-    bottom: 12px;
-    left: 12px;
+    bottom: clamp(8px, 4.3cqw, 12px);
+    left: clamp(8px, 4.3cqw, 12px);
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    height: 30px;
-    padding: 0 12px;
+    height: clamp(20px, 10.73cqw, 30px);
+    padding: 0 clamp(8px, 4.3cqw, 12px);
     border-radius: var(--pill);
     background-color: rgba(0, 0, 0, 0.25);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: #FFFFFF;
-    font-size: 11px;
+    font-size: clamp(9px, 3.94cqw, 11px);
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
 }
 
-/* ---------- Card no celular (até 1023px), como no site principal ---------- */
-@media (max-width: 1023px) {
-    .tour-card .card {
-        min-height: 0;
-        border-radius: 28px;
-    }
-
-    .parte-de-cima {
-        aspect-ratio: 4 / 4.85;
-        border-radius: 0;
-    }
-
-    .tour-img {
-        height: 100%;
-        aspect-ratio: auto;
-        border-radius: 0;
-    }
-
-    .avaliacao {
-        top: 12px;
-        right: 12px;
-        width: auto;
-        height: 36px;
-        padding: 0 12px;
-        border-radius: var(--pill);
-        background-color: rgba(10, 14, 12, 0.32);
-        gap: 2px;
-    }
-
-    .avaliacao-texto {
-        width: auto;
-        height: auto;
-        font-size: 15px;
-        line-height: 1;
-    }
-
-    .avaliacao-estrela {
-        width: 18px;
-        height: 17px;
-    }
-
-    .bottom {
-        padding: 14px 16px;
-        gap: 12px;
-    }
-
-    .mini-titulo {
-        font-size: 17px;
-        letter-spacing: -0.01em;
-    }
-
-    .precos {
-        margin-top: 6px;
-    }
-
-    .preco-valor {
-        font-size: 18px;
-    }
-
-    .preco-barra {
-        font-size: 20px;
-    }
-
-    .preco-pessoa {
-        font-size: 13px;
-    }
-
-    .botao img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .tour-card__selected {
-        bottom: 10px;
-        left: 10px;
-        height: 26px;
-        padding: 0 10px;
-        font-size: 10px;
-    }
-}
-
-/* ---------- Card no desktop fluido (1024–1439px), como no site principal ---------- */
+/* No desktop o card volta a ser o card original, do jeito do site principal. */
 @media (min-width: 1024px) {
     .tour-card .card {
-        min-height: 0;
+        border-radius: 32px;
     }
 
-    .bottom {
-        padding: 16px 18px;
-        gap: 12px;
+    .parte-de-cima,
+    .tour-img {
+        border-radius: 32px;
     }
 
     .mini-titulo {
-        font-size: clamp(16px, 1.46vw, 20px);
-    }
-
-    .preco-valor {
-        font-size: clamp(17px, 1.6vw, 22px);
-    }
-
-    .preco-barra {
-        font-size: clamp(20px, 2vw, 28px);
-    }
-
-    .preco-pessoa {
-        font-size: clamp(13px, 1.17vw, 16px);
-    }
-
-    .botao img {
-        width: clamp(32px, 3.1vw, 43px);
-        height: auto;
-    }
-}
-
-/* ---------- Card no desktop de 1440px+, como no site principal ---------- */
-@media (min-width: 1440px) {
-    .tour-card .card {
-        min-height: 451px;
-    }
-
-    .bottom {
-        gap: 16px;
-    }
-
-    .avaliacao {
-        top: 15px;
-        right: 19px;
+        min-height: 0;
     }
 }
 
@@ -1686,11 +1572,7 @@ a {
 
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px 16px;
-    }
-
-    .tour-card {
-        grid-column: auto;
+        gap: 18px 16px;
     }
 }
 
@@ -1766,8 +1648,8 @@ a {
     }
 
     .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 16px;
     }
 
     .app-footer {
