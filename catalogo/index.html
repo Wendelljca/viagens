@@ -256,45 +256,29 @@
         <li class="tour-card" data-card>
             <div class="tour-card__inner" data-inner>
                 <div class="tour-card__media">
-                    <img class="tour-card__img" data-img alt="" width="560" height="640" loading="lazy" decoding="async">
-                    <span class="tour-card__shade" aria-hidden="true"></span>
+                    <img class="tour-card__img" data-img alt="" width="560" height="685" loading="lazy" decoding="async">
 
-                    <span class="pill pill--rating">
-                        <img src="../Assets/Icons-Travel/Icones-preenchido/star-fill.svg" alt="" width="12" height="11">
+                    <span class="tour-card__rating">
                         <span data-rating></span>
+                        <img src="../Assets/estrela.svg" alt="" width="24" height="23">
                         <span class="sr-only" data-rating-suffix data-i18n="catalog.card.ratingSuffix"> de 5 estrelas</span>
-                    </span>
-
-                    <span class="pill pill--duration">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <circle cx="12" cy="12" r="8.5"></circle>
-                            <path d="M12 7.5V12l3 2"></path>
-                        </svg>
-                        <span class="sr-only" data-duration-prefix data-i18n="catalog.card.durationPrefix">Duração </span>
-                        <span data-duration></span>
                     </span>
 
                     <span class="tour-card__selected" data-selected-badge hidden aria-hidden="true" data-i18n="catalog.card.selected">No roteiro</span>
                 </div>
 
                 <div class="tour-card__body">
-                    <p class="tour-card__category" data-category></p>
-                    <h3 class="tour-card__title" data-title></h3>
-                    <p class="tour-card__place">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path>
-                            <circle cx="12" cy="10.5" r="2.2"></circle>
-                        </svg>
-                        <span data-place></span>
-                    </p>
-                    <div class="tour-card__foot">
-                        <p class="tour-card__price"><strong data-price></strong><span data-per-person data-i18n="catalog.card.perPerson">/pessoa</span></p>
-                        <span class="tour-card__add" data-add aria-hidden="true">
-                            <svg class="icon-arrow" viewBox="0 0 24 24" focusable="false">
-                                <path d="M5 12h14M13 6l6 6-6 6"></path>
-                            </svg>
-                        </span>
+                    <div class="tour-card__text">
+                        <h3 class="tour-card__title" data-title></h3>
+                        <p class="tour-card__price">
+                            <strong data-price></strong>
+                            <span class="tour-card__slash" aria-hidden="true">/</span>
+                            <span class="tour-card__person" data-per-person data-i18n="catalog.card.perPerson">pessoa</span>
+                        </p>
                     </div>
+                    <span class="tour-card__arrow" aria-hidden="true">
+                        <img src="../Assets/butao.svg" alt="" width="43" height="43">
+                    </span>
                 </div>
 
                 <a class="tour-card__hit" href="#" data-open-tour></a>

@@ -188,7 +188,7 @@ window.TRAVEL_STRINGS.en = {
     'catalog.card.selected': 'In itinerary',
     'catalog.card.ratingSuffix': ' out of 5 stars',
     'catalog.card.durationPrefix': 'Duration ',
-    'catalog.card.perPerson': '/person',
+    'catalog.card.perPerson': 'person',
     'catalog.card.add': 'Add {title} to itinerary. {place}, {duration}, {price} per person.',
     'catalog.card.remove': 'Remove {title} from itinerary. {place}, {duration}, {price} per person.',
     'catalog.card.open': 'Open {title}. {place}, {duration}, {price} per person.',

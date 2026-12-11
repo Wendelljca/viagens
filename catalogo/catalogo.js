@@ -503,15 +503,11 @@
         image.style.objectPosition = tour.position;
 
         $('[data-rating]', node).textContent = tour.rating.toFixed(1);
-        $('[data-duration]', node).textContent = tourText(tour, 'duration');
-        $('[data-category]', node).textContent = tourText(tour, 'category');
         $('[data-title]', node).textContent = tourText(tour, 'title');
-        $('[data-place]', node).textContent = tourText(tour, 'place');
         $('[data-price]', node).textContent = formatPrice(tour.price);
 
         $('[data-selected-badge]', node).textContent = t('catalog.card.selected');
         $('[data-rating-suffix]', node).textContent = t('catalog.card.ratingSuffix');
-        $('[data-duration-prefix]', node).textContent = t('catalog.card.durationPrefix');
         $('[data-per-person]', node).textContent = t('catalog.card.perPerson');
     };
 

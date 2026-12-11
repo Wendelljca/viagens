@@ -188,7 +188,7 @@ window.TRAVEL_STRINGS.es = {
     'catalog.card.selected': 'En el itinerario',
     'catalog.card.ratingSuffix': ' de 5 estrellas',
     'catalog.card.durationPrefix': 'Duración ',
-    'catalog.card.perPerson': '/persona',
+    'catalog.card.perPerson': 'persona',
     'catalog.card.add': 'Añadir {title} al itinerario. {place}, {duration}, {price} por persona.',
     'catalog.card.remove': 'Quitar {title} del itinerario. {place}, {duration}, {price} por persona.',
     'catalog.card.open': 'Abrir {title}. {place}, {duration}, {price} por persona.',

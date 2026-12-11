@@ -207,7 +207,7 @@ window.TRAVEL_STRINGS.pt = {
     'catalog.card.selected': 'No roteiro',
     'catalog.card.ratingSuffix': ' de 5 estrelas',
     'catalog.card.durationPrefix': 'Duração ',
-    'catalog.card.perPerson': '/pessoa',
+    'catalog.card.perPerson': 'pessoa',
     'catalog.card.add': 'Adicionar {title} ao roteiro. {place}, {duration}, {price} por pessoa.',
     'catalog.card.remove': 'Remover {title} do roteiro. {place}, {duration}, {price} por pessoa.',
     'catalog.card.open': 'Abrir {title}. {place}, {duration}, {price} por pessoa.',
