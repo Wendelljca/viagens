@@ -518,244 +518,338 @@ a {
 /* ---------- Grid ---------- */
 .grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* ---------- Card ---------- */
+/* ---------- Card ----------
+   Markup e estilo copiados do card do site principal (index.html + style.css).
+   A única adaptação é a largura fluida, para o card caber na grade do catálogo. */
 .tour-card {
-    grid-column: span 2;
+    grid-column: 1 / -1;
     min-width: 0;
     will-change: transform, opacity;
 }
 
-.tour-card__inner {
+.tour-card .card {
     position: relative;
     display: flex;
     flex-direction: column;
+    width: 100%;
     height: 100%;
-    overflow: hidden;
-    border: 1px solid rgba(26, 30, 24, 0.25);
+    min-height: 451px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
     border-radius: 32px;
+    box-sizing: border-box;
     background-color: var(--paper);
-    transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.tour-card.is-selected .tour-card__inner {
+.tour-card.is-selected .card {
     border-color: var(--ink);
     box-shadow: 0 0 0 1px var(--ink);
 }
 
-.tour-card__media {
+.parte-de-cima {
     position: relative;
-    aspect-ratio: 279.39 / 342.23;
+    flex: 0 0 auto;
+    width: 100%;
     overflow: hidden;
     border-radius: 32px;
-    background-color: var(--wash);
 }
 
-.tour-card__img {
-    display: block;
+.tour-img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 279.38 / 342.23;
     object-fit: cover;
-    transition: transform 420ms var(--ease-out);
+    object-position: center;
+    border-radius: 32px;
+    display: block;
+    transition: transform 260ms var(--ease-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .tour-card__inner:hover {
-        border-color: rgba(26, 30, 24, 0.5);
-        box-shadow: 0 22px 36px -26px rgba(26, 30, 24, 0.5);
-    }
-
-    .tour-card__inner:hover .tour-card__img {
-        transform: scale(1.03);
-    }
-}
-
-.tour-card__rating {
+.avaliacao {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 68px;
-    height: 31px;
-    padding: 0 9px;
+    top: 12px;
+    right: 12px;
+    width: 99.95px;
+    height: 44px;
     border-radius: 53px;
     background-color: rgba(0, 0, 0, 0.25);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 400;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.tour-card__rating img {
-    display: block;
-    width: 18px;
-    height: 17px;
-}
-
-.tour-card__selected {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    height: 22px;
-    padding: 0 9px;
-    border-radius: var(--pill);
-    background-color: rgba(255, 255, 255, 0.88);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    color: var(--ink);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
-.tour-card__body {
     display: flex;
-    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    color: #FFFFFF;
+}
+
+.avaliacao-texto {
+    width: 29.99px;
+    height: 24px;
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 24px;
+    text-align: center;
+}
+
+.avaliacao-estrela {
+    width: 24.17px;
+    height: 22.83px;
+    display: block;
+}
+
+.bottom {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 11px 12px 13px;
-}
-
-.tour-card__text {
-    flex: 1;
-    min-width: 0;
-}
-
-.tour-card__title {
-    display: -webkit-box;
+    gap: 16px;
     margin: 0;
-    overflow: hidden;
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.012em;
-    text-wrap: balance;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    padding: 16px 18px;
+    box-sizing: border-box;
 }
 
-.tour-card__price {
+.textos {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.mini-titulo {
+    margin: 0;
+    font-family: 'Cina GEO';
+    font-size: 20px;
+    font-weight: 500;
+    color: #1A1E18;
+    text-align: left;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.precos {
     display: flex;
     align-items: baseline;
     gap: 0;
-    margin: 4px 0 0;
-    color: var(--ink);
-    line-height: 1;
-    white-space: nowrap;
+    margin-top: 4px;
 }
 
-.tour-card__price strong {
-    font-size: 16px;
+.preco-valor {
+    font-family: 'Cina GEO';
+    font-size: 22px;
     font-weight: 600;
+    color: #1A1E18;
+    text-align: left;
     line-height: 1;
-    letter-spacing: -0.02em;
 }
 
-.tour-card__slash {
-    font-size: 19px;
+.preco-barra {
+    font-family: 'Cina GEO';
+    font-size: 28px;
     font-weight: 100;
+    color: #1A1E18;
+    text-align: left;
     line-height: 1;
 }
 
-.tour-card__person {
-    font-size: 10.5px;
+.preco-pessoa {
+    font-family: 'Cina GEO';
+    font-size: 16px;
     font-weight: 300;
+    color: #1A1E18;
+    text-align: left;
     line-height: 1;
 }
 
-.tour-card__arrow {
+.botao {
+    flex: 0 0 auto;
     display: flex;
-    flex: none;
     align-items: center;
     justify-content: center;
 }
 
-.tour-card__arrow img {
+.botao img {
     display: block;
-    width: 30px;
-    height: 30px;
+    width: 43px;
+    height: 43px;
 }
 
-.tour-card__hit {
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .tour-img {
+        transform: scale(1.04);
+    }
+
+    .card:hover .botao img {
+        transform: translateX(3px);
+        transition: transform 180ms var(--ease-out);
+    }
+}
+
+/* Selo do roteiro — recurso do catálogo, no mesmo material do site. */
+.tour-card__selected {
     position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: 32px;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--pill);
+    background-color: rgba(0, 0, 0, 0.25);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-.tour-card__hit:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: -2px;
-}
+/* ---------- Card no celular (até 1023px), como no site principal ---------- */
+@media (max-width: 1023px) {
+    .tour-card .card {
+        min-height: 0;
+        border-radius: 28px;
+    }
 
+    .parte-de-cima {
+        aspect-ratio: 4 / 4.85;
+        border-radius: 0;
+    }
 
-@media (max-width: 359px) {
-    .grid {
+    .tour-img {
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
+
+    .avaliacao {
+        top: 12px;
+        right: 12px;
+        width: auto;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: var(--pill);
+        background-color: rgba(10, 14, 12, 0.32);
+        gap: 2px;
+    }
+
+    .avaliacao-texto {
+        width: auto;
+        height: auto;
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    .avaliacao-estrela {
+        width: 18px;
+        height: 17px;
+    }
+
+    .bottom {
+        padding: 14px 16px;
         gap: 12px;
     }
 
-    .tour-card {
-        grid-column: 1 / -1;
+    .mini-titulo {
+        font-size: 17px;
+        letter-spacing: -0.01em;
     }
 
-    .tour-card__body {
-        gap: 10px;
-        padding: 14px 16px 16px;
+    .precos {
+        margin-top: 6px;
     }
 
-    .tour-card__title {
+    .preco-valor {
         font-size: 18px;
     }
 
-    .tour-card__price strong {
+    .preco-barra {
         font-size: 20px;
     }
 
-    .tour-card__slash {
-        font-size: 25px;
+    .preco-pessoa {
+        font-size: 13px;
     }
 
-    .tour-card__person {
-        font-size: 14px;
-    }
-
-    .tour-card__arrow img {
+    .botao img {
         width: 38px;
         height: 38px;
     }
 
-    .tour-card__rating {
-        top: 12px;
-        right: 14px;
-        min-width: 88px;
-        height: 40px;
-        padding: 0 12px;
-        font-size: 18px;
+    .tour-card__selected {
+        bottom: 10px;
+        left: 10px;
+        height: 26px;
+        padding: 0 10px;
+        font-size: 10px;
+    }
+}
+
+/* ---------- Card no desktop fluido (1024–1439px), como no site principal ---------- */
+@media (min-width: 1024px) {
+    .tour-card .card {
+        min-height: 0;
     }
 
-    .tour-card__rating img {
-        width: 21px;
-        height: 20px;
+    .bottom {
+        padding: 16px 18px;
+        gap: 12px;
+    }
+
+    .mini-titulo {
+        font-size: clamp(16px, 1.46vw, 20px);
+    }
+
+    .preco-valor {
+        font-size: clamp(17px, 1.6vw, 22px);
+    }
+
+    .preco-barra {
+        font-size: clamp(20px, 2vw, 28px);
+    }
+
+    .preco-pessoa {
+        font-size: clamp(13px, 1.17vw, 16px);
+    }
+
+    .botao img {
+        width: clamp(32px, 3.1vw, 43px);
+        height: auto;
+    }
+}
+
+/* ---------- Card no desktop de 1440px+, como no site principal ---------- */
+@media (min-width: 1440px) {
+    .tour-card .card {
+        min-height: 451px;
+    }
+
+    .bottom {
+        gap: 16px;
+    }
+
+    .avaliacao {
+        top: 15px;
+        right: 19px;
     }
 }
 
@@ -1591,46 +1685,12 @@ a {
     }
 
     .grid {
-        gap: 12px 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 16px;
     }
 
-    .tour-card__body {
-        padding: 14px 16px 16px;
-    }
-
-    .tour-card__title {
-        font-size: 18px;
-    }
-
-    .tour-card__price strong {
-        font-size: 20px;
-    }
-
-    .tour-card__slash {
-        font-size: 25px;
-    }
-
-    .tour-card__person {
-        font-size: 14px;
-    }
-
-    .tour-card__arrow img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .tour-card__rating {
-        top: 12px;
-        right: 14px;
-        min-width: 88px;
-        height: 40px;
-        padding: 0 12px;
-        font-size: 18px;
-    }
-
-    .tour-card__rating img {
-        width: 21px;
-        height: 20px;
+    .tour-card {
+        grid-column: auto;
     }
 }
 
@@ -1706,47 +1766,8 @@ a {
     }
 
     .grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 20px;
-    }
-
-    .tour-card__body {
-        padding: 16px 18px;
-    }
-
-    .tour-card__title {
-        font-size: 20px;
-    }
-
-    .tour-card__price strong {
-        font-size: 22px;
-    }
-
-    .tour-card__slash {
-        font-size: 28px;
-    }
-
-    .tour-card__person {
-        font-size: 16px;
-    }
-
-    .tour-card__arrow img {
-        width: 43px;
-        height: 43px;
-    }
-
-    .tour-card__rating {
-        top: 15px;
-        right: 19px;
-        min-width: 100px;
-        height: 44px;
-        padding: 0 14px;
-        font-size: 20px;
-    }
-
-    .tour-card__rating img {
-        width: 24px;
-        height: 23px;
     }
 
     .app-footer {
@@ -1794,8 +1815,8 @@ a {
     }
 
     .grid {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-        gap: 22px 22px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
     }
 
     .search__field {
@@ -1815,15 +1836,17 @@ a {
     .app-nav,
     .search__field,
     .tab::before,
-    .tour-card__inner,
-    .tour-card__img,
+    .tour-card .card,
+    .tour-img,
+    .botao img,
     .chip,
     .duration__btn,
     .footer-item {
         transition: none;
     }
 
-    .tour-card__inner:hover .tour-card__img {
+    .card:hover .tour-img,
+    .card:hover .botao img {
         transform: none;
     }
 }
@@ -1842,21 +1865,16 @@ a {
         backdrop-filter: none;
     }
 
-    .tour-card__rating {
-        background-color: rgba(0, 0, 0, 0.62);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
-
+    .avaliacao,
     .tour-card__selected {
-        background-color: var(--paper);
+        background-color: rgba(10, 14, 12, 0.62);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
 }
 
 @media (prefers-contrast: more) {
-    .tour-card__inner,
+    .tour-card .card,
     .search__field,
     .notify-button,
     .chip,
@@ -1892,11 +1910,11 @@ a {
         outline-offset: 1px;
     }
 
-    .tour-card.is-selected .tour-card__inner {
+    .tour-card.is-selected .card {
         box-shadow: 0 0 0 2px var(--ink);
     }
 
-    .tour-card__hit:focus-visible,
+    .card:focus-visible,
     :focus-visible {
         outline-width: 3px;
     }

@@ -518,7 +518,7 @@
             const node = template.content.firstElementChild.cloneNode(true);
             node.dataset.id = tour.id;
 
-            const inner = $('[data-inner]', node);
+            const inner = $('.card', node);
             const hit = $('[data-open-tour]', node);
             const badge = $('[data-selected-badge]', node);
 

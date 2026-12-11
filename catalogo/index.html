@@ -254,35 +254,30 @@
 
     <template id="tour-template">
         <li class="tour-card" data-card>
-            <div class="tour-card__inner" data-inner>
-                <div class="tour-card__media">
-                    <img class="tour-card__img" data-img alt="" width="560" height="685" loading="lazy" decoding="async">
-
-                    <span class="tour-card__rating">
-                        <span data-rating></span>
-                        <img src="../Assets/estrela.svg" alt="" width="24" height="23">
-                        <span class="sr-only" data-rating-suffix data-i18n="catalog.card.ratingSuffix"> de 5 estrelas</span>
-                    </span>
-
+            <a class="card" href="#" data-open-tour>
+                <div class="parte-de-cima">
+                    <img src="../Assets/tour-02.png" alt="" class="tour-img" data-img width="279" height="342" loading="lazy" decoding="async">
+                    <div class="avaliacao">
+                        <span class="avaliacao-texto" data-rating></span>
+                        <img src="../Assets/estrela.svg" alt="" class="avaliacao-estrela" width="24" height="23">
+                    </div>
+                    <span class="sr-only" data-rating-suffix data-i18n="catalog.card.ratingSuffix"> de 5 estrelas</span>
                     <span class="tour-card__selected" data-selected-badge hidden aria-hidden="true" data-i18n="catalog.card.selected">No roteiro</span>
                 </div>
-
-                <div class="tour-card__body">
-                    <div class="tour-card__text">
-                        <h3 class="tour-card__title" data-title></h3>
-                        <p class="tour-card__price">
-                            <strong data-price></strong>
-                            <span class="tour-card__slash" aria-hidden="true">/</span>
-                            <span class="tour-card__person" data-per-person data-i18n="catalog.card.perPerson">pessoa</span>
-                        </p>
+                <div class="bottom">
+                    <div class="textos">
+                        <p class="mini-titulo" data-title></p>
+                        <div class="precos">
+                            <span class="preco-valor" data-price></span>
+                            <span class="preco-barra" aria-hidden="true">/</span>
+                            <span class="preco-pessoa" data-per-person data-i18n="catalog.card.perPerson">pessoa</span>
+                        </div>
                     </div>
-                    <span class="tour-card__arrow" aria-hidden="true">
+                    <div class="botao">
                         <img src="../Assets/butao.svg" alt="" width="43" height="43">
-                    </span>
+                    </div>
                 </div>
-
-                <a class="tour-card__hit" href="#" data-open-tour></a>
-            </div>
+            </a>
         </li>
     </template>
 
