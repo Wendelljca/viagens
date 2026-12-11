@@ -519,16 +519,16 @@ a {
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 14px;
+    gap: 18px 14px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 /* ---------- Card ----------
-   Mesmo card do site principal. No catálogo ele vive numa grade, então as
-   medidas internas usam container units (cqw): o card encolhe inteiro e
-   mantém a proporção original em qualquer largura de coluna. */
+   Card fotográfico enxuto: foto, título, preço e uma ação circular. As medidas
+   internas usam container units (cqw) para o card encolher inteiro sem perder
+   a hierarquia em nenhuma largura de coluna. */
 .tour-card {
     grid-column: auto;
     min-width: 0;
@@ -543,19 +543,20 @@ a {
     width: 100%;
     height: 100%;
     min-height: 0;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 20px;
+    border: 1px solid rgba(26, 30, 24, 0.12);
+    border-radius: 16px;
     box-sizing: border-box;
     background-color: var(--paper);
     color: inherit;
     text-decoration: none;
     overflow: hidden;
+    box-shadow:
+        0 1px 2px rgba(26, 30, 24, 0.05),
+        0 10px 24px -14px rgba(26, 30, 24, 0.35);
+    transition:
+        border-color 260ms var(--ease-out),
+        box-shadow 260ms var(--ease-out);
     -webkit-tap-highlight-color: transparent;
-}
-
-.tour-card.is-selected .card {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 1px var(--ink);
 }
 
 .parte-de-cima {
@@ -566,47 +567,63 @@ a {
     border-radius: 0;
 }
 
+/* Degradê curto no pé da foto: ancora a nota e o selo sem escurecer a imagem. */
+.parte-de-cima::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 42%;
+    background: linear-gradient(
+        to top,
+        rgba(10, 14, 12, 0.42) 0%,
+        rgba(10, 14, 12, 0.12) 55%,
+        rgba(10, 14, 12, 0) 100%
+    );
+    pointer-events: none;
+}
+
 .tour-img {
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 279.38 / 342.23;
+    aspect-ratio: 20 / 17;
     object-fit: cover;
     object-position: center;
     border-radius: 0;
-    display: block;
-    transition: transform 260ms var(--ease-out);
+    transition: transform 420ms var(--ease-out);
 }
 
 .avaliacao {
     position: absolute;
-    top: clamp(8px, 4.3cqw, 12px);
-    right: clamp(8px, 4.3cqw, 12px);
-    width: clamp(52px, 35.77cqw, 99.95px);
-    height: clamp(24px, 15.75cqw, 44px);
-    border-radius: 53px;
-    background-color: rgba(0, 0, 0, 0.25);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    display: flex;
+    top: clamp(7px, 3.8cqw, 10px);
+    right: clamp(7px, 3.8cqw, 10px);
+    z-index: 1;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: clamp(2px, 1.1cqw, 3px);
+    height: clamp(20px, 13.5cqw, 26px);
+    padding: 0 clamp(6px, 3.4cqw, 9px);
+    border-radius: var(--pill);
+    background-color: rgba(10, 14, 12, 0.58);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: #FFFFFF;
 }
 
 .avaliacao-texto {
-    height: auto;
     font-family: 'Cina GEO';
-    font-size: clamp(10.5px, 7.16cqw, 20px);
-    font-weight: 400;
+    font-size: clamp(10px, 7cqw, 13px);
+    font-weight: 500;
     line-height: 1;
     text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 .avaliacao-estrela {
-    width: clamp(13px, 8.65cqw, 24.17px);
-    height: auto;
     display: block;
+    width: clamp(10px, 6.6cqw, 13px);
+    height: auto;
 }
 
 .bottom {
@@ -615,9 +632,9 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: clamp(8px, 4.3cqw, 16px);
+    gap: clamp(6px, 3cqw, 10px);
     margin: 0;
-    padding: clamp(10px, 5.73cqw, 16px) clamp(11px, 6.44cqw, 18px);
+    padding: clamp(8px, 4.8cqw, 12px) clamp(9px, 5.4cqw, 14px);
     box-sizing: border-box;
 }
 
@@ -634,48 +651,50 @@ a {
     display: -webkit-box;
     margin: 0;
     overflow: hidden;
+    min-height: 2.5em;
     font-family: 'Cina GEO';
-    font-size: clamp(12px, 7.16cqw, 20px);
+    font-size: clamp(12px, 7.3cqw, 17px);
     font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.006em;
     color: #1A1E18;
     text-align: left;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
     text-wrap: balance;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    min-height: 2.4em;
 }
 
 .precos {
     display: flex;
     align-items: baseline;
     gap: 0;
-    margin-top: clamp(2px, 1.43cqw, 4px);
+    margin-top: clamp(3px, 1.8cqw, 6px);
 }
 
 .preco-valor {
     font-family: 'Cina GEO';
-    font-size: clamp(12px, 7.87cqw, 22px);
+    font-size: clamp(12px, 8.4cqw, 19px);
     font-weight: 600;
-    color: #1A1E18;
     line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
 }
 
 .preco-barra {
+    margin: 0 0.06em;
     font-family: 'Cina GEO';
-    font-size: clamp(14px, 10.02cqw, 28px);
-    font-weight: 100;
-    color: #1A1E18;
+    font-size: clamp(13px, 9.8cqw, 22px);
+    font-weight: 300;
     line-height: 1;
+    color: var(--ink-soft);
 }
 
 .preco-pessoa {
     font-family: 'Cina GEO';
-    font-size: clamp(9px, 5.73cqw, 16px);
-    font-weight: 300;
-    color: #1A1E18;
+    font-size: clamp(9px, 5.8cqw, 12px);
+    font-weight: 400;
     line-height: 1;
+    color: var(--ink-soft);
 }
 
 .botao {
@@ -687,55 +706,58 @@ a {
 
 .botao img {
     display: block;
-    width: clamp(26px, 15.39cqw, 43px);
+    width: clamp(24px, 15.5cqw, 34px);
     height: auto;
+    transition: transform 260ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        border-color: rgba(26, 30, 24, 0.2);
+        box-shadow:
+            0 2px 5px rgba(26, 30, 24, 0.06),
+            0 18px 34px -16px rgba(26, 30, 24, 0.42);
+    }
+
     .card:hover .tour-img {
-        transform: scale(1.04);
+        transform: scale(1.05);
     }
 
     .card:hover .botao img {
         transform: translateX(3px);
-        transition: transform 180ms var(--ease-out);
     }
 }
 
-/* Selo do roteiro — recurso do catálogo, no mesmo material do site. */
+/* Selecionado: anel escuro no card + selo claro sobre a foto. */
+.tour-card.is-selected .card {
+    border-color: var(--ink);
+    box-shadow:
+        0 0 0 1.5px var(--ink),
+        0 10px 24px -14px rgba(26, 30, 24, 0.35);
+}
+
 .tour-card__selected {
     position: absolute;
-    bottom: clamp(8px, 4.3cqw, 12px);
-    left: clamp(8px, 4.3cqw, 12px);
-    z-index: 1;
+    bottom: clamp(6px, 3.5cqw, 10px);
+    left: clamp(6px, 3.5cqw, 10px);
+    z-index: 2;
     display: inline-flex;
     align-items: center;
-    height: clamp(20px, 10.73cqw, 30px);
-    padding: 0 clamp(8px, 4.3cqw, 12px);
+    height: clamp(18px, 10cqw, 24px);
+    padding: 0 clamp(7px, 4cqw, 10px);
     border-radius: var(--pill);
-    background-color: rgba(0, 0, 0, 0.25);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    color: #FFFFFF;
-    font-size: clamp(9px, 3.94cqw, 11px);
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: clamp(9px, 3.6cqw, 10px);
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(10, 14, 12, 0.18);
 }
 
-/* No desktop o card volta a ser o card original, do jeito do site principal. */
-@media (min-width: 1024px) {
+@media (min-width: 720px) {
     .tour-card .card {
-        border-radius: 32px;
-    }
-
-    .parte-de-cima,
-    .tour-img {
-        border-radius: 32px;
-    }
-
-    .mini-titulo {
-        min-height: 0;
+        border-radius: 22px;
     }
 }
 
@@ -1571,8 +1593,8 @@ a {
     }
 
     .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 16px;
     }
 }
 
@@ -1649,7 +1671,7 @@ a {
 
     .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px 16px;
+        gap: 22px 18px;
     }
 
     .app-footer {
@@ -1687,6 +1709,13 @@ a {
     }
 }
 
+@media (min-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px 18px;
+    }
+}
+
 @media (min-width: 1100px) {
     :root {
         --nav-shell: min(566px, calc(100% - 64px));
@@ -1697,8 +1726,8 @@ a {
     }
 
     .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 22px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px 20px;
     }
 
     .search__field {
@@ -1747,9 +1776,16 @@ a {
         backdrop-filter: none;
     }
 
+    .avaliacao {
+        background-color: rgba(10, 14, 12, 0.7);
+    }
+
+    .tour-card__selected {
+        background-color: #FFFFFF;
+    }
+
     .avaliacao,
     .tour-card__selected {
-        background-color: rgba(10, 14, 12, 0.62);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
@@ -1785,6 +1821,10 @@ a {
     .footer-item.is-active {
         outline: 2px solid var(--ink);
         outline-offset: -2px;
+    }
+
+    .avaliacao {
+        background-color: #0A0E0C;
     }
 
     .tour-card__selected {
