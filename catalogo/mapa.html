@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-i18n="catalog.meta.title">Mapa — Travel</title>
+    <meta name="description" content="Veja as experiências da Travel no mapa." data-i18n-meta="catalog.meta.description">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="color-scheme" content="light">
+    <script>document.documentElement.classList.add('js');</script>
+    <link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
+    <link rel="stylesheet" href="../idioma.css">
+    <link rel="stylesheet" href="catalogo.css">
+</head>
+<body class="is-map-page">
+    <a class="skip-link" href="#mapa-conteudo" data-skip data-i18n="catalog.skip">Pular para o mapa</a>
+
+    <header class="app-nav app-nav--map" data-topbar>
+        <div class="nav-search nav-search--map">
+            <form class="search" role="search" aria-label="Buscar no mapa" data-i18n-attr="aria-label:catalog.search.label" data-map-search-form>
+                <label class="sr-only" for="map-search" data-i18n="catalog.search.label">Buscar lugar</label>
+                <div class="search__field">
+                    <img class="search__icon" src="../Assets/Icons-Travel/icones-outline-preto/search.svg" alt="" width="24" height="24">
+                    <input id="map-search" type="search" name="busca" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Buscar lugar" data-i18n-placeholder="catalog.search.placeholder" data-map-search-input>
+                    <button class="search__clear" type="button" aria-label="Limpar busca" data-map-search-clear hidden data-i18n-attr="aria-label:catalog.search.clear">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M6 6l12 12M18 6 6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="map-mode-button map-mode-button--map" type="button" aria-label="Mapa" data-map-mode-button>
+                    <img src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="22" height="22">
+                </button>
+            </form>
+
+            <div class="map-chips" data-map-chips>
+                <button class="map-chip is-active" type="button" data-map-chip="all">Perto de você</button>
+                <button class="map-chip" type="button" data-map-chip="city">Cidade</button>
+                <button class="map-chip" type="button" data-map-chip="nature">Natureza</button>
+                <button class="map-chip" type="button" data-map-chip="beach">Praia</button>
+                <button class="map-chip" type="button" data-map-chip="food">Gastronomia</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="map-view map-view--page" id="mapa-conteudo" aria-label="Mapa de tours">
+        <div class="map-view__canvas">
+            <div id="mapbox-map" class="mapbox-map" data-map-frame aria-label="Mapa interativo"></div>
+            <div class="map-results" data-map-results aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <nav class="app-footer__inner" aria-label="Navegação do catálogo" data-i18n-attr="aria-label:catalog.footer.label">
+            <a class="footer-item" href="./index.html">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/home.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/home-fill.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.explore">Explorar</span>
+            </a>
+
+            <a class="footer-item is-active" href="./mapa.html" aria-current="page">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/map.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.map">Mapa</span>
+            </a>
+
+            <a class="footer-item" href="../index.html#diferenciais">
+                <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user-pen.svg" alt="" width="19" height="18">
+                <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user-pen.svg" alt="" width="19" height="18">
+                <span data-i18n="catalog.footer.guide">Guia</span>
+            </a>
+
+            <div class="lang-switcher footer-item footer-item--profile">
+                <button class="lang-switcher__button footer-item__button" type="button" data-lang-switcher aria-expanded="false" aria-controls="idioma-panel-footer" aria-haspopup="menu" aria-label="Perfil" data-i18n-attr="aria-label:catalog.footer.profile">
+                    <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/user.svg" alt="" width="19" height="18">
+                    <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/user.svg" alt="" width="19" height="18">
+                    <span data-i18n="catalog.footer.profile">Perfil</span>
+                </button>
+                <div class="idioma-panel footer-lang-panel" id="idioma-panel-footer" data-lang-panel hidden>
+                    <p class="idioma-panel__title" id="idioma-panel-footer-title" data-i18n="footer.lang">Idioma</p>
+                    <ul class="idioma-panel__list" role="menu" aria-labelledby="idioma-panel-footer-title" data-lang-options></ul>
+                </div>
+            </div>
+        </nav>
+    </footer>
+
+    <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+    <script src="../idiomas/pt.js"></script>
+    <script src="../idiomas/en.js"></script>
+    <script src="../idiomas/es.js"></script>
+    <script src="../idiomas/fr.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="tours.js"></script>
+    <script src="mapa.js"></script>
+</body>
+</html>

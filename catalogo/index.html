@@ -55,7 +55,22 @@
                 <button class="filter-button" type="button" aria-label="Abrir filtros" aria-haspopup="dialog" aria-expanded="false" data-filter-open data-i18n-attr="aria-label:catalog.filter.open">
                     <img src="../Assets/Icons-Travel/icones-outline-preto/settings.svg" alt="" width="21" height="21">
                 </button>
+
+                <button class="map-mode-button" type="button" aria-label="Recentrar mapa" data-map-recenter hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path>
+                        <circle cx="12" cy="10.5" r="2.5"></circle>
+                    </svg>
+                </button>
             </form>
+
+            <div class="map-chips" data-map-chips hidden aria-label="Categorias do mapa">
+                <button class="map-chip is-active" type="button" data-map-chip="all" data-i18n="catalog.filter.all">Tudo</button>
+                <button class="map-chip" type="button" data-map-chip="nature" data-i18n="catalog.filter.nature">Natureza</button>
+                <button class="map-chip" type="button" data-map-chip="culture" data-i18n="catalog.filter.culture">Cultura</button>
+                <button class="map-chip" type="button" data-map-chip="beach" data-i18n="catalog.filter.beach">Praia</button>
+                <button class="map-chip" type="button" data-map-chip="adventure" data-i18n="catalog.filter.adventure">Aventura</button>
+            </div>
         </div>
 
         <div class="nav-tabs" role="tablist" aria-label="Ver catálogo por" data-i18n-attr="aria-label:catalog.tabs.label">
@@ -73,7 +88,9 @@
                 <p class="results" data-results><strong>10</strong> experiências</p>
             </div>
 
-            <ul class="grid" data-grid></ul>
+            <ul class="grid" data-grid tabindex="0"></ul>
+
+            <div class="more-sections" data-more-sections></div>
 
             <noscript>
                 <p class="noscript" data-i18n="catalog.noscript">Este catálogo precisa de JavaScript para buscar, filtrar e montar o roteiro.</p>
@@ -93,15 +110,27 @@
         </section>
     </main>
 
+    <section class="map-view" data-map-view hidden aria-label="Mapa de tours">
+        <div class="map-view__canvas">
+            <iframe
+                data-map-frame
+                title="Mapa"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-43.8%2C-23.1%2C-43.0%2C-22.7&layer=mapnik&marker=-22.9519%2C-43.2105">
+            </iframe>
+        </div>
+    </section>
+
     <footer class="app-footer">
         <nav class="app-footer__inner" aria-label="Navegação do catálogo" data-i18n-attr="aria-label:catalog.footer.label">
-            <a class="footer-item is-active" href="index.html" aria-current="page">
+            <a class="footer-item is-active" href="./index.html" aria-current="page">
                 <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/home.svg" alt="" width="19" height="18">
                 <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/home-fill.svg" alt="" width="19" height="18">
                 <span data-i18n="catalog.footer.explore">Explorar</span>
             </a>
 
-            <a class="footer-item" href="../index.html#passeios">
+            <a class="footer-item" href="./mapa.html">
                 <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="19" height="18">
                 <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/map.svg" alt="" width="19" height="18">
                 <span data-i18n="catalog.footer.map">Mapa</span>
@@ -255,29 +284,31 @@
     <template id="tour-template">
         <li class="tour-card" data-card>
             <a class="card" href="#" data-open-tour>
-                <div class="parte-de-cima">
-                    <img src="../Assets/tour-02.png" alt="" class="tour-img" data-img width="279" height="237" loading="lazy" decoding="async">
-                    <div class="avaliacao">
-                        <span class="avaliacao-texto" data-rating></span>
-                        <img src="../Assets/estrela.svg" alt="" class="avaliacao-estrela" width="24" height="23">
-                    </div>
-                    <span class="sr-only" data-rating-suffix data-i18n="catalog.card.ratingSuffix"> de 5 estrelas</span>
-                    <span class="tour-card__selected" data-selected-badge hidden aria-hidden="true" data-i18n="catalog.card.selected">No roteiro</span>
-                </div>
-                <div class="bottom">
-                    <div class="textos">
-                        <p class="mini-titulo" data-title></p>
-                        <div class="precos">
-                            <span class="preco-valor" data-price></span>
-                            <span class="preco-barra" aria-hidden="true">/</span>
-                            <span class="preco-pessoa" data-per-person data-i18n="catalog.card.perPerson">pessoa</span>
-                        </div>
-                    </div>
-                    <div class="botao">
-                        <img src="../Assets/butao.svg" alt="" width="43" height="43">
+                <img src="../Assets/tour-02.png" alt="" class="tour-img" data-img width="640" height="640" loading="lazy" decoding="async">
+                <span class="tour-card__shade" aria-hidden="true"></span>
+                <div class="tour-card__keywords" data-keywords></div>
+                <div class="tour-card__content">
+                    <p class="mini-titulo" data-title></p>
+                    <div class="tour-card__meta">
+                        <span class="tour-card__rating">
+                            <img src="../Assets/estrela.svg" alt="" width="13" height="13">
+                            <span data-rating></span>
+                        </span>
+                        <span class="tour-card__place">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg>
+                            <span data-place></span>
+                        </span>
                     </div>
                 </div>
+                <span class="tour-card__action" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </span>
             </a>
+            <button class="tour-card__fav" type="button" data-fav aria-label="Favoritar" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21s-6.7-4.35-9.33-8.36C.95 9.93 1.2 6.9 3.34 4.76A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 8.66-.84c2.14 2.14 2.39 5.17.67 7.88C18.7 16.65 12 21 12 21Z"></path>
+                </svg>
+            </button>
         </li>
     </template>
 

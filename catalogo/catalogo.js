@@ -85,6 +85,8 @@
     const sheetEmptyButton = $('.sheet__empty [data-close-sheet]');
     const clearAllButton = $('[data-clear-all]');
     const template = $('#tour-template');
+    const moreSections = $('[data-more-sections]');
+    const FEATURED_COUNT = 4;
 
     /* =====================================================================
        Spring engine
@@ -354,10 +356,11 @@
     /* The detail page lives next to the catalogue. The language travels in the
        query string because file:// does not share localStorage between files. */
     const tourHref = (tour) => {
+        const id = typeof tour === 'string' ? tour : tour.id;
         const lang = i18n && i18n.lang && i18n.lang !== 'pt'
-            ? `&lang=${encodeURIComponent(i18n.lang)}`
+            ? `?lang=${encodeURIComponent(i18n.lang)}`
             : '';
-        return `tour.html?tour=${encodeURIComponent(tour.id)}${lang}`;
+        return `tour-${encodeURIComponent(id)}.html${lang}`;
     };
 
     /* Tour copy lives in idiomas/*.js; the dataset keeps the Portuguese source
@@ -476,14 +479,37 @@
     /* =====================================================================
        Cards
        ===================================================================== */
+    const ORIGIN = { lat: -22.9519, lon: -43.2105 };
+    const distanceKm = (from, to) => {
+        if (!from || !to) return 0;
+        const toRad = (value) => (value * Math.PI) / 180;
+        const dLat = toRad(to.lat - from.lat);
+        const dLon = toRad(to.lon - from.lon);
+        const a = Math.sin(dLat / 2) ** 2
+            + Math.cos(toRad(from.lat)) * Math.cos(toRad(to.lat)) * Math.sin(dLon / 2) ** 2;
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+    const distanceLabel = (km) => {
+        if (!Number.isFinite(km) || km <= 0) return '0km';
+        if (km < 10) return `${km.toFixed(1).replace('.', ',')}km`;
+        return `${Math.round(km)}Km`;
+    };
+    const limitChars = (value, max) => {
+        const text = String(value || '').trim();
+        if (text.length <= max) return text;
+        return text.slice(0, max - 1).trimEnd() + '…';
+    };
+
     const syncCard = (tour) => {
         const card = cardState.get(tour.id);
         if (!card) return;
 
         const isSelected = selected.has(tour.id);
         card.node.classList.toggle('is-selected', isSelected);
-        card.badge.hidden = !isSelected;
-        card.badge.textContent = t('catalog.card.selected');
+        if (card.badge) {
+            card.badge.hidden = !isSelected;
+            card.badge.textContent = t('catalog.card.selected');
+        }
         card.hit.setAttribute('href', tourHref(tour));
         card.hit.setAttribute(
             'aria-label',
@@ -502,13 +528,49 @@
         image.alt = `${tourText(tour, 'title')}, ${tourText(tour, 'place')}`;
         image.style.objectPosition = tour.position;
 
-        $('[data-rating]', node).textContent = tour.rating.toFixed(1);
-        $('[data-title]', node).textContent = tourText(tour, 'title');
-        $('[data-price]', node).textContent = formatPrice(tour.price);
+        const rating = $('[data-rating]', node);
+        if (rating) rating.textContent = tour.rating.toFixed(1);
 
-        $('[data-selected-badge]', node).textContent = t('catalog.card.selected');
-        $('[data-rating-suffix]', node).textContent = t('catalog.card.ratingSuffix');
-        $('[data-per-person]', node).textContent = t('catalog.card.perPerson');
+        const title = $('[data-title]', node);
+        if (title) {
+            const name = limitChars(tourText(tour, 'place'), 32);
+            title.textContent = name;
+        }
+
+        const place = $('[data-place]', node);
+        if (place) place.textContent = tour.region || tourText(tour, 'place');
+
+        const keywords = $('[data-keywords]', node);
+        if (keywords) {
+            const tags = Array.isArray(tourTags(tour)) ? tourTags(tour) : [];
+            const picks = [tourText(tour, 'category'), ...tags].filter(Boolean).slice(0, 2);
+            keywords.textContent = '';
+            picks.forEach((label) => {
+                const pill = document.createElement('span');
+                pill.className = 'tour-card__keyword';
+                pill.textContent = label;
+                keywords.appendChild(pill);
+            });
+        }
+
+        const fav = $('[data-fav]', node);
+        if (fav) {
+            fav.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                fav.classList.toggle('is-active');
+                fav.setAttribute('aria-pressed', fav.classList.contains('is-active') ? 'true' : 'false');
+            });
+        }
+
+        const selectedBadge = $('[data-selected-badge]', node);
+        if (selectedBadge) selectedBadge.textContent = t('catalog.card.selected');
+        const ratingSuffix = $('[data-rating-suffix]', node);
+        if (ratingSuffix) ratingSuffix.textContent = t('catalog.card.ratingSuffix');
+        const perPerson = $('[data-per-person]', node);
+        if (perPerson) perPerson.textContent = t('catalog.card.perPerson');
+        const price = $('[data-price]', node);
+        if (price) price.textContent = formatPrice(tour.price);
     };
 
     const buildCards = () => {
@@ -664,6 +726,7 @@
         const isEmpty = count === 0;
         empty.hidden = !isEmpty;
         grid.hidden = isEmpty;
+        if (moreSections) moreSections.hidden = isEmpty || count <= FEATURED_COUNT;
 
         if (isEmpty) {
             emptyMotion.set({ y: 10, opacity: 0 });
@@ -679,6 +742,9 @@
         const visible = new Set(list.map((tour) => tour.id));
         const canAnimate = animate && !motion.isReduced();
 
+        /* Filters, tabs and search restart the rail from its first card. */
+        if (grid && grid.scrollLeft !== 0) grid.scrollLeft = 0;
+
         const before = new Map();
         if (canAnimate && list.length > 0) {
             for (const [id, card] of cardState) {
@@ -686,9 +752,93 @@
             }
         }
 
-        /* Re-order in the DOM, then hide what no longer matches. */
-        for (const tour of list) {
-            grid.appendChild(cardState.get(tour.id).node);
+        /* Re-order in the DOM: the first cards stay in the big rail, the rest
+           flow into titled horizontal carousels below. */
+        const rest = list.slice(FEATURED_COUNT);
+        list.forEach((tour, index) => {
+            const node = cardState.get(tour.id).node;
+            node.classList.toggle('tour-card--mini', index >= FEATURED_COUNT);
+            if (index < FEATURED_COUNT || !moreSections) {
+                grid.appendChild(node);
+            }
+        });
+
+        if (moreSections) {
+            moreSections.textContent = '';
+            const groups = new Map();
+            rest.forEach((tour) => {
+                const key = tour.category || 'Outros';
+                const label = tourText(tour, 'category') || key;
+                if (!groups.has(key)) groups.set(key, { label, items: [] });
+                groups.get(key).items.push(tour);
+            });
+
+            groups.forEach((group) => {
+                const section = document.createElement('section');
+                section.className = 'more-section';
+
+                const title = document.createElement('h3');
+                title.className = 'more-section__title';
+                title.textContent = group.label;
+
+                const row = document.createElement('ul');
+                row.className = 'grid grid--row';
+
+                group.items.forEach((tour) => {
+                    row.appendChild(cardState.get(tour.id).node);
+                });
+                enableDrag(row);
+
+                // Fillers fictícios para manter o carrossel preenchido (não afetam dados reais).
+                const minCards = 4;
+                const fillersNeeded = Math.max(0, minCards - group.items.length);
+                for (let i = 0; i < fillersNeeded; i++) {
+                    const source = TOURS[(i + group.items.length) % TOURS.length];
+                    const li = document.createElement('li');
+                    li.className = 'tour-card tour-card--mini is-filler';
+                    li.setAttribute('aria-hidden', 'true');
+                    const a = document.createElement('a');
+                    a.className = 'card';
+                    a.href = tourHref(source);
+                    a.tabIndex = -1;
+                    const img = document.createElement('img');
+                    img.className = 'tour-img';
+                    img.src = source.image;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    img.style.objectPosition = source.position;
+                    const shade = document.createElement('span');
+                    shade.className = 'tour-card__shade';
+                    const keywords = document.createElement('div');
+                    keywords.className = 'tour-card__keywords';
+                    const tags = Array.isArray(tourTags(source)) ? tourTags(source) : [];
+                    [tourText(source, 'category'), ...tags].filter(Boolean).slice(0, 2).forEach((label) => {
+                        const pill = document.createElement('span');
+                        pill.className = 'tour-card__keyword';
+                        pill.textContent = label;
+                        keywords.appendChild(pill);
+                    });
+                    const content = document.createElement('div');
+                    content.className = 'tour-card__content';
+                    const p = document.createElement('p');
+                    p.className = 'mini-titulo';
+                    p.textContent = limitChars(tourText(source, 'place'), 28);
+                    const meta = document.createElement('div');
+                    meta.className = 'tour-card__meta';
+                    meta.innerHTML = `<span class="tour-card__rating"><img src="../Assets/estrela.svg" alt="" width="13" height="13"><span>${source.rating.toFixed(1)}</span></span><span class="tour-card__place"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg><span>${source.region || tourText(source, 'place')}</span></span>`;
+                    content.append(p, meta);
+                    const action = document.createElement('span');
+                    action.className = 'tour-card__action';
+                    action.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+                    a.append(img, shade, keywords, content, action);
+                    li.appendChild(a);
+                    row.appendChild(li);
+                }
+
+                section.append(title, row);
+                moreSections.appendChild(section);
+            });
         }
 
         for (const [id, card] of cardState) {
@@ -1211,6 +1361,114 @@
             first.focus();
         }
     };
+
+    /* =====================================================================
+       Horizontal catalog rail
+       ---------------------------------------------------------------------
+       The first row scrolls sideways. A mouse drags the cards; touch,
+       trackpads and the keyboard keep native scrolling.
+       ===================================================================== */
+    const enableDrag = (el) => {
+        if (!el || el.dataset.dragReady === 'true') return;
+        el.dataset.dragReady = 'true';
+        let dragState = null;
+        let dragged = false;
+
+        el.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            dragState = {
+                id: event.pointerId,
+                startX: event.clientX,
+                startLeft: el.scrollLeft
+            };
+            dragged = false;
+        });
+
+        window.addEventListener('pointermove', (event) => {
+            if (!dragState || event.pointerId !== dragState.id) return;
+            const dx = event.clientX - dragState.startX;
+            if (!dragged && Math.abs(dx) > 6) {
+                dragged = true;
+                el.classList.add('is-dragging');
+            }
+            if (!dragged) return;
+            event.preventDefault();
+            el.scrollLeft = dragState.startLeft - dx;
+        }, { passive: false });
+
+        const endDrag = (event) => {
+            if (!dragState || event.pointerId !== dragState.id) return;
+            el.classList.remove('is-dragging');
+            dragState = null;
+            if (dragged) {
+                setTimeout(() => { dragged = false; }, 0);
+            }
+        };
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+
+        el.addEventListener('click', (event) => {
+            if (!dragged) return;
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+        }, true);
+
+        el.addEventListener('dragstart', (event) => event.preventDefault());
+    };
+
+    if (grid) enableDrag(grid);
+
+    /* =====================================================================
+       Map view
+       ===================================================================== */
+    const viewButtons = $$('[data-view-target]');
+    const mapView = $('[data-map-view]');
+    const mapChips = $$('[data-map-chip]');
+    const mapFrame = $('[data-map-frame]');
+    const mapChipsWrap = $('[data-map-chips]');
+    const mapModeButton = $('[data-map-recenter]');
+
+    const setView = (view) => {
+        const isMap = view === 'map';
+        document.body.classList.toggle('is-map-view', isMap);
+
+        if (mapView) mapView.hidden = !isMap;
+        if (mapChipsWrap) mapChipsWrap.hidden = !isMap;
+        if (mapModeButton) mapModeButton.hidden = !isMap;
+
+        viewButtons.forEach((btn) => {
+            const active = btn.dataset.viewTarget === view;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+
+        if (isMap) {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    viewButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setView(btn.dataset.viewTarget));
+    });
+
+    if (location.hash === '#mapa') {
+        window.location.replace('./mapa.html');
+        return;
+    }
+
+    mapChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            mapChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+        });
+    });
+
+    if (mapModeButton && mapFrame) {
+        mapModeButton.addEventListener('click', () => {
+            mapFrame.src = mapFrame.src;
+        });
+    }
 
     /* =====================================================================
        Wiring

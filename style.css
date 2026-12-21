@@ -111,6 +111,17 @@ body {
     text-align: center;
     line-height: 20px;
     white-space: nowrap;
+    transition: color 180ms ease, opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+        color: #5C5C5C;
+    }
+
+    .nav-link:active {
+        opacity: 0.72;
+    }
 }
 
 /* Just above the mobile breakpoint the five labels get close to the logo in
@@ -407,12 +418,14 @@ body {
     border-radius: 32px;
     position: relative;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.25);
+    border: 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     text-decoration: none;
     color: inherit;
+    box-shadow: 0 18px 40px -28px rgba(26, 30, 24, 0.42);
+    transition: box-shadow 260ms ease;
 }
 
 .parte-de-cima {
@@ -946,6 +959,17 @@ body {
     text-align: left;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 180ms ease, opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .footer-link:hover {
+        color: #1A1E18;
+    }
+
+    .footer-link:active {
+        opacity: 0.72;
+    }
 }
 
 .footer-bottom {
@@ -1021,10 +1045,17 @@ body {
 }
 
 .footer-icone {
+    transition: opacity 180ms ease;
     width: 40px;
     height: 40px;
     display: block;
     flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .footer-icone:hover {
+        opacity: 0.62;
+    }
 }
 
 .footer-icone img {

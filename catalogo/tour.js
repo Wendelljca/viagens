@@ -28,33 +28,23 @@
     const money = (value) => (i18n ? i18n.money(value) : `R$ ${value}`);
     const locale = () => (i18n ? i18n.langs[i18n.lang].locale : 'pt-BR');
     const params = new URLSearchParams(window.location.search);
-    const requestedId = params.get('tour');
+    const requestedId = params.get('tour') || document.body.dataset.tourId || '';
     const tour = TOURS.find((item) => item.id === requestedId) || null;
 
     const els = {
         content: $('[data-tour-content]'),
         notFound: $('[data-not-found]'),
-        heroEyebrow: $('[data-hero-eyebrow]'),
         heroTitle: $('[data-hero-title]'),
         heroRating: $('[data-hero-rating]'),
-        heroReviews: $('[data-hero-reviews]'),
         heroPlace: $('[data-hero-place]'),
         heroImg: $('[data-hero-img]'),
         description: $('[data-description]'),
-        factDuration: $('[data-fact-duration]'),
-        factGroup: $('[data-fact-group]'),
-        factDifficulty: $('[data-fact-difficulty]'),
-        factRegion: $('[data-fact-region]'),
         bestHours: $('[data-best-hours]'),
         bestMonths: $('[data-best-months]'),
         activities: $('[data-activities]'),
         transport: $('[data-transport]'),
         tips: $('[data-tips]'),
-        guideName: $('[data-guide-name]'),
-        guideSpecialty: $('[data-guide-specialty]'),
-        guideYears: $('[data-guide-years]'),
-        guideRating: $('[data-guide-rating]'),
-        guideReviews: $('[data-guide-reviews]'),
+        guides: $('[data-guides]'),
         nearby: $('[data-nearby]'),
         wishlist: $('[data-wishlist]'),
         wishlistLabel: $('[data-wishlist-label]'),
@@ -64,7 +54,6 @@
         photos: $('[data-photos]'),
         addPhotos: $('[data-add-photos]'),
         photoInput: $('[data-photo-input]'),
-        galleryOpen: $('[data-gallery-open]'),
         reviewsAverage: $('[data-reviews-average]'),
         reviewsCount: $('[data-reviews-count]'),
         reviewMetrics: $('[data-review-metrics]'),
@@ -79,6 +68,7 @@
         lightbox: $('[data-lightbox]'),
         lightboxImg: $('[data-lightbox-img]'),
         lightboxCount: $('[data-lightbox-count]'),
+        lightboxThumbs: $('[data-lightbox-thumbs]'),
         lightboxClose: $('.tour-lightbox__close'),
         lightboxPrev: $('[data-lightbox-prev]'),
         lightboxNext: $('[data-lightbox-next]')
@@ -275,9 +265,10 @@
     const itemText = (item, field) => t(`tour.${item.id}.${field}`, null, item[field]);
 
     const tourHref = (id) => {
-        const query = new URLSearchParams({ tour: id });
+        const query = new URLSearchParams();
         if (i18n && i18n.lang !== 'pt') query.set('lang', i18n.lang);
-        return `./tour.html?${query.toString()}`;
+        const qs = query.toString();
+        return `./tour-${encodeURIComponent(id)}.html${qs ? `?${qs}` : ''}`;
     };
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -307,19 +298,155 @@
 
     const distanceLabel = (value) => (value < 10 ? value.toFixed(1) : String(Math.round(value)));
 
+    const MAX_DESCRIPTION_LINES = 3;
+    let descriptionText = '';
+    let descriptionResizeFrame = 0;
+
+    const refreshDescription = () => {
+        if (!els.description) return;
+
+        const copy = els.description;
+        const clamped = copy.querySelector('.tour-copy__clamped');
+        const text = copy.querySelector('.tour-copy__clamped-text');
+        const full = copy.querySelector('.tour-copy__full');
+        const more = copy.querySelector('[data-description-toggle]');
+        const less = copy.querySelector('[data-description-less]');
+
+        if (!clamped || !text || !full || !more || !less) return;
+        if (!copy.clientWidth) return;
+        if (copy.classList.contains('is-expanded')) return;
+        if (!descriptionText) {
+            copy.classList.add('is-complete');
+            clamped.hidden = true;
+            more.hidden = true;
+            less.hidden = true;
+            full.hidden = false;
+            return;
+        }
+
+        copy.classList.remove('is-expanded');
+        text.textContent = descriptionText;
+        clamped.hidden = false;
+        more.hidden = false;
+        less.hidden = true;
+
+        const lineHeight = parseFloat(getComputedStyle(clamped).lineHeight) || 26.88;
+        const maxHeight = lineHeight * MAX_DESCRIPTION_LINES + 1;
+
+        if (clamped.scrollHeight <= maxHeight) {
+            copy.classList.add('is-complete');
+            copy.classList.remove('is-collapsed');
+            full.hidden = false;
+            clamped.hidden = true;
+            more.hidden = true;
+            less.hidden = true;
+            return;
+        }
+
+        copy.classList.remove('is-complete');
+        copy.classList.add('is-collapsed');
+        full.hidden = true;
+
+        /* Corta sempre entre palavras: reticências e "ler mais" entram na
+           medição, então nunca sobram letras cortadas no fim da 3ª linha. */
+        const words = descriptionText.split(/\s+/).filter(Boolean);
+        let low = 0;
+        let high = words.length;
+
+        while (low < high) {
+            const mid = Math.ceil((low + high) / 2);
+            text.textContent = words.slice(0, mid).join(' ');
+
+            if (clamped.scrollHeight <= maxHeight) low = mid;
+            else high = mid - 1;
+        }
+
+        text.textContent = words.slice(0, low).join(' ');
+    };
+
+    const setDescriptionExpanded = (expanded) => {
+        if (!els.description) return;
+
+        const copy = els.description;
+        const full = copy.querySelector('.tour-copy__full');
+        const clamped = copy.querySelector('.tour-copy__clamped');
+        const more = copy.querySelector('[data-description-toggle]');
+        const less = copy.querySelector('[data-description-less]');
+
+        copy.classList.toggle('is-expanded', expanded);
+
+        if (expanded) {
+            copy.classList.remove('is-complete', 'is-collapsed');
+            if (full) full.hidden = false;
+            if (clamped) clamped.hidden = true;
+        }
+
+        if (more) more.setAttribute('aria-expanded', String(expanded));
+        if (less) less.hidden = !expanded;
+
+        if (!expanded) {
+            copy.classList.remove('is-expanded');
+            refreshDescription();
+        }
+    };
+
     const renderDescription = () => {
         if (!els.description) return;
-        els.description.textContent = '';
+
+        const copy = els.description;
+        copy.textContent = '';
+        copy.classList.remove('is-expanded', 'is-collapsed', 'is-complete');
+
         const blocks = String(tourText('description') || '')
             .split(/\n{2,}/)
             .map((block) => block.trim())
             .filter(Boolean);
 
+        descriptionText = blocks.join(' ');
+
+        const full = document.createElement('div');
+        full.className = 'tour-copy__full';
+
         blocks.forEach((block) => {
             const paragraph = document.createElement('p');
             paragraph.textContent = block;
-            els.description.appendChild(paragraph);
+            full.appendChild(paragraph);
         });
+
+        const clamped = document.createElement('p');
+        clamped.className = 'tour-copy__clamped';
+
+        const clampedText = document.createElement('span');
+        clampedText.className = 'tour-copy__clamped-text';
+
+        const ellipsis = document.createElement('span');
+        ellipsis.className = 'tour-copy__ellipsis';
+        ellipsis.setAttribute('aria-hidden', 'true');
+        ellipsis.textContent = '…';
+
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'tour-more';
+        more.dataset.descriptionToggle = '';
+        more.setAttribute('aria-controls', 'tour-description');
+        more.setAttribute('aria-expanded', 'false');
+        more.textContent = t('tourPage.readMore');
+
+        clamped.append(clampedText, ellipsis, more);
+
+        const less = document.createElement('button');
+        less.type = 'button';
+        less.className = 'tour-more tour-more--less';
+        less.dataset.descriptionLess = '';
+        less.hidden = true;
+        less.textContent = t('tourPage.readLess');
+
+        /* "Ver menos" fecha o texto completo, inline, igual ao "Ver mais". */
+        const lastBlock = full.querySelector('p:last-of-type') || full;
+        lastBlock.appendChild(less);
+
+        copy.append(full, clamped);
+        refreshDescription();
     };
 
     const renderBestTime = () => {
@@ -351,14 +478,10 @@
         if (!els.transport) return;
         els.transport.textContent = '';
         const keys = Array.isArray(tour.transport) ? tour.transport : ['transfer', 'drive', 'meet'];
-        const mapUrl = `https://maps.apple.com/?q=${encodeURIComponent(tourText('place'))}`;
 
         keys.forEach((key) => {
-            const link = document.createElement('a');
-            link.className = 'tour-transport__btn';
-            link.href = mapUrl;
-            link.target = '_blank';
-            link.rel = 'noopener';
+            const item = document.createElement('div');
+            item.className = 'tour-transport__btn';
 
             const icon = document.createElement('img');
             icon.src = TRANSPORT_ICONS[key] || TRANSPORT_ICONS.meet;
@@ -370,13 +493,8 @@
             label.className = 'tour-transport__label';
             label.textContent = t(`tourPage.transport.${key}`);
 
-            const arrow = document.createElement('span');
-            arrow.className = 'tour-transport__arrow';
-            arrow.setAttribute('aria-hidden', 'true');
-            arrow.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M9 7h8v8"></path></svg>';
-
-            link.append(icon, label, arrow);
-            els.transport.appendChild(link);
+            item.append(icon, label);
+            els.transport.appendChild(item);
         });
     };
 
@@ -393,31 +511,84 @@
             number.className = 'tour-tip__num';
             number.textContent = String(index + 1).padStart(2, '0');
 
+            const body = document.createElement('div');
+            body.className = 'tour-tip__body';
+
+            const title = document.createElement('strong');
+            title.className = 'tour-tip__title';
+            title.textContent = t(`tourPage.tips.${key}.title`);
+
             const text = document.createElement('p');
             text.className = 'tour-tip__text';
             text.textContent = t(`tourPage.tips.${key}`);
 
-            item.append(number, text);
+            body.append(title, text);
+            item.append(number, body);
             els.tips.appendChild(item);
         });
     };
 
+    const GUIDE_PORTRAITS = [
+        '../Assets/Profilepic.jpg',
+        '../Assets/Recap-02.jpg',
+        '../Assets/Recap-03.jpg',
+        '../Assets/Recap-04.jpg'
+    ];
+
     const renderGuide = () => {
-        if (els.guideName) els.guideName.textContent = tour.guide.name;
+        if (!els.guides) return;
+        els.guides.textContent = '';
 
-        if (els.guideSpecialty) {
-            const kind = GUIDE_SPECIALTY[tour.category] || 'nature';
-            els.guideSpecialty.textContent = t(`tourPage.guide.specialty.${kind}`);
-        }
+        const ordered = [tour, ...TOURS.filter((item) => item.id !== tour.id)].slice(0, 6);
 
-        if (els.guideYears) {
-            els.guideYears.textContent = tp('tourPage.guide.yearsBadge', tour.guide.years, { count: tour.guide.years });
-        }
+        ordered.forEach((item, index) => {
+            const card = document.createElement('article');
+            card.className = index === 0 ? 'tour-guide is-current' : 'tour-guide';
 
-        if (els.guideRating) els.guideRating.textContent = tour.rating.toFixed(1);
-        if (els.guideReviews) {
-            els.guideReviews.textContent = tp('tourPage.reviews.count', tour.reviewCount, { count: tour.reviewCount });
-        }
+            const avatar = document.createElement('span');
+            avatar.className = 'tour-guide__avatar';
+
+            const img = document.createElement('img');
+            img.src = GUIDE_PORTRAITS[index % GUIDE_PORTRAITS.length];
+            img.alt = item.guide.name;
+            img.width = 164;
+            img.height = 164;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            avatar.append(img);
+
+            const body = document.createElement('div');
+            body.className = 'tour-guide__body';
+
+            const name = document.createElement('strong');
+            name.className = 'tour-guide__name';
+            name.textContent = item.guide.name;
+
+            const role = document.createElement('span');
+            role.className = 'tour-guide__role';
+            const kind = GUIDE_SPECIALTY[item.category] || 'nature';
+            role.textContent = t(`tourPage.guide.specialty.${kind}`);
+
+            const meta = document.createElement('span');
+            meta.className = 'tour-guide__meta';
+
+            const star = document.createElement('span');
+            star.className = 'tour-guide__star';
+            star.setAttribute('aria-hidden', 'true');
+            star.innerHTML = STAR;
+
+            const rating = document.createElement('strong');
+            rating.textContent = item.rating.toFixed(1);
+
+            const years = document.createElement('span');
+            years.className = 'tour-guide__years';
+            years.textContent = tp('tourPage.guide.yearsBadge', item.guide.years, { count: item.guide.years });
+
+            meta.append(star, rating, years);
+            body.append(name, role, meta);
+            card.append(avatar, body);
+            els.guides.append(card);
+        });
     };
 
     const renderNearby = () => {
@@ -428,49 +599,73 @@
             .filter((item) => item.id !== tour.id)
             .map((item) => ({ item, distance: distanceKm(tour.coords, item.coords) }))
             .sort((a, b) => a.distance - b.distance)
-            .slice(0, 4);
+            .slice(0, 6);
 
         nearby.forEach(({ item, distance }) => {
+            const card = document.createElement('article');
+            card.className = 'nearby-card';
+
             const link = document.createElement('a');
-            link.className = 'nearby-card';
+            link.className = 'nearby-card__link';
             link.href = tourHref(item.id);
 
-            const media = document.createElement('span');
-            media.className = 'nearby-card__media';
-
             const img = document.createElement('img');
+            img.className = 'nearby-card__img';
             img.src = item.cover || item.image;
             img.alt = `${itemText(item, 'title')}, ${itemText(item, 'place')}`;
-            img.width = 320;
-            img.height = 220;
+            img.width = 640;
+            img.height = 800;
             img.loading = 'lazy';
             img.decoding = 'async';
             img.style.objectPosition = item.position;
 
-            const badge = document.createElement('span');
-            badge.className = 'nearby-card__distance';
-            badge.textContent = t('tourPage.nearby.distance', { distance: distanceLabel(distance) });
+            const shade = document.createElement('span');
+            shade.className = 'nearby-card__shade';
+            shade.setAttribute('aria-hidden', 'true');
 
-            media.append(img, badge);
+            const category = document.createElement('span');
+            category.className = 'nearby-card__category';
+            category.textContent = itemText(item, 'category');
 
-            const body = document.createElement('span');
-            body.className = 'nearby-card__body';
+            const content = document.createElement('div');
+            content.className = 'nearby-card__content';
 
-            const title = document.createElement('strong');
+            const title = document.createElement('p');
             title.className = 'nearby-card__title';
-            title.textContent = itemText(item, 'title');
+            title.textContent = itemText(item, 'place');
+
+            const meta = document.createElement('div');
+            meta.className = 'nearby-card__meta';
+
+            const rating = document.createElement('span');
+            rating.className = 'nearby-card__rating';
+            const ratingStar = document.createElement('img');
+            ratingStar.src = '../Assets/estrela.svg';
+            ratingStar.alt = '';
+            ratingStar.width = 13;
+            ratingStar.height = 13;
+            const ratingValue = document.createElement('span');
+            ratingValue.textContent = item.rating.toFixed(1);
+            rating.append(ratingStar, ratingValue);
 
             const place = document.createElement('span');
             place.className = 'nearby-card__place';
-            place.textContent = itemText(item, 'place');
+            place.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path><circle cx="12" cy="10.5" r="2.2"></circle></svg>';
+            const placeText = document.createElement('span');
+            placeText.textContent = item.region || itemText(item, 'place');
+            place.appendChild(placeText);
 
-            const price = document.createElement('span');
-            price.className = 'nearby-card__price';
-            price.textContent = money(item.price);
+            meta.append(rating, place);
 
-            body.append(title, place, price);
-            link.append(media, body);
-            els.nearby.appendChild(link);
+            const action = document.createElement('span');
+            action.className = 'nearby-card__action';
+            action.setAttribute('aria-hidden', 'true');
+            action.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+
+            content.append(title, meta);
+            link.append(img, shade, category, content, action);
+            card.append(link);
+            els.nearby.append(card);
         });
     };
 
@@ -498,13 +693,10 @@
             return;
         }
 
-        const ratios = ['3 / 4', '2 / 3', '4 / 5'];
-
         list.forEach((photo, index) => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = photo.video ? 'tour-photo is-video' : 'tour-photo';
-            button.style.aspectRatio = ratios[index % ratios.length];
 
             const img = document.createElement('img');
             img.src = photo.src;
@@ -542,6 +734,35 @@
 
             button.addEventListener('click', () => openLightbox(photo.index));
             els.photos.appendChild(button);
+        });
+    };
+
+    const renderLightboxThumbs = () => {
+        if (!els.lightboxThumbs) return;
+        els.lightboxThumbs.textContent = '';
+
+        gallery.forEach((src, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'tour-lightbox__thumb';
+            button.setAttribute('aria-label', t('tourPage.gallery.open', {
+                index: index + 1,
+                title: tourText('title')
+            }));
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+
+            button.append(img);
+            button.addEventListener('click', () => {
+                lightboxIndex = index;
+                renderLightbox();
+            });
+
+            els.lightboxThumbs.append(button);
         });
     };
 
@@ -701,7 +922,6 @@
     const render = () => {
         const title = tourText('title');
         const place = tourText('place');
-        const count = tour.reviewCount;
 
         document.title = t('tourPage.meta.title', { title });
         const meta = document.querySelector('meta[name="description"]');
@@ -712,12 +932,8 @@
             }));
         }
 
-        if (els.heroEyebrow) els.heroEyebrow.textContent = tourText('category');
         if (els.heroTitle) els.heroTitle.textContent = title;
         if (els.heroRating) els.heroRating.textContent = tour.rating.toFixed(1);
-        if (els.heroReviews) {
-            els.heroReviews.textContent = tp('tourPage.reviews.count', count, { count });
-        }
         if (els.heroPlace) els.heroPlace.textContent = place;
 
         if (els.heroImg) {
@@ -735,13 +951,9 @@
         renderNearby();
         renderWishlist();
         renderPhotos();
+        renderLightboxThumbs();
         renderReviewSummary();
         renderReviews();
-
-        if (els.factDuration) els.factDuration.textContent = tourText('duration');
-        if (els.factGroup) els.factGroup.textContent = t('tourPage.facts.groupValue', { count: tour.groupMax });
-        if (els.factDifficulty) els.factDifficulty.textContent = difficulty();
-        if (els.factRegion) els.factRegion.textContent = region();
 
         if (i18n) i18n.localizeLinks(document);
     };
@@ -806,6 +1018,22 @@
 
     if (els.share) els.share.addEventListener('click', share);
 
+    if (els.description) {
+        els.description.addEventListener('click', (event) => {
+            if (event.target.closest('[data-description-toggle]')) {
+                setDescriptionExpanded(true);
+            } else if (event.target.closest('[data-description-less]')) {
+                setDescriptionExpanded(false);
+            }
+        });
+    }
+
+    window.addEventListener('resize', () => {
+        if (!els.description) return;
+        window.cancelAnimationFrame(descriptionResizeFrame);
+        descriptionResizeFrame = window.requestAnimationFrame(refreshDescription);
+    });
+
     /* =====================================================================
        Gallery lightbox
        ===================================================================== */
@@ -815,11 +1043,41 @@
 
     const renderLightbox = () => {
         if (!els.lightboxImg) return;
+
+        const finishLoading = () => els.lightboxImg.classList.remove('is-loading');
+        els.lightboxImg.classList.add('is-loading');
+        els.lightboxImg.addEventListener('load', finishLoading, { once: true });
+        els.lightboxImg.addEventListener('error', finishLoading, { once: true });
         els.lightboxImg.src = gallery[lightboxIndex];
         els.lightboxImg.alt = `${tourText('title')} — ${lightboxIndex + 1}`;
+        if (els.lightboxImg.complete) finishLoading();
+
         if (els.lightboxCount) {
             els.lightboxCount.textContent = `${lightboxIndex + 1} / ${gallery.length}`;
         }
+
+        if (els.lightboxThumbs) {
+            const thumbs = $$('.tour-lightbox__thumb', els.lightboxThumbs);
+            thumbs.forEach((thumb, index) => {
+                const active = index === lightboxIndex;
+                thumb.classList.toggle('is-active', active);
+                thumb.setAttribute('aria-current', active ? 'true' : 'false');
+            });
+
+            const activeThumb = thumbs[lightboxIndex];
+            if (activeThumb) {
+                activeThumb.scrollIntoView({
+                    block: 'nearest',
+                    inline: 'center',
+                    behavior: isReduced() ? 'auto' : 'smooth'
+                });
+            }
+        }
+
+        [1, -1].forEach((step) => {
+            const preload = new Image();
+            preload.src = gallery[(lightboxIndex + step + gallery.length) % gallery.length];
+        });
     };
 
     const openLightbox = (index) => {
@@ -865,7 +1123,31 @@
 
     if (els.lightboxPrev) els.lightboxPrev.addEventListener('click', () => stepLightbox(-1));
     if (els.lightboxNext) els.lightboxNext.addEventListener('click', () => stepLightbox(1));
-    if (els.galleryOpen) els.galleryOpen.addEventListener('click', () => openLightbox(0));
+
+    /* Apple Photos style: drag horizontally to move between pictures. */
+    let swipeOrigin = null;
+
+    if (els.lightbox) {
+        els.lightbox.addEventListener('pointerdown', (event) => {
+            if (!lightboxOpen || event.target.closest('button')) return;
+            swipeOrigin = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        });
+
+        els.lightbox.addEventListener('pointerup', (event) => {
+            if (!swipeOrigin || event.pointerId !== swipeOrigin.id) return;
+            const dx = event.clientX - swipeOrigin.x;
+            const dy = event.clientY - swipeOrigin.y;
+            swipeOrigin = null;
+
+            if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        });
+
+        els.lightbox.addEventListener('pointercancel', () => {
+            swipeOrigin = null;
+        });
+    }
 
     document.addEventListener('keydown', (event) => {
         if (!lightboxOpen) return;
@@ -922,8 +1204,17 @@
             const active = panel.dataset.panel === name;
             panel.hidden = !active;
             panel.classList.toggle('is-active', active);
+
+            // Ao trocar de aba, o conteúdo entra pronto (sem o fade do
+            // scroll reveal), para não piscar em branco durante a troca.
+            if (active) {
+                $$('.will-reveal', panel).forEach((element) => {
+                    element.classList.remove('will-reveal');
+                });
+            }
         });
 
+        if (name === 'overview') refreshDescription();
         if (name === 'images') renderPhotos();
         if (name === 'reviews') {
             renderReviewSummary();
@@ -1012,6 +1303,7 @@
             });
 
             renderPhotos();
+            renderLightboxThumbs();
             showToast(tp('tourPage.photos.added', files.length, { count: files.length }));
             els.photoInput.value = '';
         });
@@ -1075,6 +1367,56 @@
         targets.forEach((element) => observer.observe(element));
     };
 
+    // Carrossel arrastável por mouse (scroll/trackpad/touch já funcionam nativamente).
+    const enableDrag = (el) => {
+        if (!el || el.dataset.dragReady === 'true') return;
+        el.dataset.dragReady = 'true';
+        let dragState = null;
+        let dragged = false;
+        el.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            dragState = { id: event.pointerId, startX: event.clientX, startLeft: el.scrollLeft };
+            dragged = false;
+        });
+        window.addEventListener('pointermove', (event) => {
+            if (!dragState || event.pointerId !== dragState.id) return;
+            const dx = event.clientX - dragState.startX;
+            if (!dragged && Math.abs(dx) > 6) { dragged = true; el.classList.add('is-dragging'); }
+            if (!dragged) return;
+            event.preventDefault();
+            el.scrollLeft = dragState.startLeft - dx;
+        }, { passive: false });
+        const endDrag = (event) => {
+            if (!dragState || event.pointerId !== dragState.id) return;
+            el.classList.remove('is-dragging');
+            dragState = null;
+            if (dragged) setTimeout(() => { dragged = false; }, 0);
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        el.addEventListener('click', (event) => {
+            if (!dragged) return;
+            event.preventDefault();
+            event.stopPropagation();
+            dragged = false;
+        }, true);
+        el.addEventListener('dragstart', (event) => event.preventDefault());
+    };
+
+    document.querySelectorAll('.tour-nearby, .grid, .grid--row').forEach(enableDrag);
+
+    // Footer: keep identical behavior (inside a tour card = Explorar).
+    document.querySelectorAll('[data-view-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const view = btn.dataset.viewTarget;
+            if (view === 'map') {
+                window.location.href = './index.html#mapa';
+                return;
+            }
+            window.location.href = './index.html';
+        });
+    });
+
     /* =====================================================================
        Boot
        ===================================================================== */
@@ -1088,10 +1430,11 @@
         });
     }
 
-    /* The address bar keeps ?tour=…; i18n owns ?lang=. */
+    /* The address bar keeps ?tour=… on the template page; per-tour pages keep their own URL. */
     try {
         const url = new URL(window.location.href);
-        if (url.searchParams.get('tour') !== tour.id) {
+        const isTemplate = /tour\.html$/.test(url.pathname);
+        if (isTemplate && url.searchParams.get('tour') !== tour.id) {
             url.searchParams.set('tour', tour.id);
             window.history.replaceState(null, '', url.href);
         }

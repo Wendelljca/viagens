@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#FFFFFF">
     <meta name="color-scheme" content="light">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="catalogo.css">
     <link rel="stylesheet" href="../idioma.css">
+    <link rel="stylesheet" href="catalogo.css">
     <link rel="stylesheet" href="tour.css">
 </head>
 <body class="tour-body">
@@ -40,30 +40,6 @@
             </div>
         </div>
 
-        <div class="nav-search">
-            <form class="search" role="search" action="./index.html" method="get">
-                <label class="sr-only" for="busca" data-i18n="catalog.search.label">Buscar local</label>
-                <div class="search__field">
-                    <img class="search__icon" src="../Assets/Icons-Travel/icones-outline-preto/search.svg" alt="" width="24" height="24">
-                    <input id="busca" type="search" name="busca" placeholder="Buscar local..." autocomplete="off" spellcheck="false" enterkeyhint="search" data-search data-i18n-placeholder="catalog.search.placeholder">
-                    <button class="search__clear" type="button" aria-label="Limpar busca" data-search-clear hidden data-i18n-attr="aria-label:catalog.search.clear">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M6 6l12 12M18 6 6 18"></path>
-                        </svg>
-                    </button>
-                </div>
-
-                <a class="filter-button" href="./index.html?filtros=1" aria-label="Abrir filtros" data-i18n-attr="aria-label:catalog.filter.open">
-                    <img src="../Assets/Icons-Travel/icones-outline-preto/settings.svg" alt="" width="21" height="21">
-                </a>
-            </form>
-        </div>
-
-        <nav class="nav-tabs" aria-label="Ver catálogo por" data-i18n-attr="aria-label:catalog.tabs.label">
-            <a class="tab is-active" href="./index.html?aba=foryou"><span data-i18n="catalog.tabs.foryou">Para você</span></a>
-            <a class="tab" href="./index.html?aba=popular"><span data-i18n="catalog.tabs.popular">Populares</span></a>
-            <a class="tab" href="./index.html?aba=featured"><span data-i18n="catalog.tabs.featured">Destaques</span></a>
-        </nav>
     </header>
 
     <main class="tour-page" id="conteudo" data-page>
@@ -73,30 +49,29 @@
                     <img class="tour-cover__img" data-hero-img alt="" width="1200" height="760" fetchpriority="high" decoding="async">
                     <span class="tour-cover__shade" aria-hidden="true"></span>
 
-                    <button class="tour-cover__arrow" type="button" data-gallery-open aria-label="Abrir todas as fotos" data-i18n-attr="aria-label:tourPage.gallery.openAll">
+                    <a class="tour-cover__back" href="./index.html" aria-label="Voltar para o catálogo" data-i18n-attr="aria-label:tourPage.back">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M5 12h13M13 6l6 6-6 6"></path>
+                            <path d="M19 12H6M11 6l-6 6 6 6"></path>
                         </svg>
-                    </button>
+                    </a>
 
                     <figcaption class="tour-cover__caption">
                         <div class="tour-cover__identity">
-                            <p class="tour-cover__category" data-hero-eyebrow></p>
                             <h1 class="tour-cover__title" id="tour-title" data-hero-title></h1>
-                            <p class="tour-cover__rating">
-                                <img src="../Assets/estrela.svg" alt="" width="14" height="13">
-                                <strong data-hero-rating></strong>
-                                <span data-hero-reviews></span>
-                            </p>
+                            <div class="tour-cover__meta">
+                                <p class="tour-cover__rating">
+                                    <img src="../Assets/estrela.svg" alt="" width="14" height="13">
+                                    <strong data-hero-rating></strong>
+                                </p>
+                                <p class="tour-cover__place">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path>
+                                        <circle cx="12" cy="10.5" r="2.2"></circle>
+                                    </svg>
+                                    <span data-hero-place></span>
+                                </p>
+                            </div>
                         </div>
-
-                        <p class="tour-cover__place">
-                            <span data-hero-place></span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                <path d="M12 21s6.5-5.3 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 15.7 12 21 12 21Z"></path>
-                                <circle cx="12" cy="10.5" r="2.2"></circle>
-                            </svg>
-                        </p>
                     </figcaption>
                 </figure>
             </section>
@@ -118,45 +93,22 @@
                     <div class="tour-block__head">
                         <h2 id="about-title" data-i18n="tourPage.aboutLocation">Sobre o local</h2>
                     </div>
-                    <div class="tour-copy" data-description></div>
-
-                    <ul class="tour-facts">
-                        <li>
-                            <span data-i18n="tourPage.facts.duration">Duração</span>
-                            <strong data-fact-duration></strong>
-                        </li>
-                        <li>
-                            <span data-i18n="tourPage.facts.group">Grupo</span>
-                            <strong data-fact-group></strong>
-                        </li>
-                        <li>
-                            <span data-i18n="tourPage.facts.difficulty">Nível</span>
-                            <strong data-fact-difficulty></strong>
-                        </li>
-                        <li>
-                            <span data-i18n="tourPage.facts.region">Região</span>
-                            <strong data-fact-region></strong>
-                        </li>
-                    </ul>
+                    <div class="tour-copy" id="tour-description" data-description></div>
                 </section>
 
                 <section class="tour-block" aria-labelledby="best-time-title">
                     <h2 id="best-time-title" data-i18n="tourPage.bestTime.title">Melhor hora para visitar</h2>
                     <div class="tour-besttime">
-                        <div class="tour-besttime__item">
-                            <span class="tour-besttime__icon" aria-hidden="true">
-                                <img src="../Assets/Icons-Travel/icones-outline-preto/clock.svg" alt="" width="20" height="20">
-                            </span>
-                            <span class="tour-besttime__label" data-i18n="tourPage.bestTime.hours">Melhores horários</span>
+                        <p class="tour-besttime__item">
+                            <span class="tour-besttime__icon" aria-hidden="true">🕒</span>
+                            <span class="sr-only" data-i18n="tourPage.bestTime.hours">Melhores horários</span>
                             <strong data-best-hours></strong>
-                        </div>
-                        <div class="tour-besttime__item">
-                            <span class="tour-besttime__icon" aria-hidden="true">
-                                <img src="../Assets/Icons-Travel/icones-outline-preto/calendar.svg" alt="" width="20" height="20">
-                            </span>
-                            <span class="tour-besttime__label" data-i18n="tourPage.bestTime.months">Melhores meses</span>
+                        </p>
+                        <p class="tour-besttime__item">
+                            <span class="tour-besttime__icon" aria-hidden="true">🗓️</span>
+                            <span class="sr-only" data-i18n="tourPage.bestTime.months">Melhores meses</span>
                             <strong data-best-months></strong>
-                        </div>
+                        </p>
                     </div>
                 </section>
 
@@ -177,36 +129,12 @@
 
                 <section class="tour-block" aria-labelledby="guide-title">
                     <h2 id="guide-title" data-i18n="tourPage.guide.title">Guia local</h2>
-                    <article class="tour-guidecard">
-                        <div class="tour-guidecard__media">
-                            <img src="../Assets/Profilepic.jpg" alt="" width="164" height="196" loading="lazy" decoding="async">
-                            <span class="tour-guidecard__badge" data-guide-years></span>
-                        </div>
-                        <div class="tour-guidecard__body">
-                            <strong class="tour-guidecard__name" data-guide-name></strong>
-                            <span class="tour-guidecard__role" data-guide-specialty></span>
-                            <p class="tour-guidecard__rating">
-                                <span class="tour-guidecard__star" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" focusable="false">
-                                        <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z"></path>
-                                    </svg>
-                                </span>
-                                <strong data-guide-rating></strong>
-                                <span data-guide-reviews></span>
-                            </p>
-                        </div>
-                    </article>
+                    <div class="tour-guides" data-guides></div>
                 </section>
 
                 <section class="tour-block" aria-labelledby="nearby-title">
                     <div class="tour-block__head">
                         <h2 id="nearby-title" data-i18n="tourPage.nearby.title">Explore por perto</h2>
-                        <a class="tour-link" href="./index.html" data-nearby-all>
-                            <span data-i18n="tourPage.nearby.all">Ver catálogo</span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                <path d="M5 12h14M13 6l6 6-6 6"></path>
-                            </svg>
-                        </a>
                     </div>
                     <div class="tour-nearby" data-nearby></div>
                 </section>
@@ -214,9 +142,6 @@
                 <div class="tour-wishlist">
                     <button class="tour-wishlist__btn" type="button" data-wishlist aria-pressed="false">
                         <span data-wishlist-label>Adicionar à lista de desejos</span>
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M12 20.3 4.7 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.3.3.3-.3a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"></path>
-                        </svg>
                     </button>
                 </div>
             </section>
@@ -298,7 +223,7 @@
                 <span data-i18n="catalog.footer.explore">Explorar</span>
             </a>
 
-            <a class="footer-item" href="../index.html#passeios">
+            <a class="footer-item" href="./mapa.html">
                 <img class="footer-item__icon footer-item__icon--outline" src="../Assets/Icons-Travel/icones-outline-preto/map.svg" alt="" width="19" height="18">
                 <img class="footer-item__icon footer-item__icon--fill" src="../Assets/Icons-Travel/Icones-preenchido/map.svg" alt="" width="19" height="18">
                 <span data-i18n="catalog.footer.map">Mapa</span>
@@ -330,6 +255,7 @@
             <p class="sr-only" id="lightbox-title" data-i18n="tourPage.gallery.viewer">Fotos da experiência</p>
             <img data-lightbox-img alt="" width="1200" height="800">
             <p class="tour-lightbox__count" id="lightbox-count" data-lightbox-count></p>
+            <div class="tour-lightbox__thumbs" data-lightbox-thumbs></div>
 
             <button class="tour-lightbox__close" type="button" data-lightbox-close aria-label="Fechar" data-i18n-attr="aria-label:tourPage.gallery.close">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
