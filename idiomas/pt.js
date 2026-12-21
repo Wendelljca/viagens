@@ -25,7 +25,7 @@ window.TRAVEL_STRINGS.pt = {
 
     /* Navegação */
     'nav.tours': 'Nossos Passeios',
-    'nav.about': 'Sobre Nos',
+    'nav.about': 'Sobre Nós',
     'nav.booking': 'Reserva',
     'nav.faq': 'Perguntas frequentes',
     'nav.menu': 'Menu principal',
@@ -44,7 +44,7 @@ window.TRAVEL_STRINGS.pt = {
     'diff.title': 'Diferenciais',
     'diff.lede': 'Experimente uma variedade de benefícios ao usar nossos serviços',
     'diff.arrival.title': 'Chegada assistida',
-    'diff.arrival.text': 'Carona do aeroporto ate o hotel com classe',
+    'diff.arrival.text': 'Transfer do aeroporto até o hotel com conforto',
     'diff.booking.title': 'Reserva fácil',
     'diff.booking.text': 'Agendamento rápido e fácil para seus passeios',
     'diff.guide.title': 'Seu melhor guia',
@@ -55,7 +55,7 @@ window.TRAVEL_STRINGS.pt = {
     /* Tours da home */
     'tours.title': 'Escolha seu tour',
     'tours.person': 'pessoa',
-    'tours.seeAll': 'See all',
+    'tours.seeAll': 'Ver todos',
     'tours.card1': 'Você e a Natureza',
     'tours.card2': 'Passeio de Jipe',
     'tours.card3': 'Passeio de Trilha',
